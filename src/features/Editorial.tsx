@@ -1,3 +1,6 @@
+import { staticPilot } from "../config";
+import { useLocation } from "react-router-dom";
+import "katex/dist/katex.min.css";
 import katex from "katex";
 import { useEffect, useId, useState } from "react";
 import { Link } from "react-router-dom";
@@ -75,6 +78,22 @@ function Questions({
   const [feedback, setFeedback] = useState<Feedback>();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  if (staticPilot)
+    return (
+      <details className="box">
+        <summary>
+          {title} · {questions.length} questões
+        </summary>
+        <p>
+          Resolva no caderno. Esta edição é para estudo sem correção automática.
+        </p>
+        <ol>
+          {questions.map((q, i) => (
+            <li key={i}>{q.prompt}</li>
+          ))}
+        </ol>
+      </details>
+    );
   const item = questions[index];
   return (
     <details className="box">
@@ -179,7 +198,13 @@ export default function Editorial({ id }: { id: string }) {
   const key = "trilhume-editorial:" + id;
   useEffect(() => {
     let active = true;
-    api<Topic>("course/editorial?id=" + id)
+    const request: Promise<Topic> = staticPilot
+      ? fetch(import.meta.env.BASE_URL + "aulas/" + id + ".json").then((r) => {
+          if (!r.ok) throw Error();
+          return r.json();
+        })
+      : api<Topic>("course/editorial?id=" + id);
+    request
       .then((t) => {
         if (!active) return;
         setTopic(t);
@@ -213,6 +238,12 @@ export default function Editorial({ id }: { id: string }) {
   }
   return (
     <section aria-label={"Estudo de " + topic.title}>
+      {staticPilot && (
+        <>
+          <p>Material em revisão</p>
+          <h1>{topic.title}</h1>
+        </>
+      )}
       <p>{topic.introduction}</p>
       <h3>Teoria</h3>
       <p>{topic.theory}</p>
@@ -320,5 +351,17 @@ export default function Editorial({ id }: { id: string }) {
         save={save}
       />
     </section>
+  );
+}
+
+export function PublicLesson({ moduleId }: { moduleId?: string }) {
+  const position =
+    new URLSearchParams(useLocation().search).get("topico") || "1";
+  const id = moduleId + "t" + position;
+  return (
+    <article>
+      <Link to="/matematica">← Biblioteca · 303 aulas</Link>
+      {/^[126789]-\d{1,2}t\d{1,2}$/.test(id) && <Editorial key={id} id={id} />}
+    </article>
   );
 }

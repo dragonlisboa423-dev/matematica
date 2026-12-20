@@ -1,3 +1,4 @@
+import { PublicLesson } from "./features/Editorial";
 import { staticPilot } from "./config";
 import {
   lazy,
@@ -10,7 +11,6 @@ import {
 import { createRoot } from "react-dom/client";
 import {
   HashRouter,
-  Navigate,
   BrowserRouter,
   Link,
   NavLink,
@@ -89,7 +89,7 @@ function FAQ() {
         [
           "Todo o currículo está disponível?",
           staticPilot
-            ? "O piloto inclui uma sequência de aulas de equações. O restante está em revisão."
+            ? "A Biblioteca inclui 303 aulas em revisão do 6º EF ao 2º EM."
             : "Os sete anos já podem ser explorados. Acesse o curso guiado para estudar os módulos em revisão.",
         ],
       ].map(([q, a]) => (
@@ -119,7 +119,10 @@ function Home() {
             exercícios e veja a matemática em movimento.
           </p>
           <div className="row">
-            <Link className="primary" to={staticPilot ? "/aula/1" : "/curso"}>
+            <Link
+              className="primary"
+              to={staticPilot ? "/matematica" : "/curso"}
+            >
               Começar a estudar <ArrowRight size={18} />
             </Link>
             <Link to="/matematica">Ver biblioteca</Link>
@@ -249,7 +252,7 @@ function App() {
       case "":
         return <Home />;
       case "curso":
-        if (staticPilot) return <Navigate replace to="/aula/1" />;
+        if (staticPilot) return <PublicLesson moduleId={id} />;
         return (
           <Course
             key={current?.uid + String(!!account)}
@@ -283,6 +286,11 @@ function App() {
         return (
           <>
             <h1>Meus estudos</h1>
+            {staticPilot && (
+              <Link to="/matematica" className="primary">
+                Explorar 303 aulas →
+              </Link>
+            )}
             {!staticPilot && (
               <Link className="primary" to="/curso">
                 Curso, anotações e diagnóstico →

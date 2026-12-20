@@ -165,6 +165,22 @@ export default function Profile({
                   : "Confirmação pendente"
                 : account?.state}
             </p>
+            <details>
+              <summary>Identificador da minha conta (UID)</summary>
+              <code style={{ overflowWrap: "anywhere" }}>{user.uid}</code>
+              <button
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(user.uid);
+                    M("UID copiado.");
+                  } catch {
+                    M("Selecione e copie o identificador acima.");
+                  }
+                }}
+              >
+                Copiar UID
+              </button>
+            </details>
             {!user.emailVerified ? (
               <>
                 <p>Verifique seu e-mail e entre novamente.</p>
@@ -260,43 +276,47 @@ export default function Profile({
                   >
                     Alterar senha
                   </button>
-                  {!staticPilot && (
-                    <>
-                      <button
-                        onClick={() =>
-                          run(async () => {
-                            const m = multiFactor(user),
-                              s = await TotpMultiFactorGenerator.generateSecret(
-                                await m.getSession(),
-                              );
-                            const code = prompt(
-                              "Insira esta chave no autenticador e informe o código gerado. Não compartilhe a chave. " +
-                                s.secretKey,
+                  {multiFactor(user).enrolledFactors.some(
+                    (f) => f.factorId === "totp",
+                  ) ? (
+                    <p>Aplicativo autenticador configurado.</p>
+                  ) : (
+                    <button
+                      onClick={() =>
+                        run(async () => {
+                          const m = multiFactor(user),
+                            s = await TotpMultiFactorGenerator.generateSecret(
+                              await m.getSession(),
                             );
-                            if (code)
-                              await m.enroll(
-                                TotpMultiFactorGenerator.assertionForEnrollment(
-                                  s,
-                                  code,
-                                ),
-                                "Autenticador",
-                              );
-                          })
-                        }
-                      >
-                        Configurar MFA
-                      </button>
-                      <button
-                        onClick={() =>
-                          run(async () => {
-                            await api("logout", {});
-                            await signOut(a);
-                          })
-                        }
-                      >
-                        Sair de todas as sessões
-                      </button>
-                    </>
+                          const code = prompt(
+                            "Insira esta chave no autenticador e informe o código gerado. Não compartilhe a chave. " +
+                              s.secretKey,
+                          );
+                          if (!code) throw Error("Configuração cancelada.");
+                          await m.enroll(
+                            TotpMultiFactorGenerator.assertionForEnrollment(
+                              s,
+                              code,
+                            ),
+                            "Autenticador",
+                          );
+                        })
+                      }
+                    >
+                      Configurar aplicativo autenticador (MFA)
+                    </button>
+                  )}
+                  {!staticPilot && (
+                    <button
+                      onClick={() =>
+                        run(async () => {
+                          await api("logout", {});
+                          await signOut(a);
+                        })
+                      }
+                    >
+                      Sair de todas as sessões
+                    </button>
                   )}
                 </div>
               </>

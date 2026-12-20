@@ -47,10 +47,18 @@ export function Library({ path, p }: { path: string; p: Progress }) {
     [year, Y] = useState(""),
     [level, L] = useState(""),
     [ready, R] = useState(false),
+    [loading, setLoading] = useState(staticPilot),
+    [failed, setFailed] = useState(false),
     [modules, setModules] = useState<Module[]>([]),
     [list, D] = useState<Material[]>([]);
   useEffect(() => {
-    if (!staticPilot)
+    if (staticPilot)
+      fetch(import.meta.env.BASE_URL + "aulas/index.json")
+        .then((r) => r.json() as Promise<Module[]>)
+        .then(setModules)
+        .catch(() => setFailed(true))
+        .finally(() => setLoading(false));
+    else
       api<Module[]>("course/index")
         .then((data) => setModules(data.filter((m) => m.editorial)))
         .catch(() => setModules([]));
@@ -76,6 +84,7 @@ export function Library({ path, p }: { path: string; p: Progress }) {
     return m.topics.flatMap((title, i) => {
       if (!fold(title).includes(fold(q))) return [];
       if (
+        !staticPilot &&
         scope.startsWith(grade.id + "/") &&
         fold(n.title) !== fold(m.unit) &&
         fold(n.title) !== fold(title)
@@ -139,7 +148,7 @@ export function Library({ path, p }: { path: string; p: Progress }) {
           Curso guiado e avaliações →
         </Link>
       )}
-      {n.year > 0 && (
+      {!staticPilot && n.year > 0 && (
         <p>
           {n.year}º ano · {n.classification} · {n.difficulty} ·{" "}
           {available(path)
@@ -193,17 +202,32 @@ export function Library({ path, p }: { path: string; p: Progress }) {
             </select>
           </>
         )}
-        <select aria-label="Dificuldade" onChange={(e) => L(e.target.value)}>
-          <option value="">Todos os níveis</option>
-          {["Básico", "Intermediário", "Avançado"].map((x) => (
-            <option key={x}>{x}</option>
-          ))}
-        </select>
-        <label>
-          <input type="checkbox" onChange={(e) => R(e.target.checked)} />{" "}
-          Disponíveis
-        </label>
+        {!staticPilot && (
+          <>
+            <select
+              aria-label="Dificuldade"
+              onChange={(e) => L(e.target.value)}
+            >
+              <option value="">Todos os níveis</option>
+              {["Básico", "Intermediário", "Avançado"].map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+            <label>
+              <input type="checkbox" onChange={(e) => R(e.target.checked)} />{" "}
+              Disponíveis
+            </label>
+          </>
+        )}
       </div>
+      {staticPilot && <p>Do 6º EF ao 2º EM · Material em revisão</p>}
+      {staticPilot && loading && <p role="status">Carregando aulas…</p>}
+      {failed && (
+        <p role="alert">Falha ao carregar a Biblioteca. Atualize a página.</p>
+      )}
+      {staticPilot && !loading && !failed && !lessons.length && !root && (
+        <Link to="/matematica">Consultar os outros anos</Link>
+      )}
       {!level && lessons.length > 0 && (
         <section>
           <h2>Aulas por assunto · {lessons.length}</h2>
@@ -246,27 +270,32 @@ export function Library({ path, p }: { path: string; p: Progress }) {
           {m.title} · {m.access}
         </Link>
       ))}
-      {filter &&
+      {staticPilot && root && !loading && !failed && !lessons.length && (
+        <p>Nenhuma aula encontrada. Escolha outro ano ou assunto.</p>
+      )}
+      {!staticPilot &&
+        filter &&
         (level || !lessons.length) &&
         !results.length &&
         !matched.length && <p>Nenhum resultado para esses filtros.</p>}
-      {results.map((v) => (
-        <Link className="line" key={v.id} to={v.id}>
-          <strong>{v.title}</strong>
-          <small>
-            {v.year > 0 ? v.year + "º ano · " : ""}
-            {available(v.id)
-              ? "Piloto"
-              : hasTopic(v.id)
-                ? "Abrir aulas"
-                : published(v.id)
-                  ? "Publicado"
-                  : "Em preparação"}{" "}
-            →
-          </small>
-        </Link>
-      ))}
-      {root && !filter && (
+      {!staticPilot &&
+        results.map((v) => (
+          <Link className="line" key={v.id} to={v.id}>
+            <strong>{v.title}</strong>
+            <small>
+              {v.year > 0 ? v.year + "º ano · " : ""}
+              {available(v.id)
+                ? "Piloto"
+                : hasTopic(v.id)
+                  ? "Abrir aulas"
+                  : published(v.id)
+                    ? "Publicado"
+                    : "Em preparação"}{" "}
+              →
+            </small>
+          </Link>
+        ))}
+      {root && !filter && !staticPilot && (
         <>
           <Years />
           <h2>Trilhas especiais</h2>
