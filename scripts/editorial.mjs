@@ -1,6 +1,6 @@
 import registry from "../database/course/registry.json" with { type: "json" };
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { z } from "zod";
 import exportData from "../database/editorial/curso_completo.json" with { type: "json" };
 import manifest from "../database/editorial/manifest.json" with { type: "json" };
@@ -168,6 +168,7 @@ export function loadEditorial(run, lessons) {
   run(
     "INSERT INTO topic_revisions(topic,revision,body,stage) SELECT id,1,body,'DRAFT' FROM editorial_topics WHERE true ON CONFLICT(topic,revision) DO NOTHING",
   );
+  loadPrivate(run, lessons, assets);
   console.log(
     "Acervo:",
     statements.length,
@@ -178,4 +179,129 @@ export function loadEditorial(run, lessons) {
     "imagens vinculadas de",
     assets.size,
   );
+}
+
+const questionV2 = item.extend({
+  skill: text,
+  domain: text,
+  unit: text,
+  feedback: text,
+  hints: z.array(text).min(2),
+  rubric: z.array(text).nonempty(),
+});
+const topicV2 = topic.extend({
+  revision: z.int().min(2),
+  minutes: z.int().positive(),
+  difficulty: text,
+  recovery: text,
+  flashcards: z.array(z.tuple([text, text])).nonempty(),
+  examples: z
+    .array(z.object({ id: text, prompt: text, solution: text, answer: text }))
+    .min(3),
+  exercises: z.array(questionV2).length(35),
+  assessment: z.array(questionV2).length(5),
+  resources: z
+    .array(
+      z.object({
+        kind: z.enum(["video", "material"]),
+        title: text,
+        name: text.regex(/^[a-z0-9-]+\.(mp4|txt)$/),
+        transcript: z.array(text).nonempty().optional(),
+        seconds: z.int().positive().optional(),
+        creator: text,
+        license: text,
+        topic: text,
+        status: z.literal("VERIFIED"),
+      }),
+    )
+    .min(5),
+});
+export function loadPrivate(run, lessons, assets) {
+  const ids = new Set(),
+    prompts = new Set();
+  for (const ref of registry) {
+    const base = ".local/private/" + ref.id + "/";
+    if (!existsSync(base + "topic.json")) continue;
+    const t = topicV2.parse(
+      JSON.parse(readFileSync(base + "topic.json", "utf8")),
+    );
+    const lesson = lessons.find((l) => l.id === ref.module);
+    assert.deepEqual(
+      [t.id, t.module, t.year, t.title],
+      [ref.id, ref.module, lesson.year, ref.title],
+    );
+    const questions = [...t.exercises, ...t.assessment];
+    for (const [i, q] of questions.entries()) {
+      const key = q.prompt
+        .normalize("NFKC")
+        .replace(/\d+/g, "#")
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+      assert(
+        !prompts.has(key) && !ids.has(q.id) && q.id.startsWith(t.id + "-"),
+        q.id,
+      );
+      prompts.add(key);
+      ids.add(q.id);
+      assert.equal(
+        q.difficulty,
+        ["Básico", "Intermediário", "Avançado", "Contextualizado", "Avaliação"][
+          i < 30 ? Math.floor(i / 10) : i < 35 ? 3 : 4
+        ],
+      );
+    }
+    for (const g of t.graphics)
+      if (g.type === "image") assert(assets.has(g.src));
+    assert.equal(
+      new Set(t.resources.map((r) => r.name)).size,
+      t.resources.length,
+    );
+    assert(
+      t.resources.filter((r) => r.kind === "video").length >= 3 &&
+        t.resources.filter((r) => r.kind === "material").length >= 2,
+    );
+    for (const r of t.resources) {
+      assert.equal(r.topic, t.id);
+      const data = readFileSync(base + r.name);
+      if (r.kind === "video")
+        assert(
+          r.name.endsWith(".mp4") &&
+            data.toString("ascii", 4, 8) === "ftyp" &&
+            r.transcript?.length &&
+            r.seconds,
+        );
+      else
+        assert(
+          r.name.endsWith(".txt") &&
+            new TextDecoder("utf8", { fatal: true }).decode(data).trim()
+              .length > 100,
+        );
+      const b64 = data.toString("base64");
+      for (let n = 0; n < b64.length; n += 48000)
+        run(
+          "INSERT INTO topic_assets VALUES(?,?,?) ON CONFLICT(name,part) DO NOTHING",
+          t.id + "/" + t.revision + "/" + r.name,
+          n / 48000,
+          b64.slice(n, n + 48000),
+        );
+    }
+    const body = JSON.stringify(t);
+    run(
+      "INSERT INTO editorial_topics(id,lesson,position,body,source) VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
+      t.id,
+      t.module,
+      Number(t.id.split("t")[1]),
+      body,
+      "private",
+    );
+    run(
+      "INSERT INTO topic_revisions(topic,revision,body,stage) SELECT ?,?,?,'DRAFT' WHERE NOT EXISTS(SELECT 1 FROM topic_revisions WHERE topic=? AND revision>=?)",
+      t.id,
+      t.revision,
+      body,
+      t.id,
+      t.revision,
+    );
+  }
+  return ids.size;
 }

@@ -19,11 +19,27 @@ type Question = {
   prompt: string;
   type: string;
   difficulty: string;
+  hints?: string[];
+  skill?: string;
 };
 type Graphic =
   | { type: "image"; src: string; alt: string; caption: string }
   | { type: "text"; content: string; alt: string };
+type Resource = {
+  title: string;
+  name: string;
+  kind: string;
+  transcript?: string[];
+  creator: string;
+  license: string;
+};
 type Topic = {
+  revision: number;
+  minutes?: number;
+  difficulty?: string;
+  recovery?: string;
+  flashcards?: [string, string][];
+  resources?: Resource[];
   title: string;
   introduction: string;
   theory: string;
@@ -120,7 +136,16 @@ function Questions({
           </option>
         ))}
       </select>
+      <p>
+        {item.skill} · {item.difficulty}
+      </p>
       <p>{item.prompt}</p>
+      {item.hints?.map((hint, i) => (
+        <details key={i}>
+          <summary>Dica {i + 1}</summary>
+          {hint}
+        </details>
+      ))}
       <form
         onSubmit={async (e) => {
           e.preventDefault();
@@ -244,7 +269,22 @@ export default function Editorial({ id }: { id: string }) {
           <h1>{topic.title}</h1>
         </>
       )}
-      <p>{topic.introduction}</p>
+      {topic.minutes && (
+        <p>
+          Versão {topic.revision} · {topic.difficulty} · {topic.minutes} minutos
+        </p>
+      )}
+      <nav aria-label="Nesta aula">
+        <a href="#teoria">Teoria</a> · <a href="#exemplos">Exemplos</a> ·{" "}
+        <a href="#pratica">Prática</a> · <a href="#prova">Avaliação</a>
+        {!!topic.resources?.length && (
+          <>
+            {" "}
+            · <a href="#recursos">Recursos</a>
+          </>
+        )}
+      </nav>
+      <p id="teoria">{topic.introduction}</p>
       <h3>Teoria</h3>
       <p>{topic.theory}</p>
       {topic.prerequisites.length > 0 && (
@@ -276,6 +316,7 @@ export default function Editorial({ id }: { id: string }) {
           <TopicFigure key={g.src} id={id} graphic={g} />
         ),
       )}
+      {id === "6-1t1" && <Grouping />}
       {sections.map(
         ([title, field]) =>
           topic[field].length > 0 && (
@@ -302,7 +343,7 @@ export default function Editorial({ id }: { id: string }) {
             </details>
           ),
       )}
-      <details>
+      <details id="exemplos">
         <summary>Exemplos resolvidos · {topic.examples.length}</summary>
         <ol>
           {topic.examples.map((item) => (
@@ -318,6 +359,21 @@ export default function Editorial({ id }: { id: string }) {
       </details>
       <h3>Resumo do tópico</h3>
       <p>{topic.summary}</p>
+      {topic.flashcards?.map(([front, back]) => (
+        <details key={front}>
+          <summary>{front}</summary>
+          <p>{back}</p>
+        </details>
+      ))}
+      {topic.resources?.length ? (
+        <section id="recursos">
+          <h3>Para aprofundar</h3>
+          {topic.resources.map((r) => (
+            <ResourceView key={r.name} resource={r} id={id} />
+          ))}
+        </section>
+      ) : null}
+      <h3 id="pratica">Pratique</h3>
       <Questions
         topic={id}
         title="Prática do tópico"
@@ -325,6 +381,8 @@ export default function Editorial({ id }: { id: string }) {
         progress={progress}
         save={save}
       />
+      <h3 id="prova">Confira o que aprendeu</h3>
+      {topic.recovery && <p>{topic.recovery}</p>}
       <Exam
         topic={id}
         questions={topic.assessment}
@@ -378,16 +436,7 @@ function TopicFigure({
     let live = true,
       url = "";
     async function load() {
-      const token = await current?.getIdToken();
-      const res = await fetch(
-        "/api/course/asset?" + new URLSearchParams({ id, name }),
-        {
-          headers: token ? { Authorization: "Bearer " + token } : {},
-          cache: "no-store",
-        },
-      );
-      if (!res.ok) throw Error();
-      const blob = await res.blob();
+      const blob = await getAsset(id, name);
       if (live) {
         url = URL.createObjectURL(blob);
         setSrc(url);
@@ -493,5 +542,147 @@ function Exam({
         <p role="alert">{error}</p>
       </form>
     </details>
+  );
+}
+
+async function getAsset(id: string, name: string) {
+  const token = await current?.getIdToken();
+  const res = await fetch(
+    "/api/course/asset?" + new URLSearchParams({ id, name }),
+    {
+      headers: token ? { Authorization: "Bearer " + token } : {},
+      cache: "no-store",
+    },
+  );
+  if (!res.ok) throw Error();
+  return res.blob();
+}
+function ResourceView({ id, resource: r }: { id: string; resource: Resource }) {
+  const [data, setData] = useState(""),
+    [opened, open] = useState(false),
+    [status, message] = useState("");
+  useEffect(() => {
+    if (!opened) return;
+    let live = true,
+      url = "";
+    getAsset(id, r.name)
+      .then(async (b) => {
+        const value = r.kind === "video" ? b : await b.text();
+        if (live)
+          setData(
+            typeof value === "string"
+              ? value
+              : (url = URL.createObjectURL(value)),
+          );
+      })
+      .catch(() => {
+        if (live) message("Falha ao abrir o recurso.");
+      });
+    return () => {
+      live = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [opened, id, r]);
+  return (
+    <details
+      className="box"
+      onToggle={(e) => {
+        if (e.currentTarget.open) open(true);
+      }}
+    >
+      <summary>
+        {r.kind === "video" ? "Vídeo" : "Leitura"} · {r.title}
+      </summary>
+      {data ? (
+        r.kind === "video" ? (
+          <video
+            style={{ width: "100%" }}
+            aria-label={r.title}
+            controls
+            src={data}
+          />
+        ) : (
+          <p style={{ whiteSpace: "pre-wrap" }}>{data}</p>
+        )
+      ) : (
+        !status && <p>Carregando…</p>
+      )}
+      {r.transcript && (
+        <details>
+          <summary>Transcrição do vídeo sem áudio</summary>
+          {r.transcript.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </details>
+      )}
+      <small>
+        {r.creator} · {r.license}
+      </small>
+      {current && (
+        <button
+          onClick={() =>
+            api("course/report", {
+              lesson: id.split("t")[0],
+              reason: "Problema no recurso " + id + " / " + r.name,
+            })
+              .then(() => message("Aviso registrado."))
+              .catch(() => message("Falha ao registrar."))
+          }
+        >
+          Relatar problema
+        </button>
+      )}
+      <p role="status">{status}</p>
+    </details>
+  );
+}
+function Grouping() {
+  const [n, set] = useState(17);
+  return (
+    <section className="box">
+      <h3>Oficina de agrupamentos</h3>
+      <p>
+        Mova o controle. Observe o que acontece com as sobras ao passar de 19
+        para 20.
+      </p>
+      <label>
+        Quantidade de fichas{" "}
+        <input
+          type="range"
+          min="1"
+          max="39"
+          value={n}
+          onChange={(e) => set(+e.target.value)}
+        />
+      </label>
+      <p aria-live="polite">
+        {n} fichas · {Math.floor(n / 10)} dezenas e {n % 10} unidades soltas
+      </p>
+      <table>
+        <caption>Uma marca por ficha, com grupos entre colchetes</caption>
+        <thead>
+          <tr>
+            <th>Grupo</th>
+            <th>Registro</th>
+            <th>Sobra</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[5, 10].map((k) => (
+            <tr key={k}>
+              <th scope="row">{k} fichas</th>
+              <td
+                style={{ overflowWrap: "anywhere" }}
+                aria-label={Math.floor(n / k) + " grupos"}
+              >
+                {("[" + "•".repeat(k) + "] ").repeat(Math.floor(n / k)) || "—"}
+              </td>
+              <td>{n % k}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <small>Fonte · contagem calculada a partir do controle.</small>
+    </section>
   );
 }

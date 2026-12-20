@@ -192,7 +192,7 @@ test("leitura dos 73 módulos e páginas por tópico", async ({
     ).toHaveCount(1);
     if (!l.id.startsWith("3-"))
       await expect(
-        page.getByText("Prática do tópico · 0/40 enviadas"),
+        page.getByText(/Prática do tópico · 0\/(35|40) enviadas/),
       ).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
@@ -232,16 +232,37 @@ test("acervo dos seis anos serve imagens e corrige após envio", async ({
   await assessment.locator("summary").click();
   await expect(assessment).not.toContainText("Resposta de referência");
   const answers = assessment.locator("textarea");
-  await expect(answers).toHaveCount(8);
-  await answers.first().fill("XI");
+  const t = await (await request.get("/api/course/editorial?id=6-1t1")).json();
+  const count = t.revision === 2 ? 5 : 8;
+  expect(t.exercises).toHaveLength(count === 5 ? 35 : 40);
+  for (const q of [...t.exercises, ...t.assessment]) {
+    expect(q).not.toHaveProperty("answer");
+    expect(q).not.toHaveProperty("solution");
+  }
+  if (count === 5) {
+    expect(t.resources).toHaveLength(5);
+    for (const r of t.resources)
+      expect(
+        (await request.get("/api/course/asset?id=6-1t1&name=" + r.name)).ok(),
+      ).toBe(true);
+    expect(
+      (
+        await request.get(
+          "/api/course/asset?id=6-1t2&name=" + t.resources[0].name,
+        )
+      ).status(),
+    ).toBe(404);
+  }
+  await expect(answers).toHaveCount(count);
+  await answers.first().fill(count === 5 ? "40" : "XI");
   await assessment.getByRole("button", { name: "Entregar avaliação" }).click();
   await expect(assessment).not.toContainText("Resposta de referência");
-  for (let i = 1; i < 8; i++) await answers.nth(i).fill("tentativa");
+  for (let i = 1; i < count; i++) await answers.nth(i).fill("tentativa");
   await assessment.getByRole("button", { name: "Entregar avaliação" }).click();
   await expect(assessment).toContainText("Resposta correta.");
   await page.reload();
   await expect(
-    page.getByText("Avaliação do tópico · 8 questões"),
+    page.getByText("Avaliação do tópico · " + count + " questões"),
   ).toBeVisible();
   await page.getByRole("link", { name: "Próximo tópico", exact: true }).click();
   await expect(

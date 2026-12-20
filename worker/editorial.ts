@@ -17,7 +17,7 @@ type Topic = {
   exercises: Item[];
   assessment: Item[];
   graphics: { src?: string }[];
-  resources?: { status: string }[];
+  resources?: { status: string; name: string; kind: string }[];
 };
 const answerSchema = z.object({
   item: z.string().max(100),
@@ -28,7 +28,7 @@ const prompt = ({ id, prompt, type, difficulty, hints, skill }: Item) => ({
   prompt,
   type,
   difficulty,
-  hints,
+  hints: hints?.slice(0, 1),
   skill,
 });
 
@@ -64,11 +64,17 @@ export async function editorial(
     env.DB.prepare(sql).bind(...args);
   if (route === "asset") {
     const path = params.get("name");
-    if (!path || !lesson.graphics.some((g) => g.src === "imagens/" + path))
+    const resource = resources?.find(
+      (r) => r.name === path && r.status === "VERIFIED",
+    );
+    if (
+      !path ||
+      (!resource && !lesson.graphics.some((g) => g.src === "imagens/" + path))
+    )
       return send({}, 404);
     const chunks = await query(
       "SELECT data FROM topic_assets WHERE name=? ORDER BY part",
-      path,
+      resource ? id + "/" + row.revision + "/" + path : path,
     ).all<{ data: string }>();
     if (!chunks.results.length) return send({}, 404);
     const bytes = Uint8Array.from(
@@ -77,7 +83,12 @@ export async function editorial(
     );
     return new Response(bytes, {
       headers: {
-        "Content-Type": "image/png",
+        "X-Content-Type-Options": "nosniff",
+        "Content-Type": resource
+          ? resource.kind === "video"
+            ? "video/mp4"
+            : "text/plain; charset=utf-8"
+          : "image/png",
         "Cache-Control": "private, no-store",
       },
     });
