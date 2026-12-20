@@ -1,3 +1,4 @@
+import { staticPilot } from "../config";
 import { useState } from "react";
 import { auth } from "../services/firebase";
 import { api } from "../services/api";
@@ -51,7 +52,16 @@ export default function Profile({
       M("Solicitação concluída.");
     } catch (e) {
       const code = (e as MultiFactorError).code;
-      if (code === "auth/multi-factor-auth-required") {
+      if (code === "auth/unauthorized-domain")
+        M("Domínio ainda não autorizado no Firebase.");
+      else if (
+        code === "auth/operation-not-allowed" ||
+        code === "auth/configuration-not-found"
+      )
+        M("Este método de entrada ainda não está ativado no Firebase.");
+      else if (code === "auth/network-request-failed")
+        M("Falha de conexão com o Firebase.");
+      else if (code === "auth/multi-factor-auth-required") {
         try {
           const r = getMultiFactorResolver(a, e as MultiFactorError),
             hint = r.hints.find((h) => h.factorId === "totp");
@@ -80,6 +90,12 @@ export default function Profile({
   return (
     <article>
       <h1>Minha conta</h1>
+      {staticPilot && (
+        <p>
+          O progresso fica somente neste navegador. Menores devem pedir ajuda ao
+          responsável para criar uma conta.
+        </p>
+      )}
       <fieldset disabled={busy}>
         {!user ? (
           <>
@@ -142,7 +158,12 @@ export default function Profile({
         ) : (
           <>
             <p>
-              {user.email} · {account?.state}
+              {user.email} ·{" "}
+              {staticPilot
+                ? user.emailVerified
+                  ? "E-mail confirmado"
+                  : "Confirmação pendente"
+                : account?.state}
             </p>
             {!user.emailVerified ? (
               <>
@@ -239,40 +260,44 @@ export default function Profile({
                   >
                     Alterar senha
                   </button>
-                  <button
-                    onClick={() =>
-                      run(async () => {
-                        const m = multiFactor(user),
-                          s = await TotpMultiFactorGenerator.generateSecret(
-                            await m.getSession(),
-                          );
-                        const code = prompt(
-                          "Insira esta chave no autenticador e informe o código gerado. Não compartilhe a chave. " +
-                            s.secretKey,
-                        );
-                        if (code)
-                          await m.enroll(
-                            TotpMultiFactorGenerator.assertionForEnrollment(
-                              s,
-                              code,
-                            ),
-                            "Autenticador",
-                          );
-                      })
-                    }
-                  >
-                    Configurar MFA
-                  </button>
-                  <button
-                    onClick={() =>
-                      run(async () => {
-                        await api("logout", {});
-                        await signOut(a);
-                      })
-                    }
-                  >
-                    Sair de todas as sessões
-                  </button>
+                  {!staticPilot && (
+                    <>
+                      <button
+                        onClick={() =>
+                          run(async () => {
+                            const m = multiFactor(user),
+                              s = await TotpMultiFactorGenerator.generateSecret(
+                                await m.getSession(),
+                              );
+                            const code = prompt(
+                              "Insira esta chave no autenticador e informe o código gerado. Não compartilhe a chave. " +
+                                s.secretKey,
+                            );
+                            if (code)
+                              await m.enroll(
+                                TotpMultiFactorGenerator.assertionForEnrollment(
+                                  s,
+                                  code,
+                                ),
+                                "Autenticador",
+                              );
+                          })
+                        }
+                      >
+                        Configurar MFA
+                      </button>
+                      <button
+                        onClick={() =>
+                          run(async () => {
+                            await api("logout", {});
+                            await signOut(a);
+                          })
+                        }
+                      >
+                        Sair de todas as sessões
+                      </button>
+                    </>
+                  )}
                 </div>
               </>
             )}
@@ -282,7 +307,10 @@ export default function Profile({
                 onClick={() => {
                   if (confirm("Excluir permanentemente conta e progresso?"))
                     run(async () => {
-                      if (user.emailVerified) {
+                      if (staticPilot) {
+                        await deleteUser(user);
+                        localStorage.removeItem("progress:" + user.uid);
+                      } else if (user.emailVerified) {
                         await api("delete", {});
                         await signOut(a);
                       } else await deleteUser(user);

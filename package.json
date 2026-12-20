@@ -42,6 +42,7 @@
     "db": "node scripts/db.mjs",
     "local": "npm run db && wrangler d1 migrations apply trilhume --local && wrangler d1 execute trilhume --local --file=.local/seed.sql",
     "start": "wrangler dev --local --port 8787 --var COURSE_PREVIEW:local",
-    "format": "prettier --write src tests worker scripts docs"
+    "format": "prettier --write src tests worker scripts docs",
+    "build:pages": "vite build --mode pages --base=/matematica/ --outDir .local/pages"
   }
 }

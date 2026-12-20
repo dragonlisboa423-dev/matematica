@@ -1,9 +1,14 @@
+import { staticPilot } from "../config";
 import type { User } from "firebase/auth";
 export let current: User | null = null;
 export function bind(user: User | null) {
   current = user;
 }
 export async function api<T>(path: string, data?: unknown): Promise<T> {
+  if (staticPilot) {
+    if (path === "library") return [] as T;
+    throw Error("Indisponível no piloto.");
+  }
   const token = await current?.getIdToken();
   const response = await fetch("/api/" + path, {
     headers: {

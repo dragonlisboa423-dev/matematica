@@ -1,3 +1,4 @@
+import { staticPilot } from "../config";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Search } from "lucide-react";
@@ -80,9 +81,14 @@ export function Library({ path, p }: { path: string; p: Progress }) {
         ))}
       </nav>
       <h1>{root ? "Biblioteca" : n.title}</h1>
-      <Link className="primary" to={n.year ? "/curso?ano=" + n.year : "/curso"}>
-        Curso guiado e avaliações →
-      </Link>
+      {!staticPilot && (
+        <Link
+          className="primary"
+          to={n.year ? "/curso?ano=" + n.year : "/curso"}
+        >
+          Curso guiado e avaliações →
+        </Link>
+      )}
       {n.year > 0 && (
         <p>
           {n.year}º ano · {n.classification} · {n.difficulty} ·{" "}

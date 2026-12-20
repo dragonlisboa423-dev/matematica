@@ -1,3 +1,4 @@
+import { staticPilot } from "./config";
 import {
   lazy,
   Suspense,
@@ -7,7 +8,14 @@ import {
   useRef,
 } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Link, NavLink, useLocation } from "react-router-dom";
+import {
+  HashRouter,
+  Navigate,
+  BrowserRouter,
+  Link,
+  NavLink,
+  useLocation,
+} from "react-router-dom";
 import {
   Sun,
   Moon,
@@ -80,7 +88,9 @@ function FAQ() {
         ],
         [
           "Todo o currículo está disponível?",
-          "Os sete anos já podem ser explorados. Acesse o curso guiado para estudar os módulos em revisão.",
+          staticPilot
+            ? "O piloto inclui uma sequência de aulas de equações. O restante está em revisão."
+            : "Os sete anos já podem ser explorados. Acesse o curso guiado para estudar os módulos em revisão.",
         ],
       ].map(([q, a]) => (
         <details key={q}>
@@ -109,7 +119,7 @@ function Home() {
             exercícios e veja a matemática em movimento.
           </p>
           <div className="row">
-            <Link className="primary" to="/curso">
+            <Link className="primary" to={staticPilot ? "/aula/1" : "/curso"}>
               Começar a estudar <ArrowRight size={18} />
             </Link>
             <Link to="/matematica">Ver biblioteca</Link>
@@ -140,9 +150,13 @@ const pages: Record<string, string> = {
   erro: "Erro temporário. Tente novamente.",
   conexao: "Sem conexão. Verifique a rede e recarregue a página.",
 };
+const Router = staticPilot ? HashRouter : BrowserRouter;
+function progressKey() {
+  return staticPilot && current ? "progress:" + current.uid : "guest";
+}
 function guest(): Progress {
   try {
-    return JSON.parse(localStorage.getItem("guest") || "null") || empty;
+    return JSON.parse(localStorage.getItem(progressKey()) || "null") || empty;
   } catch {
     return empty;
   }
@@ -155,10 +169,12 @@ function App() {
     [p, P] = useState(guest),
     [msg, M] = useState(""),
     [online, O] = useState(navigator.onLine);
+  const [pilotUid, setPilotUid] = useState("");
   const queue = useRef(Promise.resolve());
   const refresh = useCallback(async () => {
     const user = current;
-    if (!user?.emailVerified) {
+    if (staticPilot) setPilotUid(user?.uid || "");
+    if (staticPilot || !user?.emailVerified) {
       A(null);
       P(guest());
       M("");
@@ -218,7 +234,7 @@ function App() {
             if (current === user) await api("progress", next);
           })
           .catch(() => M("Não foi possível sincronizar o progresso."));
-      } else localStorage.setItem("guest", JSON.stringify(next));
+      } else localStorage.setItem(progressKey(), JSON.stringify(next));
     },
     [p, account],
   );
@@ -233,6 +249,7 @@ function App() {
       case "":
         return <Home />;
       case "curso":
+        if (staticPilot) return <Navigate replace to="/aula/1" />;
         return (
           <Course
             key={current?.uid + String(!!account)}
@@ -266,13 +283,17 @@ function App() {
         return (
           <>
             <h1>Meus estudos</h1>
-            <Link className="primary" to="/curso">
-              Curso, anotações e diagnóstico →
-            </Link>
+            {!staticPilot && (
+              <Link className="primary" to="/curso">
+                Curso, anotações e diagnóstico →
+              </Link>
+            )}
             <p>
               {account
                 ? "Conta conectada"
-                : "Visitante · Dados deste navegador"}
+                : pilotUid
+                  ? "Conta conectada · Dados deste navegador"
+                  : "Visitante · Dados deste navegador"}
             </p>
             <Link className="primary" to={"/aula/" + (p.history[0] || 1)}>
               {p.history.length
@@ -323,9 +344,11 @@ function App() {
       case "flashcards":
         return (
           <article>
-            <Link className="line" to="/curso">
-              Avaliações e novos exercícios por ano →
-            </Link>
+            {!staticPilot && (
+              <Link className="line" to="/curso">
+                Avaliações e novos exercícios por ano →
+              </Link>
+            )}
             <span className="tag">Piloto · Em revisão pedagógica</span>
             <h1>{tools.find((t) => t[1] === page)?.[0]}</h1>
             <h3>Equações do primeiro grau</h3>
@@ -348,7 +371,7 @@ function App() {
             <button
               onClick={() => {
                 if (confirm("Apagar progresso de visitante?")) {
-                  localStorage.removeItem("guest");
+                  localStorage.removeItem(progressKey());
                   localStorage.removeItem("trilhume-study-v1");
                   if (!account) P(empty);
                 }
@@ -415,7 +438,7 @@ function App() {
             </button>
             <Link to="/conta">
               <UserRound size={18} />
-              {account ? "Conta" : "Entrar"}
+              {account || pilotUid ? "Conta" : "Entrar"}
             </Link>
           </div>
         </div>
@@ -476,7 +499,7 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  <BrowserRouter>
+  <Router>
     <App />
-  </BrowserRouter>,
+  </Router>,
 );

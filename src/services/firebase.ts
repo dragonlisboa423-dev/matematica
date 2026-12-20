@@ -16,6 +16,7 @@ export const auth = configured
   ? getAuth(
       initializeApp({
         apiKey: e.VITE_FIREBASE_API_KEY,
+        appId: e.VITE_FIREBASE_APP_ID,
         projectId: e.VITE_FIREBASE_PROJECT_ID,
         authDomain: e.VITE_FIREBASE_AUTH_DOMAIN,
       }),
