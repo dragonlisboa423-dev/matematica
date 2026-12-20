@@ -1,0 +1,56 @@
+{
+  "topics": 303,
+  "prior_topics": 112,
+  "new_topics": 191,
+  "years": {
+    "6": {
+      "topics": 68,
+      "modules": 13,
+      "exercises": 2720,
+      "examples": 340,
+      "assessment": 544
+    },
+    "7": {
+      "topics": 44,
+      "modules": 10,
+      "exercises": 1760,
+      "examples": 220,
+      "assessment": 352
+    },
+    "8": {
+      "topics": 43,
+      "modules": 9,
+      "exercises": 1720,
+      "examples": 215,
+      "assessment": 344
+    },
+    "9": {
+      "topics": 46,
+      "modules": 10,
+      "exercises": 1840,
+      "examples": 230,
+      "assessment": 368
+    },
+    "1": {
+      "topics": 47,
+      "modules": 9,
+      "exercises": 1880,
+      "examples": 235,
+      "assessment": 376
+    },
+    "2": {
+      "topics": 55,
+      "modules": 11,
+      "exercises": 2200,
+      "examples": 275,
+      "assessment": 440
+    }
+  },
+  "exercises": 12120,
+  "examples": 1515,
+  "assessment": 2424,
+  "images": 57,
+  "new_numeric_consistency_checked": 7560,
+  "new_open_or_symbolic": 2563,
+  "new_revision_topics": 21
+}

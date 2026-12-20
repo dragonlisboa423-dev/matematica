@@ -57,4 +57,4 @@ export type Material = {
   access: string;
   position: number;
 };
-export const staticPilot = import.meta.env.MODE === "pages";
+export const staticPilot = import.meta.env?.MODE === "pages";

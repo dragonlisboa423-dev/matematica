@@ -1,3 +1,4 @@
+import { editorial } from "./editorial";
 import { z } from "zod";
 import { drill, numeric } from "./drills";
 import type { Env } from "./identity";
@@ -24,6 +25,8 @@ export async function course(
   admin = false,
   query = new URLSearchParams(),
 ) {
+  if (route === "editorial" || route === "editorial-answer")
+    return editorial(env, route, body, uid, query);
   const q = (s: string, ...args: (string | number)[]) =>
     env.DB.prepare(s).bind(...args);
   const send = (d: unknown, status = 200) =>
@@ -190,13 +193,19 @@ export async function course(
   }
   if (route === "index") {
     const rows = await q(
-      `SELECT l.id,l.stage,l.body,(SELECT count(*) FROM course_items WHERE lesson=l.id AND kind='numeric') quantity FROM course_lessons l JOIN course_units u ON u.id=l.unit WHERE ${permitted} ORDER BY u.position,coalesce(json_extract(l.body,'$.position'),cast(substr(l.id,3) AS integer)),cast(substr(l.id,3) AS integer)`,
-    ).all<{ body: string; stage: string; quantity: number }>();
+      `SELECT l.id,l.stage,l.body,(SELECT count(*) FROM course_items WHERE lesson=l.id AND kind='numeric') quantity, (SELECT count(*) FROM editorial_topics WHERE lesson=l.id) editorial_count FROM course_lessons l JOIN course_units u ON u.id=l.unit WHERE ${permitted} ORDER BY u.position,coalesce(json_extract(l.body,'$.position'),cast(substr(l.id,3) AS integer)),cast(substr(l.id,3) AS integer)`,
+    ).all<{
+      body: string;
+      stage: string;
+      quantity: number;
+      editorial_count: number;
+    }>();
     return send(
       rows.results.map((r) => ({
         ...JSON.parse(r.body),
         stage: r.stage,
         quantity: r.quantity,
+        editorial: env.COURSE_PREVIEW === "local" && r.editorial_count > 0,
       })),
     );
   }

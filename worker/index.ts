@@ -107,9 +107,17 @@ async function serve(req: Request, env: Env) {
   const courseRoute = path.startsWith("/api/course/") ? path.slice(12) : "";
   if (
     courseRoute === "index" ||
-    (courseRoute === "task" && !req.headers.has("authorization"))
+    (["task", "editorial", "editorial-answer"].includes(courseRoute) &&
+      !req.headers.has("authorization"))
   )
-    return course(env, courseRoute, post ? await read() : null);
+    return course(
+      env,
+      courseRoute,
+      post ? await read() : null,
+      undefined,
+      false,
+      params,
+    );
   if (path === "/api/ai") return invalid(503);
   if (path === "/api/library")
     return json(

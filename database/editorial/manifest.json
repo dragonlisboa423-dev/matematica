@@ -1,0 +1,4854 @@
+{
+  "repository": "dragonlisboa423-dev/matematica",
+  "inventory_source": "docs/CURRICULUM_MAP.md + database/course/targets.json; IDs por módulo; consultados 20/12/2026",
+  "topics": [
+    {
+      "id": "6-1t1",
+      "title": "História dos sistemas de numeração",
+      "year": 6,
+      "module": "6-1",
+      "json": "conteudos/6-1/6-1t1.json",
+      "markdown": "conteudos/6-1/6-1t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/posição.png"
+      ]
+    },
+    {
+      "id": "6-1t2",
+      "title": "Sistema de numeração decimal",
+      "year": 6,
+      "module": "6-1",
+      "json": "conteudos/6-1/6-1t2.json",
+      "markdown": "conteudos/6-1/6-1t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/posição.png"
+      ]
+    },
+    {
+      "id": "6-1t3",
+      "title": "Ordens e classes",
+      "year": 6,
+      "module": "6-1",
+      "json": "conteudos/6-1/6-1t3.json",
+      "markdown": "conteudos/6-1/6-1t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/posição.png"
+      ]
+    },
+    {
+      "id": "6-1t4",
+      "title": "Valor posicional",
+      "year": 6,
+      "module": "6-1",
+      "json": "conteudos/6-1/6-1t4.json",
+      "markdown": "conteudos/6-1/6-1t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/posição.png"
+      ]
+    },
+    {
+      "id": "6-1t5",
+      "title": "Números naturais",
+      "year": 6,
+      "module": "6-1",
+      "json": "conteudos/6-1/6-1t5.json",
+      "markdown": "conteudos/6-1/6-1t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "6-1t6",
+      "title": "Comparação e ordenação",
+      "year": 6,
+      "module": "6-1",
+      "json": "conteudos/6-1/6-1t6.json",
+      "markdown": "conteudos/6-1/6-1t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "6-1t7",
+      "title": "Reta numérica",
+      "year": 6,
+      "module": "6-1",
+      "json": "conteudos/6-1/6-1t7.json",
+      "markdown": "conteudos/6-1/6-1t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "6-2t1",
+      "title": "Adição",
+      "year": 6,
+      "module": "6-2",
+      "json": "conteudos/6-2/6-2t1.json",
+      "markdown": "conteudos/6-2/6-2t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/operações.png"
+      ]
+    },
+    {
+      "id": "6-2t2",
+      "title": "Subtração",
+      "year": 6,
+      "module": "6-2",
+      "json": "conteudos/6-2/6-2t2.json",
+      "markdown": "conteudos/6-2/6-2t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/operações.png"
+      ]
+    },
+    {
+      "id": "6-2t3",
+      "title": "Multiplicação",
+      "year": 6,
+      "module": "6-2",
+      "json": "conteudos/6-2/6-2t3.json",
+      "markdown": "conteudos/6-2/6-2t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/operações.png"
+      ]
+    },
+    {
+      "id": "6-2t4",
+      "title": "Divisão",
+      "year": 6,
+      "module": "6-2",
+      "json": "conteudos/6-2/6-2t4.json",
+      "markdown": "conteudos/6-2/6-2t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/operações.png"
+      ]
+    },
+    {
+      "id": "6-2t5",
+      "title": "Propriedades das operações",
+      "year": 6,
+      "module": "6-2",
+      "json": "conteudos/6-2/6-2t5.json",
+      "markdown": "conteudos/6-2/6-2t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/operações.png"
+      ]
+    },
+    {
+      "id": "6-2t6",
+      "title": "Expressões numéricas",
+      "year": 6,
+      "module": "6-2",
+      "json": "conteudos/6-2/6-2t6.json",
+      "markdown": "conteudos/6-2/6-2t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/operações.png"
+      ]
+    },
+    {
+      "id": "6-3t1",
+      "title": "Potenciação",
+      "year": 6,
+      "module": "6-3",
+      "json": "conteudos/6-3/6-3t1.json",
+      "markdown": "conteudos/6-3/6-3t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "6-3t2",
+      "title": "Introdução à radiciação",
+      "year": 6,
+      "module": "6-3",
+      "json": "conteudos/6-3/6-3t2.json",
+      "markdown": "conteudos/6-3/6-3t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "6-3t3",
+      "title": "Estimativas e arredondamentos",
+      "year": 6,
+      "module": "6-3",
+      "json": "conteudos/6-3/6-3t3.json",
+      "markdown": "conteudos/6-3/6-3t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "6-4t1",
+      "title": "Múltiplos e divisores",
+      "year": 6,
+      "module": "6-4",
+      "json": "conteudos/6-4/6-4t1.json",
+      "markdown": "conteudos/6-4/6-4t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/divisibilidade.png"
+      ]
+    },
+    {
+      "id": "6-4t2",
+      "title": "Critérios de divisibilidade",
+      "year": 6,
+      "module": "6-4",
+      "json": "conteudos/6-4/6-4t2.json",
+      "markdown": "conteudos/6-4/6-4t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/divisibilidade.png"
+      ]
+    },
+    {
+      "id": "6-4t3",
+      "title": "Números primos e compostos",
+      "year": 6,
+      "module": "6-4",
+      "json": "conteudos/6-4/6-4t3.json",
+      "markdown": "conteudos/6-4/6-4t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/divisibilidade.png"
+      ]
+    },
+    {
+      "id": "6-4t4",
+      "title": "Decomposição em fatores primos",
+      "year": 6,
+      "module": "6-4",
+      "json": "conteudos/6-4/6-4t4.json",
+      "markdown": "conteudos/6-4/6-4t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/divisibilidade.png"
+      ]
+    },
+    {
+      "id": "6-4t5",
+      "title": "Introdução ao MMC e MDC",
+      "year": 6,
+      "module": "6-4",
+      "json": "conteudos/6-4/6-4t5.json",
+      "markdown": "conteudos/6-4/6-4t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/divisibilidade.png"
+      ]
+    },
+    {
+      "id": "6-5t1",
+      "title": "Conceito de fração",
+      "year": 6,
+      "module": "6-5",
+      "json": "conteudos/6-5/6-5t1.json",
+      "markdown": "conteudos/6-5/6-5t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "6-5t2",
+      "title": "Representações gráficas",
+      "year": 6,
+      "module": "6-5",
+      "json": "conteudos/6-5/6-5t2.json",
+      "markdown": "conteudos/6-5/6-5t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "6-5t3",
+      "title": "Frações próprias e impróprias",
+      "year": 6,
+      "module": "6-5",
+      "json": "conteudos/6-5/6-5t3.json",
+      "markdown": "conteudos/6-5/6-5t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "6-5t4",
+      "title": "Números mistos",
+      "year": 6,
+      "module": "6-5",
+      "json": "conteudos/6-5/6-5t4.json",
+      "markdown": "conteudos/6-5/6-5t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "6-5t5",
+      "title": "Frações equivalentes",
+      "year": 6,
+      "module": "6-5",
+      "json": "conteudos/6-5/6-5t5.json",
+      "markdown": "conteudos/6-5/6-5t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "6-5t6",
+      "title": "Simplificação",
+      "year": 6,
+      "module": "6-5",
+      "json": "conteudos/6-5/6-5t6.json",
+      "markdown": "conteudos/6-5/6-5t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "6-5t7",
+      "title": "Comparação",
+      "year": 6,
+      "module": "6-5",
+      "json": "conteudos/6-5/6-5t7.json",
+      "markdown": "conteudos/6-5/6-5t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "6-6t1",
+      "title": "Operações com frações",
+      "year": 6,
+      "module": "6-6",
+      "json": "conteudos/6-6/6-6t1.json",
+      "markdown": "conteudos/6-6/6-6t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "6-6t2",
+      "title": "Números decimais",
+      "year": 6,
+      "module": "6-6",
+      "json": "conteudos/6-6/6-6t2.json",
+      "markdown": "conteudos/6-6/6-6t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/posição.png"
+      ]
+    },
+    {
+      "id": "6-6t3",
+      "title": "Conversão entre frações e decimais",
+      "year": 6,
+      "module": "6-6",
+      "json": "conteudos/6-6/6-6t3.json",
+      "markdown": "conteudos/6-6/6-6t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "6-6t4",
+      "title": "Operações com números decimais",
+      "year": 6,
+      "module": "6-6",
+      "json": "conteudos/6-6/6-6t4.json",
+      "markdown": "conteudos/6-6/6-6t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/posição.png"
+      ]
+    },
+    {
+      "id": "6-6t5",
+      "title": "Porcentagens básicas",
+      "year": 6,
+      "module": "6-6",
+      "json": "conteudos/6-6/6-6t5.json",
+      "markdown": "conteudos/6-6/6-6t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/porcentagem.png"
+      ]
+    },
+    {
+      "id": "6-7t1",
+      "title": "Regularidades",
+      "year": 6,
+      "module": "6-7",
+      "json": "conteudos/6-7/6-7t1.json",
+      "markdown": "conteudos/6-7/6-7t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sequências.png"
+      ]
+    },
+    {
+      "id": "6-7t2",
+      "title": "Sequências numéricas",
+      "year": 6,
+      "module": "6-7",
+      "json": "conteudos/6-7/6-7t2.json",
+      "markdown": "conteudos/6-7/6-7t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sequências.png"
+      ]
+    },
+    {
+      "id": "6-7t3",
+      "title": "Igualdade matemática",
+      "year": 6,
+      "module": "6-7",
+      "json": "conteudos/6-7/6-7t3.json",
+      "markdown": "conteudos/6-7/6-7t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/balança.png"
+      ]
+    },
+    {
+      "id": "6-7t4",
+      "title": "Propriedades da igualdade",
+      "year": 6,
+      "module": "6-7",
+      "json": "conteudos/6-7/6-7t4.json",
+      "markdown": "conteudos/6-7/6-7t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/balança.png"
+      ]
+    },
+    {
+      "id": "6-7t5",
+      "title": "Valores desconhecidos",
+      "year": 6,
+      "module": "6-7",
+      "json": "conteudos/6-7/6-7t5.json",
+      "markdown": "conteudos/6-7/6-7t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "6-7t6",
+      "title": "Partilha em partes desiguais",
+      "year": 6,
+      "module": "6-7",
+      "json": "conteudos/6-7/6-7t6.json",
+      "markdown": "conteudos/6-7/6-7t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/proporção.png"
+      ]
+    },
+    {
+      "id": "6-8t1",
+      "title": "Ponto, reta e plano",
+      "year": 6,
+      "module": "6-8",
+      "json": "conteudos/6-8/6-8t1.json",
+      "markdown": "conteudos/6-8/6-8t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/polígonos.png"
+      ]
+    },
+    {
+      "id": "6-8t2",
+      "title": "Segmentos e semirretas",
+      "year": 6,
+      "module": "6-8",
+      "json": "conteudos/6-8/6-8t2.json",
+      "markdown": "conteudos/6-8/6-8t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "6-8t3",
+      "title": "Retas paralelas e perpendiculares",
+      "year": 6,
+      "module": "6-8",
+      "json": "conteudos/6-8/6-8t3.json",
+      "markdown": "conteudos/6-8/6-8t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ângulos.png"
+      ]
+    },
+    {
+      "id": "6-8t4",
+      "title": "Ângulos",
+      "year": 6,
+      "module": "6-8",
+      "json": "conteudos/6-8/6-8t4.json",
+      "markdown": "conteudos/6-8/6-8t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ângulos.png"
+      ]
+    },
+    {
+      "id": "6-8t5",
+      "title": "Polígonos",
+      "year": 6,
+      "module": "6-8",
+      "json": "conteudos/6-8/6-8t5.json",
+      "markdown": "conteudos/6-8/6-8t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/polígonos.png"
+      ]
+    },
+    {
+      "id": "6-8t6",
+      "title": "Triângulos",
+      "year": 6,
+      "module": "6-8",
+      "json": "conteudos/6-8/6-8t6.json",
+      "markdown": "conteudos/6-8/6-8t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/triângulo.png"
+      ]
+    },
+    {
+      "id": "6-8t7",
+      "title": "Quadriláteros",
+      "year": 6,
+      "module": "6-8",
+      "json": "conteudos/6-8/6-8t7.json",
+      "markdown": "conteudos/6-8/6-8t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "lote anterior preservado",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/polígonos.png"
+      ]
+    },
+    {
+      "id": "6-9t1",
+      "title": "Sólidos geométricos",
+      "year": 6,
+      "module": "6-9",
+      "json": "conteudos/6-9/6-9t1.json",
+      "markdown": "conteudos/6-9/6-9t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sólidos.png"
+      ]
+    },
+    {
+      "id": "6-9t2",
+      "title": "Prismas e pirâmides",
+      "year": 6,
+      "module": "6-9",
+      "json": "conteudos/6-9/6-9t2.json",
+      "markdown": "conteudos/6-9/6-9t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sólidos.png"
+      ]
+    },
+    {
+      "id": "6-9t3",
+      "title": "Planificações",
+      "year": 6,
+      "module": "6-9",
+      "json": "conteudos/6-9/6-9t3.json",
+      "markdown": "conteudos/6-9/6-9t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/planificação.png"
+      ]
+    },
+    {
+      "id": "6-9t4",
+      "title": "Ampliação e redução",
+      "year": 6,
+      "module": "6-9",
+      "json": "conteudos/6-9/6-9t4.json",
+      "markdown": "conteudos/6-9/6-9t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/escala.png"
+      ]
+    },
+    {
+      "id": "6-9t5",
+      "title": "Plano cartesiano introdutório",
+      "year": 6,
+      "module": "6-9",
+      "json": "conteudos/6-9/6-9t5.json",
+      "markdown": "conteudos/6-9/6-9t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "6-10t1",
+      "title": "Comprimento",
+      "year": 6,
+      "module": "6-10",
+      "json": "conteudos/6-10/6-10t1.json",
+      "markdown": "conteudos/6-10/6-10t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/medidas.png"
+      ]
+    },
+    {
+      "id": "6-10t2",
+      "title": "Massa",
+      "year": 6,
+      "module": "6-10",
+      "json": "conteudos/6-10/6-10t2.json",
+      "markdown": "conteudos/6-10/6-10t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/medidas.png"
+      ]
+    },
+    {
+      "id": "6-10t3",
+      "title": "Tempo",
+      "year": 6,
+      "module": "6-10",
+      "json": "conteudos/6-10/6-10t3.json",
+      "markdown": "conteudos/6-10/6-10t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/medidas.png"
+      ]
+    },
+    {
+      "id": "6-10t4",
+      "title": "Temperatura",
+      "year": 6,
+      "module": "6-10",
+      "json": "conteudos/6-10/6-10t4.json",
+      "markdown": "conteudos/6-10/6-10t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "6-10t5",
+      "title": "Capacidade",
+      "year": 6,
+      "module": "6-10",
+      "json": "conteudos/6-10/6-10t5.json",
+      "markdown": "conteudos/6-10/6-10t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/medidas.png"
+      ]
+    },
+    {
+      "id": "6-10t6",
+      "title": "Superfície",
+      "year": 6,
+      "module": "6-10",
+      "json": "conteudos/6-10/6-10t6.json",
+      "markdown": "conteudos/6-10/6-10t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/área.png"
+      ]
+    },
+    {
+      "id": "6-10t7",
+      "title": "Volume",
+      "year": 6,
+      "module": "6-10",
+      "json": "conteudos/6-10/6-10t7.json",
+      "markdown": "conteudos/6-10/6-10t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/volume.png"
+      ]
+    },
+    {
+      "id": "6-10t8",
+      "title": "Conversões de unidades",
+      "year": 6,
+      "module": "6-10",
+      "json": "conteudos/6-10/6-10t8.json",
+      "markdown": "conteudos/6-10/6-10t8.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/medidas.png"
+      ]
+    },
+    {
+      "id": "6-11t1",
+      "title": "Perímetro",
+      "year": 6,
+      "module": "6-11",
+      "json": "conteudos/6-11/6-11t1.json",
+      "markdown": "conteudos/6-11/6-11t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/perímetro.png"
+      ]
+    },
+    {
+      "id": "6-11t2",
+      "title": "Área de figuras planas básicas",
+      "year": 6,
+      "module": "6-11",
+      "json": "conteudos/6-11/6-11t2.json",
+      "markdown": "conteudos/6-11/6-11t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/área.png"
+      ]
+    },
+    {
+      "id": "6-12t1",
+      "title": "Possibilidades",
+      "year": 6,
+      "module": "6-12",
+      "json": "conteudos/6-12/6-12t1.json",
+      "markdown": "conteudos/6-12/6-12t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/árvore.png"
+      ]
+    },
+    {
+      "id": "6-12t2",
+      "title": "Eventos aleatórios",
+      "year": 6,
+      "module": "6-12",
+      "json": "conteudos/6-12/6-12t2.json",
+      "markdown": "conteudos/6-12/6-12t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/árvore.png"
+      ]
+    },
+    {
+      "id": "6-12t3",
+      "title": "Probabilidade simples",
+      "year": 6,
+      "module": "6-12",
+      "json": "conteudos/6-12/6-12t3.json",
+      "markdown": "conteudos/6-12/6-12t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/probabilidade.png"
+      ]
+    },
+    {
+      "id": "6-13t1",
+      "title": "Tabelas",
+      "year": 6,
+      "module": "6-13",
+      "json": "conteudos/6-13/6-13t1.json",
+      "markdown": "conteudos/6-13/6-13t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/dados.png"
+      ]
+    },
+    {
+      "id": "6-13t2",
+      "title": "Gráficos",
+      "year": 6,
+      "module": "6-13",
+      "json": "conteudos/6-13/6-13t2.json",
+      "markdown": "conteudos/6-13/6-13t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/dados.png"
+      ]
+    },
+    {
+      "id": "6-13t3",
+      "title": "Coleta e organização de dados",
+      "year": 6,
+      "module": "6-13",
+      "json": "conteudos/6-13/6-13t3.json",
+      "markdown": "conteudos/6-13/6-13t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/dados.png"
+      ]
+    },
+    {
+      "id": "6-13t4",
+      "title": "Pesquisas estatísticas introdutórias",
+      "year": 6,
+      "module": "6-13",
+      "json": "conteudos/6-13/6-13t4.json",
+      "markdown": "conteudos/6-13/6-13t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/amostra.png"
+      ]
+    },
+    {
+      "id": "7-1t1",
+      "title": "Revisão e aprofundamento de MMC e MDC",
+      "year": 7,
+      "module": "7-1",
+      "json": "conteudos/7-1/7-1t1.json",
+      "markdown": "conteudos/7-1/7-1t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/divisibilidade.png"
+      ]
+    },
+    {
+      "id": "7-1t2",
+      "title": "Números inteiros",
+      "year": 7,
+      "module": "7-1",
+      "json": "conteudos/7-1/7-1t2.json",
+      "markdown": "conteudos/7-1/7-1t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "7-1t3",
+      "title": "Números negativos",
+      "year": 7,
+      "module": "7-1",
+      "json": "conteudos/7-1/7-1t3.json",
+      "markdown": "conteudos/7-1/7-1t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "7-1t4",
+      "title": "Módulo e números opostos",
+      "year": 7,
+      "module": "7-1",
+      "json": "conteudos/7-1/7-1t4.json",
+      "markdown": "conteudos/7-1/7-1t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "7-1t5",
+      "title": "Operações com inteiros",
+      "year": 7,
+      "module": "7-1",
+      "json": "conteudos/7-1/7-1t5.json",
+      "markdown": "conteudos/7-1/7-1t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "7-2t1",
+      "title": "Números racionais",
+      "year": 7,
+      "module": "7-2",
+      "json": "conteudos/7-2/7-2t1.json",
+      "markdown": "conteudos/7-2/7-2t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "7-2t2",
+      "title": "Operações com números racionais",
+      "year": 7,
+      "module": "7-2",
+      "json": "conteudos/7-2/7-2t2.json",
+      "markdown": "conteudos/7-2/7-2t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "7-2t3",
+      "title": "Potenciação",
+      "year": 7,
+      "module": "7-2",
+      "json": "conteudos/7-2/7-2t3.json",
+      "markdown": "conteudos/7-2/7-2t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "7-2t4",
+      "title": "Radiciação",
+      "year": 7,
+      "module": "7-2",
+      "json": "conteudos/7-2/7-2t4.json",
+      "markdown": "conteudos/7-2/7-2t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "7-3t1",
+      "title": "Razões e proporções",
+      "year": 7,
+      "module": "7-3",
+      "json": "conteudos/7-3/7-3t1.json",
+      "markdown": "conteudos/7-3/7-3t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/proporção.png"
+      ]
+    },
+    {
+      "id": "7-3t2",
+      "title": "Grandezas diretamente proporcionais",
+      "year": 7,
+      "module": "7-3",
+      "json": "conteudos/7-3/7-3t2.json",
+      "markdown": "conteudos/7-3/7-3t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/direta.png"
+      ]
+    },
+    {
+      "id": "7-3t3",
+      "title": "Grandezas inversamente proporcionais",
+      "year": 7,
+      "module": "7-3",
+      "json": "conteudos/7-3/7-3t3.json",
+      "markdown": "conteudos/7-3/7-3t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/inversa.png"
+      ]
+    },
+    {
+      "id": "7-3t4",
+      "title": "Regra de três simples",
+      "year": 7,
+      "module": "7-3",
+      "json": "conteudos/7-3/7-3t4.json",
+      "markdown": "conteudos/7-3/7-3t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/proporção.png"
+      ]
+    },
+    {
+      "id": "7-4t1",
+      "title": "Porcentagens",
+      "year": 7,
+      "module": "7-4",
+      "json": "conteudos/7-4/7-4t1.json",
+      "markdown": "conteudos/7-4/7-4t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/porcentagem.png"
+      ]
+    },
+    {
+      "id": "7-4t2",
+      "title": "Acréscimos e descontos",
+      "year": 7,
+      "module": "7-4",
+      "json": "conteudos/7-4/7-4t2.json",
+      "markdown": "conteudos/7-4/7-4t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/porcentagem.png"
+      ]
+    },
+    {
+      "id": "7-4t3",
+      "title": "Educação financeira introdutória",
+      "year": 7,
+      "module": "7-4",
+      "json": "conteudos/7-4/7-4t3.json",
+      "markdown": "conteudos/7-4/7-4t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    },
+    {
+      "id": "7-5t1",
+      "title": "Linguagem algébrica",
+      "year": 7,
+      "module": "7-5",
+      "json": "conteudos/7-5/7-5t1.json",
+      "markdown": "conteudos/7-5/7-5t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "7-5t2",
+      "title": "Variáveis e incógnitas",
+      "year": 7,
+      "module": "7-5",
+      "json": "conteudos/7-5/7-5t2.json",
+      "markdown": "conteudos/7-5/7-5t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "7-5t3",
+      "title": "Expressões algébricas",
+      "year": 7,
+      "module": "7-5",
+      "json": "conteudos/7-5/7-5t3.json",
+      "markdown": "conteudos/7-5/7-5t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "7-5t4",
+      "title": "Valor numérico",
+      "year": 7,
+      "module": "7-5",
+      "json": "conteudos/7-5/7-5t4.json",
+      "markdown": "conteudos/7-5/7-5t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "7-5t5",
+      "title": "Equações do primeiro grau",
+      "year": 7,
+      "module": "7-5",
+      "json": "conteudos/7-5/7-5t5.json",
+      "markdown": "conteudos/7-5/7-5t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/balança.png"
+      ]
+    },
+    {
+      "id": "7-5t6",
+      "title": "Problemas envolvendo equações",
+      "year": 7,
+      "module": "7-5",
+      "json": "conteudos/7-5/7-5t6.json",
+      "markdown": "conteudos/7-5/7-5t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/balança.png"
+      ]
+    },
+    {
+      "id": "7-5t7",
+      "title": "Sequências e regularidades",
+      "year": 7,
+      "module": "7-5",
+      "json": "conteudos/7-5/7-5t7.json",
+      "markdown": "conteudos/7-5/7-5t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sequências.png"
+      ]
+    },
+    {
+      "id": "7-6t1",
+      "title": "Plano cartesiano",
+      "year": 7,
+      "module": "7-6",
+      "json": "conteudos/7-6/7-6t1.json",
+      "markdown": "conteudos/7-6/7-6t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "7-6t2",
+      "title": "Transformações geométricas",
+      "year": 7,
+      "module": "7-6",
+      "json": "conteudos/7-6/7-6t2.json",
+      "markdown": "conteudos/7-6/7-6t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/transformação.png"
+      ]
+    },
+    {
+      "id": "7-6t3",
+      "title": "Simetria",
+      "year": 7,
+      "module": "7-6",
+      "json": "conteudos/7-6/7-6t3.json",
+      "markdown": "conteudos/7-6/7-6t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/simetria.png"
+      ]
+    },
+    {
+      "id": "7-6t4",
+      "title": "Rotação",
+      "year": 7,
+      "module": "7-6",
+      "json": "conteudos/7-6/7-6t4.json",
+      "markdown": "conteudos/7-6/7-6t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/rotação.png"
+      ]
+    },
+    {
+      "id": "7-6t5",
+      "title": "Translação",
+      "year": 7,
+      "module": "7-6",
+      "json": "conteudos/7-6/7-6t5.json",
+      "markdown": "conteudos/7-6/7-6t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/transformação.png"
+      ]
+    },
+    {
+      "id": "7-6t6",
+      "title": "Reflexão",
+      "year": 7,
+      "module": "7-6",
+      "json": "conteudos/7-6/7-6t6.json",
+      "markdown": "conteudos/7-6/7-6t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/simetria.png"
+      ]
+    },
+    {
+      "id": "7-7t1",
+      "title": "Circunferência e círculo",
+      "year": 7,
+      "module": "7-7",
+      "json": "conteudos/7-7/7-7t1.json",
+      "markdown": "conteudos/7-7/7-7t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/círculo.png"
+      ]
+    },
+    {
+      "id": "7-7t2",
+      "title": "Número pi",
+      "year": 7,
+      "module": "7-7",
+      "json": "conteudos/7-7/7-7t2.json",
+      "markdown": "conteudos/7-7/7-7t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/círculo.png"
+      ]
+    },
+    {
+      "id": "7-7t3",
+      "title": "Comprimento da circunferência",
+      "year": 7,
+      "module": "7-7",
+      "json": "conteudos/7-7/7-7t3.json",
+      "markdown": "conteudos/7-7/7-7t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/círculo.png"
+      ]
+    },
+    {
+      "id": "7-8t1",
+      "title": "Ângulos formados por retas paralelas e transversais",
+      "year": 7,
+      "module": "7-8",
+      "json": "conteudos/7-8/7-8t1.json",
+      "markdown": "conteudos/7-8/7-8t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ângulos.png"
+      ]
+    },
+    {
+      "id": "7-8t2",
+      "title": "Construção e classificação de triângulos",
+      "year": 7,
+      "module": "7-8",
+      "json": "conteudos/7-8/7-8t2.json",
+      "markdown": "conteudos/7-8/7-8t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/triângulo.png"
+      ]
+    },
+    {
+      "id": "7-8t3",
+      "title": "Condição de existência dos triângulos",
+      "year": 7,
+      "module": "7-8",
+      "json": "conteudos/7-8/7-8t3.json",
+      "markdown": "conteudos/7-8/7-8t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/triângulo.png"
+      ]
+    },
+    {
+      "id": "7-8t4",
+      "title": "Soma dos ângulos internos",
+      "year": 7,
+      "module": "7-8",
+      "json": "conteudos/7-8/7-8t4.json",
+      "markdown": "conteudos/7-8/7-8t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/triângulo.png"
+      ]
+    },
+    {
+      "id": "7-8t5",
+      "title": "Polígonos regulares",
+      "year": 7,
+      "module": "7-8",
+      "json": "conteudos/7-8/7-8t5.json",
+      "markdown": "conteudos/7-8/7-8t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/polígono.png"
+      ]
+    },
+    {
+      "id": "7-9t1",
+      "title": "Áreas de figuras planas",
+      "year": 7,
+      "module": "7-9",
+      "json": "conteudos/7-9/7-9t1.json",
+      "markdown": "conteudos/7-9/7-9t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/área.png"
+      ]
+    },
+    {
+      "id": "7-9t2",
+      "title": "Volume de blocos retangulares",
+      "year": 7,
+      "module": "7-9",
+      "json": "conteudos/7-9/7-9t2.json",
+      "markdown": "conteudos/7-9/7-9t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/volume.png"
+      ]
+    },
+    {
+      "id": "7-10t1",
+      "title": "Probabilidade experimental",
+      "year": 7,
+      "module": "7-10",
+      "json": "conteudos/7-10/7-10t1.json",
+      "markdown": "conteudos/7-10/7-10t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/probabilidade.png"
+      ]
+    },
+    {
+      "id": "7-10t2",
+      "title": "Média aritmética",
+      "year": 7,
+      "module": "7-10",
+      "json": "conteudos/7-10/7-10t2.json",
+      "markdown": "conteudos/7-10/7-10t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/média.png"
+      ]
+    },
+    {
+      "id": "7-10t3",
+      "title": "Amplitude",
+      "year": 7,
+      "module": "7-10",
+      "json": "conteudos/7-10/7-10t3.json",
+      "markdown": "conteudos/7-10/7-10t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/média.png"
+      ]
+    },
+    {
+      "id": "7-10t4",
+      "title": "Gráficos de setores",
+      "year": 7,
+      "module": "7-10",
+      "json": "conteudos/7-10/7-10t4.json",
+      "markdown": "conteudos/7-10/7-10t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/setores.png"
+      ]
+    },
+    {
+      "id": "7-10t5",
+      "title": "Pesquisas amostrais e censitárias",
+      "year": 7,
+      "module": "7-10",
+      "json": "conteudos/7-10/7-10t5.json",
+      "markdown": "conteudos/7-10/7-10t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/amostra.png"
+      ]
+    },
+    {
+      "id": "8-1t1",
+      "title": "Conjuntos numéricos",
+      "year": 8,
+      "module": "8-1",
+      "json": "conteudos/8-1/8-1t1.json",
+      "markdown": "conteudos/8-1/8-1t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "8-1t2",
+      "title": "Dízimas periódicas",
+      "year": 8,
+      "module": "8-1",
+      "json": "conteudos/8-1/8-1t2.json",
+      "markdown": "conteudos/8-1/8-1t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "8-1t3",
+      "title": "Fração geratriz",
+      "year": 8,
+      "module": "8-1",
+      "json": "conteudos/8-1/8-1t3.json",
+      "markdown": "conteudos/8-1/8-1t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "8-2t1",
+      "title": "Potências com expoentes inteiros",
+      "year": 8,
+      "module": "8-2",
+      "json": "conteudos/8-2/8-2t1.json",
+      "markdown": "conteudos/8-2/8-2t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "8-2t2",
+      "title": "Notação científica",
+      "year": 8,
+      "module": "8-2",
+      "json": "conteudos/8-2/8-2t2.json",
+      "markdown": "conteudos/8-2/8-2t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "8-2t3",
+      "title": "Propriedades das potências",
+      "year": 8,
+      "module": "8-2",
+      "json": "conteudos/8-2/8-2t3.json",
+      "markdown": "conteudos/8-2/8-2t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "8-2t4",
+      "title": "Radiciação",
+      "year": 8,
+      "module": "8-2",
+      "json": "conteudos/8-2/8-2t4.json",
+      "markdown": "conteudos/8-2/8-2t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "8-2t5",
+      "title": "Introdução aos números irracionais",
+      "year": 8,
+      "module": "8-2",
+      "json": "conteudos/8-2/8-2t5.json",
+      "markdown": "conteudos/8-2/8-2t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "8-3t1",
+      "title": "Porcentagens sucessivas",
+      "year": 8,
+      "module": "8-3",
+      "json": "conteudos/8-3/8-3t1.json",
+      "markdown": "conteudos/8-3/8-3t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/porcentagem.png"
+      ]
+    },
+    {
+      "id": "8-3t2",
+      "title": "Princípio multiplicativo",
+      "year": 8,
+      "module": "8-3",
+      "json": "conteudos/8-3/8-3t2.json",
+      "markdown": "conteudos/8-3/8-3t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/árvore.png"
+      ]
+    },
+    {
+      "id": "8-4t1",
+      "title": "Expressões algébricas",
+      "year": 8,
+      "module": "8-4",
+      "json": "conteudos/8-4/8-4t1.json",
+      "markdown": "conteudos/8-4/8-4t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "8-4t2",
+      "title": "Monômios",
+      "year": 8,
+      "module": "8-4",
+      "json": "conteudos/8-4/8-4t2.json",
+      "markdown": "conteudos/8-4/8-4t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "8-4t3",
+      "title": "Polinômios",
+      "year": 8,
+      "module": "8-4",
+      "json": "conteudos/8-4/8-4t3.json",
+      "markdown": "conteudos/8-4/8-4t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "8-4t4",
+      "title": "Operações com polinômios",
+      "year": 8,
+      "module": "8-4",
+      "json": "conteudos/8-4/8-4t4.json",
+      "markdown": "conteudos/8-4/8-4t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "8-4t5",
+      "title": "Produtos notáveis",
+      "year": 8,
+      "module": "8-4",
+      "json": "conteudos/8-4/8-4t5.json",
+      "markdown": "conteudos/8-4/8-4t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "8-4t6",
+      "title": "Fatoração introdutória",
+      "year": 8,
+      "module": "8-4",
+      "json": "conteudos/8-4/8-4t6.json",
+      "markdown": "conteudos/8-4/8-4t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "8-5t1",
+      "title": "Equações do primeiro grau",
+      "year": 8,
+      "module": "8-5",
+      "json": "conteudos/8-5/8-5t1.json",
+      "markdown": "conteudos/8-5/8-5t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/balança.png"
+      ]
+    },
+    {
+      "id": "8-5t2",
+      "title": "Equações lineares com duas incógnitas",
+      "year": 8,
+      "module": "8-5",
+      "json": "conteudos/8-5/8-5t2.json",
+      "markdown": "conteudos/8-5/8-5t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "8-5t3",
+      "title": "Sistemas de equações do primeiro grau",
+      "year": 8,
+      "module": "8-5",
+      "json": "conteudos/8-5/8-5t3.json",
+      "markdown": "conteudos/8-5/8-5t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "8-5t4",
+      "title": "Métodos de substituição e adição",
+      "year": 8,
+      "module": "8-5",
+      "json": "conteudos/8-5/8-5t4.json",
+      "markdown": "conteudos/8-5/8-5t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/balança.png"
+      ]
+    },
+    {
+      "id": "8-5t5",
+      "title": "Representação gráfica de sistemas",
+      "year": 8,
+      "module": "8-5",
+      "json": "conteudos/8-5/8-5t5.json",
+      "markdown": "conteudos/8-5/8-5t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "8-5t6",
+      "title": "Equações do segundo grau incompletas",
+      "year": 8,
+      "module": "8-5",
+      "json": "conteudos/8-5/8-5t6.json",
+      "markdown": "conteudos/8-5/8-5t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "8-6t1",
+      "title": "Sequências recursivas e não recursivas",
+      "year": 8,
+      "module": "8-6",
+      "json": "conteudos/8-6/8-6t1.json",
+      "markdown": "conteudos/8-6/8-6t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sequências.png"
+      ]
+    },
+    {
+      "id": "8-6t2",
+      "title": "Proporcionalidade",
+      "year": 8,
+      "module": "8-6",
+      "json": "conteudos/8-6/8-6t2.json",
+      "markdown": "conteudos/8-6/8-6t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/proporção.png"
+      ]
+    },
+    {
+      "id": "8-6t3",
+      "title": "Regra de três composta",
+      "year": 8,
+      "module": "8-6",
+      "json": "conteudos/8-6/8-6t3.json",
+      "markdown": "conteudos/8-6/8-6t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/proporção.png"
+      ]
+    },
+    {
+      "id": "8-6t4",
+      "title": "Grandezas não proporcionais",
+      "year": 8,
+      "module": "8-6",
+      "json": "conteudos/8-6/8-6t4.json",
+      "markdown": "conteudos/8-6/8-6t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/direta.png"
+      ]
+    },
+    {
+      "id": "8-7t1",
+      "title": "Congruência de triângulos",
+      "year": 8,
+      "module": "8-7",
+      "json": "conteudos/8-7/8-7t1.json",
+      "markdown": "conteudos/8-7/8-7t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/triângulo.png"
+      ]
+    },
+    {
+      "id": "8-7t2",
+      "title": "Propriedades dos quadriláteros",
+      "year": 8,
+      "module": "8-7",
+      "json": "conteudos/8-7/8-7t2.json",
+      "markdown": "conteudos/8-7/8-7t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/polígonos.png"
+      ]
+    },
+    {
+      "id": "8-7t3",
+      "title": "Mediatriz",
+      "year": 8,
+      "module": "8-7",
+      "json": "conteudos/8-7/8-7t3.json",
+      "markdown": "conteudos/8-7/8-7t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "8-7t4",
+      "title": "Bissetriz",
+      "year": 8,
+      "module": "8-7",
+      "json": "conteudos/8-7/8-7t4.json",
+      "markdown": "conteudos/8-7/8-7t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ângulos.png"
+      ]
+    },
+    {
+      "id": "8-7t5",
+      "title": "Construções geométricas",
+      "year": 8,
+      "module": "8-7",
+      "json": "conteudos/8-7/8-7t5.json",
+      "markdown": "conteudos/8-7/8-7t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/triângulo.png"
+      ]
+    },
+    {
+      "id": "8-7t6",
+      "title": "Transformações geométricas",
+      "year": 8,
+      "module": "8-7",
+      "json": "conteudos/8-7/8-7t6.json",
+      "markdown": "conteudos/8-7/8-7t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/transformação.png"
+      ]
+    },
+    {
+      "id": "8-8t1",
+      "title": "Áreas de figuras planas",
+      "year": 8,
+      "module": "8-8",
+      "json": "conteudos/8-8/8-8t1.json",
+      "markdown": "conteudos/8-8/8-8t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/área.png"
+      ]
+    },
+    {
+      "id": "8-8t2",
+      "title": "Área do círculo",
+      "year": 8,
+      "module": "8-8",
+      "json": "conteudos/8-8/8-8t2.json",
+      "markdown": "conteudos/8-8/8-8t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/círculo.png"
+      ]
+    },
+    {
+      "id": "8-8t3",
+      "title": "Volume de prismas retangulares",
+      "year": 8,
+      "module": "8-8",
+      "json": "conteudos/8-8/8-8t3.json",
+      "markdown": "conteudos/8-8/8-8t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/volume.png"
+      ]
+    },
+    {
+      "id": "8-8t4",
+      "title": "Capacidade e volume",
+      "year": 8,
+      "module": "8-8",
+      "json": "conteudos/8-8/8-8t4.json",
+      "markdown": "conteudos/8-8/8-8t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/medidas.png"
+      ]
+    },
+    {
+      "id": "8-9t1",
+      "title": "Espaço amostral",
+      "year": 8,
+      "module": "8-9",
+      "json": "conteudos/8-9/8-9t1.json",
+      "markdown": "conteudos/8-9/8-9t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/árvore.png"
+      ]
+    },
+    {
+      "id": "8-9t2",
+      "title": "Probabilidade",
+      "year": 8,
+      "module": "8-9",
+      "json": "conteudos/8-9/8-9t2.json",
+      "markdown": "conteudos/8-9/8-9t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/probabilidade.png"
+      ]
+    },
+    {
+      "id": "8-9t3",
+      "title": "Média, moda e mediana",
+      "year": 8,
+      "module": "8-9",
+      "json": "conteudos/8-9/8-9t3.json",
+      "markdown": "conteudos/8-9/8-9t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/média.png"
+      ]
+    },
+    {
+      "id": "8-9t4",
+      "title": "Frequência absoluta e relativa",
+      "year": 8,
+      "module": "8-9",
+      "json": "conteudos/8-9/8-9t4.json",
+      "markdown": "conteudos/8-9/8-9t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/dados.png"
+      ]
+    },
+    {
+      "id": "8-9t5",
+      "title": "Distribuição de frequências",
+      "year": 8,
+      "module": "8-9",
+      "json": "conteudos/8-9/8-9t5.json",
+      "markdown": "conteudos/8-9/8-9t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/dados.png"
+      ]
+    },
+    {
+      "id": "8-9t6",
+      "title": "Amostragem",
+      "year": 8,
+      "module": "8-9",
+      "json": "conteudos/8-9/8-9t6.json",
+      "markdown": "conteudos/8-9/8-9t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/amostra.png"
+      ]
+    },
+    {
+      "id": "8-9t7",
+      "title": "Interpretação crítica de gráficos",
+      "year": 8,
+      "module": "8-9",
+      "json": "conteudos/8-9/8-9t7.json",
+      "markdown": "conteudos/8-9/8-9t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/dados.png"
+      ]
+    },
+    {
+      "id": "9-1t1",
+      "title": "Números reais",
+      "year": 9,
+      "module": "9-1",
+      "json": "conteudos/9-1/9-1t1.json",
+      "markdown": "conteudos/9-1/9-1t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "9-1t2",
+      "title": "Números irracionais",
+      "year": 9,
+      "module": "9-1",
+      "json": "conteudos/9-1/9-1t2.json",
+      "markdown": "conteudos/9-1/9-1t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "9-1t3",
+      "title": "Intervalos numéricos",
+      "year": 9,
+      "module": "9-1",
+      "json": "conteudos/9-1/9-1t3.json",
+      "markdown": "conteudos/9-1/9-1t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "9-1t4",
+      "title": "Potências com expoentes fracionários",
+      "year": 9,
+      "module": "9-1",
+      "json": "conteudos/9-1/9-1t4.json",
+      "markdown": "conteudos/9-1/9-1t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "9-1t5",
+      "title": "Radicais",
+      "year": 9,
+      "module": "9-1",
+      "json": "conteudos/9-1/9-1t5.json",
+      "markdown": "conteudos/9-1/9-1t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "9-1t6",
+      "title": "Operações com radicais",
+      "year": 9,
+      "module": "9-1",
+      "json": "conteudos/9-1/9-1t6.json",
+      "markdown": "conteudos/9-1/9-1t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "9-1t7",
+      "title": "Racionalização",
+      "year": 9,
+      "module": "9-1",
+      "json": "conteudos/9-1/9-1t7.json",
+      "markdown": "conteudos/9-1/9-1t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/frações.png"
+      ]
+    },
+    {
+      "id": "9-1t8",
+      "title": "Notação científica",
+      "year": 9,
+      "module": "9-1",
+      "json": "conteudos/9-1/9-1t8.json",
+      "markdown": "conteudos/9-1/9-1t8.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "9-1t9",
+      "title": "Ordem de grandeza",
+      "year": 9,
+      "module": "9-1",
+      "json": "conteudos/9-1/9-1t9.json",
+      "markdown": "conteudos/9-1/9-1t9.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/potência.png"
+      ]
+    },
+    {
+      "id": "9-2t1",
+      "title": "Porcentagens sucessivas",
+      "year": 9,
+      "module": "9-2",
+      "json": "conteudos/9-2/9-2t1.json",
+      "markdown": "conteudos/9-2/9-2t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/porcentagem.png"
+      ]
+    },
+    {
+      "id": "9-2t2",
+      "title": "Juros simples",
+      "year": 9,
+      "module": "9-2",
+      "json": "conteudos/9-2/9-2t2.json",
+      "markdown": "conteudos/9-2/9-2t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    },
+    {
+      "id": "9-2t3",
+      "title": "Introdução aos juros compostos",
+      "year": 9,
+      "module": "9-2",
+      "json": "conteudos/9-2/9-2t3.json",
+      "markdown": "conteudos/9-2/9-2t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    },
+    {
+      "id": "9-3t1",
+      "title": "Produtos notáveis",
+      "year": 9,
+      "module": "9-3",
+      "json": "conteudos/9-3/9-3t1.json",
+      "markdown": "conteudos/9-3/9-3t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "9-3t2",
+      "title": "Fatoração algébrica",
+      "year": 9,
+      "module": "9-3",
+      "json": "conteudos/9-3/9-3t2.json",
+      "markdown": "conteudos/9-3/9-3t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "9-3t3",
+      "title": "Frações algébricas",
+      "year": 9,
+      "module": "9-3",
+      "json": "conteudos/9-3/9-3t3.json",
+      "markdown": "conteudos/9-3/9-3t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "9-4t1",
+      "title": "Equações do segundo grau",
+      "year": 9,
+      "module": "9-4",
+      "json": "conteudos/9-4/9-4t1.json",
+      "markdown": "conteudos/9-4/9-4t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "9-4t2",
+      "title": "Fórmula de Bhaskara",
+      "year": 9,
+      "module": "9-4",
+      "json": "conteudos/9-4/9-4t2.json",
+      "markdown": "conteudos/9-4/9-4t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "9-4t3",
+      "title": "Discriminante",
+      "year": 9,
+      "module": "9-4",
+      "json": "conteudos/9-4/9-4t3.json",
+      "markdown": "conteudos/9-4/9-4t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "9-4t4",
+      "title": "Soma e produto das raízes",
+      "year": 9,
+      "module": "9-4",
+      "json": "conteudos/9-4/9-4t4.json",
+      "markdown": "conteudos/9-4/9-4t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "9-4t5",
+      "title": "Equações biquadradas como aprofundamento",
+      "year": 9,
+      "module": "9-4",
+      "json": "conteudos/9-4/9-4t5.json",
+      "markdown": "conteudos/9-4/9-4t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "9-5t1",
+      "title": "Introdução às funções",
+      "year": 9,
+      "module": "9-5",
+      "json": "conteudos/9-5/9-5t1.json",
+      "markdown": "conteudos/9-5/9-5t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "9-5t2",
+      "title": "Função afim",
+      "year": 9,
+      "module": "9-5",
+      "json": "conteudos/9-5/9-5t2.json",
+      "markdown": "conteudos/9-5/9-5t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/retaafim.png"
+      ]
+    },
+    {
+      "id": "9-5t3",
+      "title": "Introdução à função quadrática",
+      "year": 9,
+      "module": "9-5",
+      "json": "conteudos/9-5/9-5t3.json",
+      "markdown": "conteudos/9-5/9-5t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "9-5t4",
+      "title": "Interpretação de gráficos",
+      "year": 9,
+      "module": "9-5",
+      "json": "conteudos/9-5/9-5t4.json",
+      "markdown": "conteudos/9-5/9-5t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/retaafim.png"
+      ]
+    },
+    {
+      "id": "9-6t1",
+      "title": "Razão entre grandezas diferentes",
+      "year": 9,
+      "module": "9-6",
+      "json": "conteudos/9-6/9-6t1.json",
+      "markdown": "conteudos/9-6/9-6t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/proporção.png"
+      ]
+    },
+    {
+      "id": "9-6t2",
+      "title": "Escalas",
+      "year": 9,
+      "module": "9-6",
+      "json": "conteudos/9-6/9-6t2.json",
+      "markdown": "conteudos/9-6/9-6t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/escala.png"
+      ]
+    },
+    {
+      "id": "9-6t3",
+      "title": "Velocidade média",
+      "year": 9,
+      "module": "9-6",
+      "json": "conteudos/9-6/9-6t3.json",
+      "markdown": "conteudos/9-6/9-6t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/proporção.png"
+      ]
+    },
+    {
+      "id": "9-6t4",
+      "title": "Densidade",
+      "year": 9,
+      "module": "9-6",
+      "json": "conteudos/9-6/9-6t4.json",
+      "markdown": "conteudos/9-6/9-6t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/volume.png"
+      ]
+    },
+    {
+      "id": "9-7t1",
+      "title": "Teorema de Tales",
+      "year": 9,
+      "module": "9-7",
+      "json": "conteudos/9-7/9-7t1.json",
+      "markdown": "conteudos/9-7/9-7t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/tales.png"
+      ]
+    },
+    {
+      "id": "9-7t2",
+      "title": "Semelhança de triângulos",
+      "year": 9,
+      "module": "9-7",
+      "json": "conteudos/9-7/9-7t2.json",
+      "markdown": "conteudos/9-7/9-7t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/escala.png"
+      ]
+    },
+    {
+      "id": "9-7t3",
+      "title": "Teorema de Pitágoras",
+      "year": 9,
+      "module": "9-7",
+      "json": "conteudos/9-7/9-7t3.json",
+      "markdown": "conteudos/9-7/9-7t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/pitagoras.png"
+      ]
+    },
+    {
+      "id": "9-7t4",
+      "title": "Relações métricas no triângulo retângulo",
+      "year": 9,
+      "module": "9-7",
+      "json": "conteudos/9-7/9-7t4.json",
+      "markdown": "conteudos/9-7/9-7t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/pitagoras.png"
+      ]
+    },
+    {
+      "id": "9-8t1",
+      "title": "Introdução à trigonometria",
+      "year": 9,
+      "module": "9-8",
+      "json": "conteudos/9-8/9-8t1.json",
+      "markdown": "conteudos/9-8/9-8t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigtri.png"
+      ]
+    },
+    {
+      "id": "9-8t2",
+      "title": "Seno, cosseno e tangente",
+      "year": 9,
+      "module": "9-8",
+      "json": "conteudos/9-8/9-8t2.json",
+      "markdown": "conteudos/9-8/9-8t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigtri.png"
+      ]
+    },
+    {
+      "id": "9-8t3",
+      "title": "Ângulos notáveis",
+      "year": 9,
+      "module": "9-8",
+      "json": "conteudos/9-8/9-8t3.json",
+      "markdown": "conteudos/9-8/9-8t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigtri.png"
+      ]
+    },
+    {
+      "id": "9-8t4",
+      "title": "Relações na circunferência",
+      "year": 9,
+      "module": "9-8",
+      "json": "conteudos/9-8/9-8t4.json",
+      "markdown": "conteudos/9-8/9-8t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/círculo.png"
+      ]
+    },
+    {
+      "id": "9-8t5",
+      "title": "Polígonos regulares",
+      "year": 9,
+      "module": "9-8",
+      "json": "conteudos/9-8/9-8t5.json",
+      "markdown": "conteudos/9-8/9-8t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/polígono.png"
+      ]
+    },
+    {
+      "id": "9-9t1",
+      "title": "Distância entre pontos",
+      "year": 9,
+      "module": "9-9",
+      "json": "conteudos/9-9/9-9t1.json",
+      "markdown": "conteudos/9-9/9-9t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "9-9t2",
+      "title": "Ponto médio",
+      "year": 9,
+      "module": "9-9",
+      "json": "conteudos/9-9/9-9t2.json",
+      "markdown": "conteudos/9-9/9-9t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "9-9t3",
+      "title": "Vistas ortogonais",
+      "year": 9,
+      "module": "9-9",
+      "json": "conteudos/9-9/9-9t3.json",
+      "markdown": "conteudos/9-9/9-9t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/vistas.png"
+      ]
+    },
+    {
+      "id": "9-9t4",
+      "title": "Volume de prismas e cilindros",
+      "year": 9,
+      "module": "9-9",
+      "json": "conteudos/9-9/9-9t4.json",
+      "markdown": "conteudos/9-9/9-9t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/volume.png"
+      ]
+    },
+    {
+      "id": "9-10t1",
+      "title": "Probabilidade de eventos dependentes e independentes",
+      "year": 9,
+      "module": "9-10",
+      "json": "conteudos/9-10/9-10t1.json",
+      "markdown": "conteudos/9-10/9-10t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/probabilidade.png"
+      ]
+    },
+    {
+      "id": "9-10t2",
+      "title": "Estatística descritiva",
+      "year": 9,
+      "module": "9-10",
+      "json": "conteudos/9-10/9-10t2.json",
+      "markdown": "conteudos/9-10/9-10t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/média.png"
+      ]
+    },
+    {
+      "id": "9-10t3",
+      "title": "Medidas de tendência central",
+      "year": 9,
+      "module": "9-10",
+      "json": "conteudos/9-10/9-10t3.json",
+      "markdown": "conteudos/9-10/9-10t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/média.png"
+      ]
+    },
+    {
+      "id": "9-10t4",
+      "title": "Medidas de dispersão introdutórias",
+      "year": 9,
+      "module": "9-10",
+      "json": "conteudos/9-10/9-10t4.json",
+      "markdown": "conteudos/9-10/9-10t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/média.png"
+      ]
+    },
+    {
+      "id": "9-10t5",
+      "title": "Análise crítica de pesquisas e gráficos",
+      "year": 9,
+      "module": "9-10",
+      "json": "conteudos/9-10/9-10t5.json",
+      "markdown": "conteudos/9-10/9-10t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/dados.png"
+      ]
+    },
+    {
+      "id": "1-1t1",
+      "title": "Fundamentos de lógica matemática",
+      "year": 1,
+      "module": "1-1",
+      "json": "conteudos/1-1/1-1t1.json",
+      "markdown": "conteudos/1-1/1-1t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/logica.png"
+      ]
+    },
+    {
+      "id": "1-1t2",
+      "title": "Proposições e conectivos",
+      "year": 1,
+      "module": "1-1",
+      "json": "conteudos/1-1/1-1t2.json",
+      "markdown": "conteudos/1-1/1-1t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/logica.png"
+      ]
+    },
+    {
+      "id": "1-1t3",
+      "title": "Teoria dos conjuntos",
+      "year": 1,
+      "module": "1-1",
+      "json": "conteudos/1-1/1-1t3.json",
+      "markdown": "conteudos/1-1/1-1t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/venn.png"
+      ]
+    },
+    {
+      "id": "1-1t4",
+      "title": "Operações entre conjuntos",
+      "year": 1,
+      "module": "1-1",
+      "json": "conteudos/1-1/1-1t4.json",
+      "markdown": "conteudos/1-1/1-1t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/venn.png"
+      ]
+    },
+    {
+      "id": "1-1t5",
+      "title": "Diagramas de Venn",
+      "year": 1,
+      "module": "1-1",
+      "json": "conteudos/1-1/1-1t5.json",
+      "markdown": "conteudos/1-1/1-1t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/venn.png"
+      ]
+    },
+    {
+      "id": "1-1t6",
+      "title": "Conjuntos numéricos",
+      "year": 1,
+      "module": "1-1",
+      "json": "conteudos/1-1/1-1t6.json",
+      "markdown": "conteudos/1-1/1-1t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "1-1t7",
+      "title": "Intervalos reais",
+      "year": 1,
+      "module": "1-1",
+      "json": "conteudos/1-1/1-1t7.json",
+      "markdown": "conteudos/1-1/1-1t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "1-2t1",
+      "title": "Módulo",
+      "year": 1,
+      "module": "1-2",
+      "json": "conteudos/1-2/1-2t1.json",
+      "markdown": "conteudos/1-2/1-2t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/reta.png"
+      ]
+    },
+    {
+      "id": "1-2t2",
+      "title": "Equações e inequações modulares",
+      "year": 1,
+      "module": "1-2",
+      "json": "conteudos/1-2/1-2t2.json",
+      "markdown": "conteudos/1-2/1-2t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/modular.png"
+      ]
+    },
+    {
+      "id": "1-2t3",
+      "title": "Revisão de álgebra",
+      "year": 1,
+      "module": "1-2",
+      "json": "conteudos/1-2/1-2t3.json",
+      "markdown": "conteudos/1-2/1-2t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/álgebra.png"
+      ]
+    },
+    {
+      "id": "1-2t4",
+      "title": "Equações e inequações do primeiro grau",
+      "year": 1,
+      "module": "1-2",
+      "json": "conteudos/1-2/1-2t4.json",
+      "markdown": "conteudos/1-2/1-2t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/balança.png"
+      ]
+    },
+    {
+      "id": "1-2t5",
+      "title": "Equações e inequações do segundo grau",
+      "year": 1,
+      "module": "1-2",
+      "json": "conteudos/1-2/1-2t5.json",
+      "markdown": "conteudos/1-2/1-2t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "1-2t6",
+      "title": "Sistemas de equações",
+      "year": 1,
+      "module": "1-2",
+      "json": "conteudos/1-2/1-2t6.json",
+      "markdown": "conteudos/1-2/1-2t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "1-3t1",
+      "title": "Relações e funções",
+      "year": 1,
+      "module": "1-3",
+      "json": "conteudos/1-3/1-3t1.json",
+      "markdown": "conteudos/1-3/1-3t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cartesiano.png"
+      ]
+    },
+    {
+      "id": "1-3t2",
+      "title": "Domínio, contradomínio e imagem",
+      "year": 1,
+      "module": "1-3",
+      "json": "conteudos/1-3/1-3t2.json",
+      "markdown": "conteudos/1-3/1-3t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/funcoes.png"
+      ]
+    },
+    {
+      "id": "1-3t3",
+      "title": "Zeros de funções",
+      "year": 1,
+      "module": "1-3",
+      "json": "conteudos/1-3/1-3t3.json",
+      "markdown": "conteudos/1-3/1-3t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/retaafim.png"
+      ]
+    },
+    {
+      "id": "1-3t4",
+      "title": "Crescimento e decrescimento",
+      "year": 1,
+      "module": "1-3",
+      "json": "conteudos/1-3/1-3t4.json",
+      "markdown": "conteudos/1-3/1-3t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/retaafim.png"
+      ]
+    },
+    {
+      "id": "1-3t5",
+      "title": "Estudo do sinal",
+      "year": 1,
+      "module": "1-3",
+      "json": "conteudos/1-3/1-3t5.json",
+      "markdown": "conteudos/1-3/1-3t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "1-3t6",
+      "title": "Funções injetoras, sobrejetoras e bijetoras",
+      "year": 1,
+      "module": "1-3",
+      "json": "conteudos/1-3/1-3t6.json",
+      "markdown": "conteudos/1-3/1-3t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/funcoes.png"
+      ]
+    },
+    {
+      "id": "1-4t1",
+      "title": "Função composta",
+      "year": 1,
+      "module": "1-4",
+      "json": "conteudos/1-4/1-4t1.json",
+      "markdown": "conteudos/1-4/1-4t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/funcoes.png"
+      ]
+    },
+    {
+      "id": "1-4t2",
+      "title": "Função inversa",
+      "year": 1,
+      "module": "1-4",
+      "json": "conteudos/1-4/1-4t2.json",
+      "markdown": "conteudos/1-4/1-4t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/funcoes.png"
+      ]
+    },
+    {
+      "id": "1-4t3",
+      "title": "Função afim",
+      "year": 1,
+      "module": "1-4",
+      "json": "conteudos/1-4/1-4t3.json",
+      "markdown": "conteudos/1-4/1-4t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/retaafim.png"
+      ]
+    },
+    {
+      "id": "1-4t4",
+      "title": "Função linear",
+      "year": 1,
+      "module": "1-4",
+      "json": "conteudos/1-4/1-4t4.json",
+      "markdown": "conteudos/1-4/1-4t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/direta.png"
+      ]
+    },
+    {
+      "id": "1-5t1",
+      "title": "Função quadrática",
+      "year": 1,
+      "module": "1-5",
+      "json": "conteudos/1-5/1-5t1.json",
+      "markdown": "conteudos/1-5/1-5t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "1-5t2",
+      "title": "Vértice da parábola",
+      "year": 1,
+      "module": "1-5",
+      "json": "conteudos/1-5/1-5t2.json",
+      "markdown": "conteudos/1-5/1-5t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "1-5t3",
+      "title": "Máximos e mínimos",
+      "year": 1,
+      "module": "1-5",
+      "json": "conteudos/1-5/1-5t3.json",
+      "markdown": "conteudos/1-5/1-5t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/parábola.png"
+      ]
+    },
+    {
+      "id": "1-5t4",
+      "title": "Função modular",
+      "year": 1,
+      "module": "1-5",
+      "json": "conteudos/1-5/1-5t4.json",
+      "markdown": "conteudos/1-5/1-5t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/modular.png"
+      ]
+    },
+    {
+      "id": "1-5t5",
+      "title": "Funções definidas por partes",
+      "year": 1,
+      "module": "1-5",
+      "json": "conteudos/1-5/1-5t5.json",
+      "markdown": "conteudos/1-5/1-5t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/modular.png"
+      ]
+    },
+    {
+      "id": "1-6t1",
+      "title": "Função exponencial",
+      "year": 1,
+      "module": "1-6",
+      "json": "conteudos/1-6/1-6t1.json",
+      "markdown": "conteudos/1-6/1-6t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/exponencial.png"
+      ]
+    },
+    {
+      "id": "1-6t2",
+      "title": "Equações exponenciais",
+      "year": 1,
+      "module": "1-6",
+      "json": "conteudos/1-6/1-6t2.json",
+      "markdown": "conteudos/1-6/1-6t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/exponencial.png"
+      ]
+    },
+    {
+      "id": "1-6t3",
+      "title": "Inequações exponenciais",
+      "year": 1,
+      "module": "1-6",
+      "json": "conteudos/1-6/1-6t3.json",
+      "markdown": "conteudos/1-6/1-6t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/exponencial.png"
+      ]
+    },
+    {
+      "id": "1-7t1",
+      "title": "Logaritmos",
+      "year": 1,
+      "module": "1-7",
+      "json": "conteudos/1-7/1-7t1.json",
+      "markdown": "conteudos/1-7/1-7t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/logaritmo.png"
+      ]
+    },
+    {
+      "id": "1-7t2",
+      "title": "Propriedades dos logaritmos",
+      "year": 1,
+      "module": "1-7",
+      "json": "conteudos/1-7/1-7t2.json",
+      "markdown": "conteudos/1-7/1-7t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/logaritmo.png"
+      ]
+    },
+    {
+      "id": "1-7t3",
+      "title": "Mudança de base",
+      "year": 1,
+      "module": "1-7",
+      "json": "conteudos/1-7/1-7t3.json",
+      "markdown": "conteudos/1-7/1-7t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/logaritmo.png"
+      ]
+    },
+    {
+      "id": "1-7t4",
+      "title": "Função logarítmica",
+      "year": 1,
+      "module": "1-7",
+      "json": "conteudos/1-7/1-7t4.json",
+      "markdown": "conteudos/1-7/1-7t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/logaritmo.png"
+      ]
+    },
+    {
+      "id": "1-7t5",
+      "title": "Equações e inequações logarítmicas",
+      "year": 1,
+      "module": "1-7",
+      "json": "conteudos/1-7/1-7t5.json",
+      "markdown": "conteudos/1-7/1-7t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/logaritmo.png"
+      ]
+    },
+    {
+      "id": "1-8t1",
+      "title": "Sequências",
+      "year": 1,
+      "module": "1-8",
+      "json": "conteudos/1-8/1-8t1.json",
+      "markdown": "conteudos/1-8/1-8t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sequências.png"
+      ]
+    },
+    {
+      "id": "1-8t2",
+      "title": "Progressão aritmética",
+      "year": 1,
+      "module": "1-8",
+      "json": "conteudos/1-8/1-8t2.json",
+      "markdown": "conteudos/1-8/1-8t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sequências.png"
+      ]
+    },
+    {
+      "id": "1-8t3",
+      "title": "Progressão geométrica",
+      "year": 1,
+      "module": "1-8",
+      "json": "conteudos/1-8/1-8t3.json",
+      "markdown": "conteudos/1-8/1-8t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/exponencial.png"
+      ]
+    },
+    {
+      "id": "1-8t4",
+      "title": "Soma de termos",
+      "year": 1,
+      "module": "1-8",
+      "json": "conteudos/1-8/1-8t4.json",
+      "markdown": "conteudos/1-8/1-8t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sequências.png"
+      ]
+    },
+    {
+      "id": "1-8t5",
+      "title": "Introdução à matemática financeira",
+      "year": 1,
+      "module": "1-8",
+      "json": "conteudos/1-8/1-8t5.json",
+      "markdown": "conteudos/1-8/1-8t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    },
+    {
+      "id": "1-9t1",
+      "title": "Geometria plana",
+      "year": 1,
+      "module": "1-9",
+      "json": "conteudos/1-9/1-9t1.json",
+      "markdown": "conteudos/1-9/1-9t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/área.png"
+      ]
+    },
+    {
+      "id": "1-9t2",
+      "title": "Semelhança e congruência",
+      "year": 1,
+      "module": "1-9",
+      "json": "conteudos/1-9/1-9t2.json",
+      "markdown": "conteudos/1-9/1-9t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/escala.png"
+      ]
+    },
+    {
+      "id": "1-9t3",
+      "title": "Relações métricas",
+      "year": 1,
+      "module": "1-9",
+      "json": "conteudos/1-9/1-9t3.json",
+      "markdown": "conteudos/1-9/1-9t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/pitagoras.png"
+      ]
+    },
+    {
+      "id": "1-9t4",
+      "title": "Trigonometria no triângulo retângulo",
+      "year": 1,
+      "module": "1-9",
+      "json": "conteudos/1-9/1-9t4.json",
+      "markdown": "conteudos/1-9/1-9t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigtri.png"
+      ]
+    },
+    {
+      "id": "1-9t5",
+      "title": "Estatística básica",
+      "year": 1,
+      "module": "1-9",
+      "json": "conteudos/1-9/1-9t5.json",
+      "markdown": "conteudos/1-9/1-9t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/média.png"
+      ]
+    },
+    {
+      "id": "1-9t6",
+      "title": "Modelagem matemática",
+      "year": 1,
+      "module": "1-9",
+      "json": "conteudos/1-9/1-9t6.json",
+      "markdown": "conteudos/1-9/1-9t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/retaafim.png"
+      ]
+    },
+    {
+      "id": "2-1t1",
+      "title": "Trigonometria avançada",
+      "year": 2,
+      "module": "2-1",
+      "json": "conteudos/2-1/2-1t1.json",
+      "markdown": "conteudos/2-1/2-1t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-1t2",
+      "title": "Arcos e ângulos",
+      "year": 2,
+      "module": "2-1",
+      "json": "conteudos/2-1/2-1t2.json",
+      "markdown": "conteudos/2-1/2-1t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-1t3",
+      "title": "Graus e radianos",
+      "year": 2,
+      "module": "2-1",
+      "json": "conteudos/2-1/2-1t3.json",
+      "markdown": "conteudos/2-1/2-1t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-1t4",
+      "title": "Ciclo trigonométrico",
+      "year": 2,
+      "module": "2-1",
+      "json": "conteudos/2-1/2-1t4.json",
+      "markdown": "conteudos/2-1/2-1t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-1t5",
+      "title": "Seno, cosseno e tangente",
+      "year": 2,
+      "module": "2-1",
+      "json": "conteudos/2-1/2-1t5.json",
+      "markdown": "conteudos/2-1/2-1t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-1t6",
+      "title": "Secante, cossecante e cotangente",
+      "year": 2,
+      "module": "2-1",
+      "json": "conteudos/2-1/2-1t6.json",
+      "markdown": "conteudos/2-1/2-1t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-1t7",
+      "title": "Relações trigonométricas fundamentais",
+      "year": 2,
+      "module": "2-1",
+      "json": "conteudos/2-1/2-1t7.json",
+      "markdown": "conteudos/2-1/2-1t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-1t8",
+      "title": "Redução ao primeiro quadrante",
+      "year": 2,
+      "module": "2-1",
+      "json": "conteudos/2-1/2-1t8.json",
+      "markdown": "conteudos/2-1/2-1t8.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-2t1",
+      "title": "Adição e subtração de arcos",
+      "year": 2,
+      "module": "2-2",
+      "json": "conteudos/2-2/2-2t1.json",
+      "markdown": "conteudos/2-2/2-2t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-2t2",
+      "title": "Arco duplo",
+      "year": 2,
+      "module": "2-2",
+      "json": "conteudos/2-2/2-2t2.json",
+      "markdown": "conteudos/2-2/2-2t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/ciclo.png"
+      ]
+    },
+    {
+      "id": "2-2t3",
+      "title": "Equações trigonométricas",
+      "year": 2,
+      "module": "2-2",
+      "json": "conteudos/2-2/2-2t3.json",
+      "markdown": "conteudos/2-2/2-2t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigonda.png"
+      ]
+    },
+    {
+      "id": "2-2t4",
+      "title": "Inequações trigonométricas",
+      "year": 2,
+      "module": "2-2",
+      "json": "conteudos/2-2/2-2t4.json",
+      "markdown": "conteudos/2-2/2-2t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigonda.png"
+      ]
+    },
+    {
+      "id": "2-2t5",
+      "title": "Funções trigonométricas",
+      "year": 2,
+      "module": "2-2",
+      "json": "conteudos/2-2/2-2t5.json",
+      "markdown": "conteudos/2-2/2-2t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigonda.png"
+      ]
+    },
+    {
+      "id": "2-2t6",
+      "title": "Amplitude e período",
+      "year": 2,
+      "module": "2-2",
+      "json": "conteudos/2-2/2-2t6.json",
+      "markdown": "conteudos/2-2/2-2t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigonda.png"
+      ]
+    },
+    {
+      "id": "2-3t1",
+      "title": "Lei dos senos",
+      "year": 2,
+      "module": "2-3",
+      "json": "conteudos/2-3/2-3t1.json",
+      "markdown": "conteudos/2-3/2-3t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigtri.png"
+      ]
+    },
+    {
+      "id": "2-3t2",
+      "title": "Lei dos cossenos",
+      "year": 2,
+      "module": "2-3",
+      "json": "conteudos/2-3/2-3t2.json",
+      "markdown": "conteudos/2-3/2-3t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/trigtri.png"
+      ]
+    },
+    {
+      "id": "2-4t1",
+      "title": "Matrizes",
+      "year": 2,
+      "module": "2-4",
+      "json": "conteudos/2-4/2-4t1.json",
+      "markdown": "conteudos/2-4/2-4t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/matriz.png"
+      ]
+    },
+    {
+      "id": "2-4t2",
+      "title": "Tipos de matrizes",
+      "year": 2,
+      "module": "2-4",
+      "json": "conteudos/2-4/2-4t2.json",
+      "markdown": "conteudos/2-4/2-4t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/matriz.png"
+      ]
+    },
+    {
+      "id": "2-4t3",
+      "title": "Operações matriciais",
+      "year": 2,
+      "module": "2-4",
+      "json": "conteudos/2-4/2-4t3.json",
+      "markdown": "conteudos/2-4/2-4t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/matriz.png"
+      ]
+    },
+    {
+      "id": "2-4t4",
+      "title": "Matriz inversa",
+      "year": 2,
+      "module": "2-4",
+      "json": "conteudos/2-4/2-4t4.json",
+      "markdown": "conteudos/2-4/2-4t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/matriz.png"
+      ]
+    },
+    {
+      "id": "2-4t5",
+      "title": "Determinantes",
+      "year": 2,
+      "module": "2-4",
+      "json": "conteudos/2-4/2-4t5.json",
+      "markdown": "conteudos/2-4/2-4t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/matriz.png"
+      ]
+    },
+    {
+      "id": "2-5t1",
+      "title": "Sistemas lineares",
+      "year": 2,
+      "module": "2-5",
+      "json": "conteudos/2-5/2-5t1.json",
+      "markdown": "conteudos/2-5/2-5t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/matriz.png"
+      ]
+    },
+    {
+      "id": "2-5t2",
+      "title": "Escalonamento",
+      "year": 2,
+      "module": "2-5",
+      "json": "conteudos/2-5/2-5t2.json",
+      "markdown": "conteudos/2-5/2-5t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/matriz.png"
+      ]
+    },
+    {
+      "id": "2-5t3",
+      "title": "Discussão de sistemas",
+      "year": 2,
+      "module": "2-5",
+      "json": "conteudos/2-5/2-5t3.json",
+      "markdown": "conteudos/2-5/2-5t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/matriz.png"
+      ]
+    },
+    {
+      "id": "2-6t1",
+      "title": "Análise combinatória",
+      "year": 2,
+      "module": "2-6",
+      "json": "conteudos/2-6/2-6t1.json",
+      "markdown": "conteudos/2-6/2-6t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/árvore.png"
+      ]
+    },
+    {
+      "id": "2-6t2",
+      "title": "Princípio fundamental da contagem",
+      "year": 2,
+      "module": "2-6",
+      "json": "conteudos/2-6/2-6t2.json",
+      "markdown": "conteudos/2-6/2-6t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/árvore.png"
+      ]
+    },
+    {
+      "id": "2-6t3",
+      "title": "Fatorial",
+      "year": 2,
+      "module": "2-6",
+      "json": "conteudos/2-6/2-6t3.json",
+      "markdown": "conteudos/2-6/2-6t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/combinatoria.png"
+      ]
+    },
+    {
+      "id": "2-6t4",
+      "title": "Permutações simples e com repetição",
+      "year": 2,
+      "module": "2-6",
+      "json": "conteudos/2-6/2-6t4.json",
+      "markdown": "conteudos/2-6/2-6t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/combinatoria.png"
+      ]
+    },
+    {
+      "id": "2-6t5",
+      "title": "Permutações circulares",
+      "year": 2,
+      "module": "2-6",
+      "json": "conteudos/2-6/2-6t5.json",
+      "markdown": "conteudos/2-6/2-6t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/combinatoria.png"
+      ]
+    },
+    {
+      "id": "2-6t6",
+      "title": "Arranjos",
+      "year": 2,
+      "module": "2-6",
+      "json": "conteudos/2-6/2-6t6.json",
+      "markdown": "conteudos/2-6/2-6t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/combinatoria.png"
+      ]
+    },
+    {
+      "id": "2-6t7",
+      "title": "Combinações",
+      "year": 2,
+      "module": "2-6",
+      "json": "conteudos/2-6/2-6t7.json",
+      "markdown": "conteudos/2-6/2-6t7.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/combinatoria.png"
+      ]
+    },
+    {
+      "id": "2-7t1",
+      "title": "Binômio de Newton",
+      "year": 2,
+      "module": "2-7",
+      "json": "conteudos/2-7/2-7t1.json",
+      "markdown": "conteudos/2-7/2-7t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/pascal.png"
+      ]
+    },
+    {
+      "id": "2-7t2",
+      "title": "Triângulo de Pascal",
+      "year": 2,
+      "module": "2-7",
+      "json": "conteudos/2-7/2-7t2.json",
+      "markdown": "conteudos/2-7/2-7t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/pascal.png"
+      ]
+    },
+    {
+      "id": "2-8t1",
+      "title": "Probabilidade",
+      "year": 2,
+      "module": "2-8",
+      "json": "conteudos/2-8/2-8t1.json",
+      "markdown": "conteudos/2-8/2-8t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/probabilidade.png"
+      ]
+    },
+    {
+      "id": "2-8t2",
+      "title": "Probabilidade condicional",
+      "year": 2,
+      "module": "2-8",
+      "json": "conteudos/2-8/2-8t2.json",
+      "markdown": "conteudos/2-8/2-8t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/venn.png"
+      ]
+    },
+    {
+      "id": "2-8t3",
+      "title": "Eventos independentes",
+      "year": 2,
+      "module": "2-8",
+      "json": "conteudos/2-8/2-8t3.json",
+      "markdown": "conteudos/2-8/2-8t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/probabilidade.png"
+      ]
+    },
+    {
+      "id": "2-8t4",
+      "title": "União e interseção de eventos",
+      "year": 2,
+      "module": "2-8",
+      "json": "conteudos/2-8/2-8t4.json",
+      "markdown": "conteudos/2-8/2-8t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/venn.png"
+      ]
+    },
+    {
+      "id": "2-9t1",
+      "title": "Geometria espacial",
+      "year": 2,
+      "module": "2-9",
+      "json": "conteudos/2-9/2-9t1.json",
+      "markdown": "conteudos/2-9/2-9t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sólidos.png"
+      ]
+    },
+    {
+      "id": "2-9t2",
+      "title": "Posições relativas",
+      "year": 2,
+      "module": "2-9",
+      "json": "conteudos/2-9/2-9t2.json",
+      "markdown": "conteudos/2-9/2-9t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sólidos.png"
+      ]
+    },
+    {
+      "id": "2-9t3",
+      "title": "Poliedros",
+      "year": 2,
+      "module": "2-9",
+      "json": "conteudos/2-9/2-9t3.json",
+      "markdown": "conteudos/2-9/2-9t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sólidos.png"
+      ]
+    },
+    {
+      "id": "2-9t4",
+      "title": "Relação de Euler",
+      "year": 2,
+      "module": "2-9",
+      "json": "conteudos/2-9/2-9t4.json",
+      "markdown": "conteudos/2-9/2-9t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sólidos.png"
+      ]
+    },
+    {
+      "id": "2-9t5",
+      "title": "Prismas",
+      "year": 2,
+      "module": "2-9",
+      "json": "conteudos/2-9/2-9t5.json",
+      "markdown": "conteudos/2-9/2-9t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/volume.png"
+      ]
+    },
+    {
+      "id": "2-9t6",
+      "title": "Pirâmides",
+      "year": 2,
+      "module": "2-9",
+      "json": "conteudos/2-9/2-9t6.json",
+      "markdown": "conteudos/2-9/2-9t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/sólidos.png"
+      ]
+    },
+    {
+      "id": "2-10t1",
+      "title": "Cilindros",
+      "year": 2,
+      "module": "2-10",
+      "json": "conteudos/2-10/2-10t1.json",
+      "markdown": "conteudos/2-10/2-10t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cilindro.png"
+      ]
+    },
+    {
+      "id": "2-10t2",
+      "title": "Cones",
+      "year": 2,
+      "module": "2-10",
+      "json": "conteudos/2-10/2-10t2.json",
+      "markdown": "conteudos/2-10/2-10t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/cone.png"
+      ]
+    },
+    {
+      "id": "2-10t3",
+      "title": "Esferas",
+      "year": 2,
+      "module": "2-10",
+      "json": "conteudos/2-10/2-10t3.json",
+      "markdown": "conteudos/2-10/2-10t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/esfera.png"
+      ]
+    },
+    {
+      "id": "2-10t4",
+      "title": "Troncos de sólidos",
+      "year": 2,
+      "module": "2-10",
+      "json": "conteudos/2-10/2-10t4.json",
+      "markdown": "conteudos/2-10/2-10t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/tronco.png"
+      ]
+    },
+    {
+      "id": "2-10t5",
+      "title": "Áreas e volumes",
+      "year": 2,
+      "module": "2-10",
+      "json": "conteudos/2-10/2-10t5.json",
+      "markdown": "conteudos/2-10/2-10t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/volume.png"
+      ]
+    },
+    {
+      "id": "2-10t6",
+      "title": "Princípio de Cavalieri",
+      "year": 2,
+      "module": "2-10",
+      "json": "conteudos/2-10/2-10t6.json",
+      "markdown": "conteudos/2-10/2-10t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/volume.png"
+      ]
+    },
+    {
+      "id": "2-11t1",
+      "title": "Matemática financeira",
+      "year": 2,
+      "module": "2-11",
+      "json": "conteudos/2-11/2-11t1.json",
+      "markdown": "conteudos/2-11/2-11t1.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo (revisão de famílias anteriores)",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    },
+    {
+      "id": "2-11t2",
+      "title": "Juros simples e compostos",
+      "year": 2,
+      "module": "2-11",
+      "json": "conteudos/2-11/2-11t2.json",
+      "markdown": "conteudos/2-11/2-11t2.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    },
+    {
+      "id": "2-11t3",
+      "title": "Taxas equivalentes",
+      "year": 2,
+      "module": "2-11",
+      "json": "conteudos/2-11/2-11t3.json",
+      "markdown": "conteudos/2-11/2-11t3.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    },
+    {
+      "id": "2-11t4",
+      "title": "Inflação",
+      "year": 2,
+      "module": "2-11",
+      "json": "conteudos/2-11/2-11t4.json",
+      "markdown": "conteudos/2-11/2-11t4.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    },
+    {
+      "id": "2-11t5",
+      "title": "Financiamentos",
+      "year": 2,
+      "module": "2-11",
+      "json": "conteudos/2-11/2-11t5.json",
+      "markdown": "conteudos/2-11/2-11t5.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    },
+    {
+      "id": "2-11t6",
+      "title": "Sistemas de amortização como aprofundamento",
+      "year": 2,
+      "module": "2-11",
+      "json": "conteudos/2-11/2-11t6.json",
+      "markdown": "conteudos/2-11/2-11t6.md",
+      "exercises": 40,
+      "examples": 5,
+      "assessment": 8,
+      "source": "novo",
+      "status": "rascunho; revisão independente pendente",
+      "images": [
+        "imagens/orçamento.png"
+      ]
+    }
+  ]
+}

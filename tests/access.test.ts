@@ -7,11 +7,12 @@ import { trialSQL, trialArgs, state } from "../worker/access";
 vi.mock("../worker/identity", () => ({ identify: vi.fn() }));
 let db: DatabaseSync, env: Env;
 const start = 1800000000;
-const call = (path: string, data?: unknown) =>
+const call = (path: string, data?: unknown, authenticated = false) =>
   worker.fetch(
     new Request("https://example.org/api/" + path, {
       method: data ? "POST" : "GET",
       headers: {
+        ...(authenticated ? { Authorization: "Bearer fixture" } : {}),
         origin: "https://example.org",
         "Content-Type": "application/json",
       },
@@ -33,6 +34,7 @@ beforeEach(() => {
     "0004_groups",
     "0005_course",
     "0006_history",
+    "0007_editorial",
   ])
     db.exec(readFileSync("database/migrations/" + file + ".sql", "utf8"));
   db.exec(
@@ -313,4 +315,58 @@ test("exercício gerado tem registro próprio vinculado à conta", async () => {
   expect(
     db.prepare("SELECT item,correct FROM course_answers WHERE uid='a'").get(),
   ).toMatchObject({ item: "6-1-g", correct: 1 });
+});
+
+test("acervo mantém gabaritos no servidor e tentativas isoladas por UID", async () => {
+  const endpoint = "course/editorial?id=6-1t1";
+  const item = {
+    id: "example-test",
+    prompt: "Qual é a metade?",
+    type: "numérico",
+    difficulty: "básico",
+    answer: "1/2",
+    solution: "Exemplo de resolução",
+  };
+  db.exec(
+    "INSERT INTO course_units VALUES('6u1',6,'Números',1); INSERT INTO course_lessons VALUES('6-1','6u1','[]','{}',1,'PUBLISHED')",
+  );
+  db.prepare("INSERT INTO editorial_topics VALUES(?,?,?,?,?)").run(
+    "6-1t1",
+    "6-1",
+    1,
+    JSON.stringify({ exercises: [], assessment: [item] }),
+    "fixture",
+  );
+  expect((await call(endpoint)).status).toBe(404);
+  env.COURSE_PREVIEW = "local";
+  const published = await (await call(endpoint)).json();
+  expect(published).toMatchObject({
+    assessment: [{ id: item.id, prompt: item.prompt }],
+  });
+  expect(JSON.stringify(published)).not.toContain(item.solution);
+  expect(JSON.stringify(published)).not.toContain(item.answer);
+  expect(
+    (
+      await call("course/editorial-answer?id=6-1t1", {
+        item: "missing",
+        answer: "1/2",
+      })
+    ).status,
+  ).toBe(404);
+  const submit = (answer: string, auth: boolean) =>
+    call("course/editorial-answer?id=6-1t1", { item: item.id, answer }, auth);
+  expect(await (await submit("0,51", false)).json()).toMatchObject({
+    outcome: "incorrect",
+  });
+  expect(await (await submit("0,50", true)).json()).toMatchObject({
+    outcome: "correct",
+  });
+  expect(await (await call(endpoint, undefined, true)).json()).toMatchObject({
+    progress: { [item.id]: "correct" },
+  });
+  login("b");
+  expect(await (await call(endpoint, undefined, true)).json()).toMatchObject({
+    progress: {},
+  });
+  expect(await (await call(endpoint)).json()).toMatchObject({ progress: {} });
 });

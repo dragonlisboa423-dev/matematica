@@ -1,3 +1,4 @@
+import Editorial from "./Editorial";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import katex from "katex";
@@ -14,6 +15,7 @@ type Lesson = {
   year: number;
   unit: string;
   topics: string[];
+  editorial?: boolean;
   formula: string;
   theory: string;
   example: string;
@@ -428,7 +430,9 @@ export default function Course({
       n = r.notes[l.id] || blank,
       i = group.indexOf(l),
       pre = byId(l.prerequisite),
-      topic = l.topics[Number(params.get("topico")) - 1];
+      position = Number(params.get("topico")),
+      topic = l.topics[position - 1],
+      editorialId = l.id + "t" + position;
     return (
       <article>
         <Link to={"/curso?ano=" + l.year}>
@@ -446,18 +450,39 @@ export default function Course({
           {state(l)} · {percent(history(l))}
         </p>
         {topic && <h2>{topic}</h2>}
-        <details>
+        <details open={l.editorial || undefined}>
           <summary>Assuntos deste módulo</summary>
           {l.topics.map((t, j) => (
             <Link
               className="line"
               key={t}
+              aria-current={j + 1 === position ? "page" : undefined}
               to={"/curso/" + id + "?topico=" + (j + 1)}
             >
               {t}
             </Link>
           ))}
         </details>
+        {topic && l.editorial && (
+          <>
+            <Editorial
+              key={editorialId + (current?.uid ?? "")}
+              id={editorialId}
+            />
+            <nav className="row" aria-label="Navegação entre tópicos">
+              {position > 1 && (
+                <Link to={"/curso/" + id + "?topico=" + (position - 1)}>
+                  Tópico anterior
+                </Link>
+              )}
+              {position < l.topics.length && (
+                <Link to={"/curso/" + id + "?topico=" + (position + 1)}>
+                  Próximo tópico
+                </Link>
+              )}
+            </nav>
+          </>
+        )}
         {pre && (
           <p>
             Antes de começar · <Link to={"/curso/" + pre.id}>{pre.title}</Link>
@@ -473,6 +498,7 @@ export default function Course({
         ))}
         <div
           className="box overflow-x-auto"
+          aria-label="Fórmula do módulo"
           dangerouslySetInnerHTML={{
             __html: katex.renderToString(l.formula, {
               trust: false,

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { nodes } from "../src/services/catalog";
 test("navegação, progresso, busca e larguras", async ({ page }) => {
@@ -180,10 +181,59 @@ test("leitura dos 73 módulos e páginas por tópico", async ({
     await expect(page.locator("h2").first()).toHaveText(l.topics[0]);
     await expect(page.locator("article")).toContainText(l.objective);
     await expect(page.locator("article")).toContainText(l.summary);
-    await expect(page.locator(".katex")).toHaveCount(1);
+    await expect(
+      page.getByLabel("Fórmula do módulo").locator(".katex"),
+    ).toHaveCount(1);
+    if (!l.id.startsWith("3-"))
+      await expect(
+        page.getByText("Prática do tópico · 0/40 enviadas"),
+      ).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
       l.id,
     ).toBeLessThanOrEqual(360);
   }
+});
+
+test("acervo dos seis anos serve imagens e corrige após envio", async ({
+  page,
+  request,
+}) => {
+  const source = JSON.parse(
+    readFileSync("database/editorial/curso_completo.json", "utf8"),
+  ) as {
+    topics: { id: string; module: string; graphics: { src?: string }[] }[];
+  };
+  for (const src of new Set(
+    source.topics.flatMap((t) =>
+      t.graphics.flatMap((g) => (g.src ? [g.src] : [])),
+    ),
+  )) {
+    const image = await request.get(
+      "/acervo/" + encodeURIComponent(src.slice(8)),
+    );
+    expect(image.headers()["content-type"], src).toContain("image/png");
+  }
+  await page.goto("/curso/6-1?topico=1");
+  const assessment = page.locator("details").filter({
+    has: page
+      .locator("summary")
+      .getByText("Avaliação do tópico", { exact: false }),
+  });
+  await assessment.locator("summary").click();
+  await expect(assessment).not.toContainText("Resposta de referência");
+  await assessment.getByLabel("Resposta").fill("XI");
+  await assessment.getByRole("button", { name: "Enviar resposta" }).click();
+  await expect(assessment).toContainText("Resposta correta.");
+  await page.reload();
+  await expect(
+    page.getByText("Avaliação do tópico · 1/8 enviadas"),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Próximo tópico", exact: true }).click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Sistema de numeração decimal",
+      exact: true,
+    }),
+  ).toBeVisible();
 });
