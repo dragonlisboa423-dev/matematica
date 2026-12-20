@@ -1,3 +1,11 @@
+import {
+  PublicLayout,
+  StudentLayout,
+  AdminLayout,
+  Offer,
+  How,
+  publicPages,
+} from "./features/Layouts";
 import { PublicLesson } from "./features/Editorial";
 import { staticPilot } from "./config";
 import {
@@ -9,13 +17,7 @@ import {
   useRef,
 } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  HashRouter,
-  BrowserRouter,
-  Link,
-  NavLink,
-  useLocation,
-} from "react-router-dom";
+import { HashRouter, BrowserRouter, Link, useLocation } from "react-router-dom";
 import {
   Sun,
   Moon,
@@ -110,33 +112,30 @@ function Home() {
             <i /> Ensino Fundamental e Médio
           </div>
           <h1>
-            Matemática,
-            <br />
-            <em>passo a passo.</em>
+            Entenda o cálculo. <em>Veja o que muda.</em>
           </h1>
           <p>
-            Do 6º ano ao fim do Ensino Médio, explore conceitos, pratique com
-            exercícios e veja a matemática em movimento.
+            Explore gráficos, resolva problemas e acompanhe o que já aprendeu.
+            Comece com uma aula gratuita de equações do primeiro grau.
           </p>
           <div className="row">
-            <Link
-              className="primary"
-              to={staticPilot ? "/matematica" : "/curso"}
-            >
-              Começar a estudar <ArrowRight size={18} />
+            <Link className="primary" to="/aula/1">
+              Experimentar uma aula <ArrowRight size={18} />
             </Link>
-            <Link to="/matematica">Ver biblioteca</Link>
+            <Link to="/matematica">Ver conteúdos</Link>
           </div>
         </div>
         <div>
+          <p className="tag">Demonstração interativa</p>
           <Graph curve />
           <div className="caption">
             Mova os controles e descubra como a parábola muda.
           </div>
         </div>
       </section>
+      <How />
       <Years />
-      <Resources />
+      <Offer />
       <FAQ />
     </>
   );
@@ -251,11 +250,36 @@ function App() {
     switch (page) {
       case "":
         return <Home />;
+      case "como-funciona":
+        return (
+          <>
+            <h1>Estudar no Trilhume</h1>
+            <How />
+            <FAQ />
+          </>
+        );
+      case "escolas":
+        return (
+          <>
+            <h1>Para escolas</h1>
+            <p>
+              Experimente uma atividade com a turma. Peça aos alunos que
+              prevejam onde a parábola corta o eixo vertical. Depois, mude o
+              termo constante e confira a previsão.
+            </p>
+            <Graph curve />
+            <p>
+              O programa institucional está em avaliação. A demonstração é livre
+              e dispensa cadastro da turma.
+            </p>
+            <Link to="/ajuda">Ajuda e orientações</Link>
+          </>
+        );
       case "curso":
         if (staticPilot) return <PublicLesson moduleId={id} />;
         return (
           <Course
-            key={current?.uid + String(!!account)}
+            key={current?.uid + String(account?.state)}
             id={id}
             account={!!account}
           />
@@ -286,6 +310,9 @@ function App() {
         return (
           <>
             <h1>Meus estudos</h1>
+            {!p.history.length && (
+              <p>Escolha uma aula para começar seu histórico de estudo.</p>
+            )}
             {staticPilot && (
               <Link to="/matematica" className="primary">
                 Explorar 303 aulas →
@@ -393,21 +420,8 @@ function App() {
         return (
           <>
             <h1>Planos</h1>
-            <p>
-              Piloto gratuito · Teste de {brand.trialHours / 24} dias sem cartão
-              ou renovação automática.
-            </p>
-            {[brand.launch, brand.monthly, brand.annual].map((c, i) => (
-              <p key={c}>
-                {["Lançamento mensal", "Individual mensal", "Anual"][i]} ·{" "}
-                {(c / 100).toLocaleString("pt-BR", {
-                  style: "currency",
-                  currency: "BRL",
-                })}
-              </p>
-            ))}
-            <p>Valores provisórios. Cobranças desativadas.</p>
-            <Link to="/conta">Minha conta</Link>
+            <Offer />
+            <FAQ />
           </>
         );
       default:
@@ -428,18 +442,14 @@ function App() {
             <b>{brand.symbol}</b>
             {brand.name} <span>{brand.subject}</span>
           </Link>
-          <nav>
-            {[
-              ["/", "Início"],
-              ["/matematica", "Biblioteca"],
-              ["/laboratorio", "Laboratório"],
-              ["/estudar", "Meus estudos"],
-            ].map(([s, t]) => (
-              <NavLink key={s} to={s}>
-                {t}
-              </NavLink>
-            ))}
-          </nav>
+          {publicPages.has(page) ? (
+            <PublicLayout />
+          ) : (
+            <nav aria-label="Site">
+              <Link to="/">Início</Link>
+              <Link to="/planos">Planos</Link>
+            </nav>
+          )}
           <div className="actions">
             <button aria-label="Alternar tema" onClick={theme}>
               {dark ? <Sun /> : <Moon />}
@@ -477,7 +487,15 @@ function App() {
           </p>
         )}
         <Suspense fallback="Carregando…">
-          <div key={path}>{screen()}</div>
+          <div key={path}>
+            {publicPages.has(page) ? (
+              screen()
+            ) : page === "administracao" ? (
+              <AdminLayout>{screen()}</AdminLayout>
+            ) : (
+              <StudentLayout>{screen()}</StudentLayout>
+            )}
+          </div>
         </Suspense>
       </main>
       <footer className="wrap row">

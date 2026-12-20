@@ -193,15 +193,20 @@ export function loadCourse(run) {
       complete: false,
     })),
   );
-  const live = new Map(manifest.map(t=>[t.id,t]));
-  assert.equal(live.size,manifest.length);
-  const registered=new Set(registry.map(t=>t.id));
-  assert.equal(registered.size,registry.length);
-  for(const {id,title,module,url} of registry){
-    const actual=live.get(id);
-    assert.deepEqual([actual?.title,actual?.module,actual?.url],[title,module,url],"Alteração de identidade sem migração: "+id);
+  const live = new Map(manifest.map((t) => [t.id, t]));
+  assert.equal(live.size, manifest.length);
+  const registered = new Set(registry.map((t) => t.id));
+  assert.equal(registered.size, registry.length);
+  for (const { id, title, module, url } of registry) {
+    const actual = live.get(id);
+    assert.deepEqual(
+      [actual?.title, actual?.module, actual?.url],
+      [title, module, url],
+      "Alteração de identidade sem migração: " + id,
+    );
   }
-  for(const t of manifest) assert(registered.has(t.id),"Registre o novo ID: "+t.id);
+  for (const t of manifest)
+    assert(registered.has(t.id), "Registre o novo ID: " + t.id);
   writeFileSync(
     "docs/content-manifest.json",
     JSON.stringify({ baseline, manifest }, null, 2) + "\n",

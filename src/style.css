@@ -512,3 +512,123 @@ footer.wrap {
   padding: 8px 0;
   border: none;
 }
+.site {
+  --teal: #08736e;
+  --radius: 16px;
+}
+.dark {
+  --teal: #67e3d0;
+}
+.site :focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 4px;
+}
+header nav {
+  gap: clamp(9px, 1.3vw, 22px);
+  flex-wrap: wrap;
+}
+header nav .trialLink {
+  color: var(--teal);
+  font-weight: 750;
+}
+.hero h1 {
+  font-size: clamp(34px, 4.7vw, 64px);
+  line-height: 1.09;
+  max-width: 14ch;
+}
+.hero .tag,
+.how a {
+  color: var(--teal);
+}
+.how > div,
+.studentGrid,
+.offer {
+  display: grid;
+  gap: clamp(18px, 3vw, 44px);
+}
+.how > div {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.how section {
+  border-top: 2px solid var(--line);
+  padding: 1rem 0;
+}
+.how h3,
+.offer h2 {
+  margin: 0;
+}
+.offer {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: 3rem 0;
+  background: var(--wash);
+  border-radius: var(--radius);
+  padding: clamp(18px, 3vw, 44px);
+}
+.offer strong {
+  font-size: 2rem;
+  letter-spacing: -0.04em;
+}
+.offer .primary {
+  margin-top: 12px;
+  justify-content: center;
+}
+.studentGrid {
+  grid-template-columns: 168px minmax(0, 1fr);
+}
+.studentGrid > nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.studentGrid > nav a {
+  padding: 8px 12px;
+  color: var(--ink);
+  border-radius: 10px;
+}
+.studentGrid > nav a.active {
+  background: var(--wash);
+  color: var(--blue);
+}
+.studentPage {
+  min-width: 0;
+}
+.studentPage article {
+  max-width: 100%;
+}
+.studentPage img,
+.studentPage svg,
+.studentPage select,
+.studentPage textarea {
+  max-width: 100%;
+}
+@media (max-width: 1060px) {
+  header .wrap {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 0;
+  }
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+  header nav a {
+    padding: 5px 0;
+  }
+}
+@media (max-width: 850px) {
+  .studentGrid,
+  .offer,
+  .how > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studentGrid > nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .studentGrid > nav a {
+    padding: 4px 7px;
+  }
+}
