@@ -1,3 +1,4 @@
+import registry from "../database/course/registry.json" with { type: "json" };
 import positionalSections from "../database/course/position.json" with { type: "json" };
 import { readFileSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
@@ -192,7 +193,15 @@ export function loadCourse(run) {
       complete: false,
     })),
   );
-  assert.equal(manifest.length, 362);
+  const live = new Map(manifest.map(t=>[t.id,t]));
+  assert.equal(live.size,manifest.length);
+  const registered=new Set(registry.map(t=>t.id));
+  assert.equal(registered.size,registry.length);
+  for(const {id,title,module,url} of registry){
+    const actual=live.get(id);
+    assert.deepEqual([actual?.title,actual?.module,actual?.url],[title,module,url],"Alteração de identidade sem migração: "+id);
+  }
+  for(const t of manifest) assert(registered.has(t.id),"Registre o novo ID: "+t.id);
   writeFileSync(
     "docs/content-manifest.json",
     JSON.stringify({ baseline, manifest }, null, 2) + "\n",
