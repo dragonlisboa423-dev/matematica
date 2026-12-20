@@ -1,3 +1,4 @@
+import Explore from "./Explore";
 import { useState } from "react";
 import { add, subtract, multiply, divide } from "mathjs/number";
 export function Graph({ curve = false }: { curve?: boolean }) {
@@ -155,6 +156,7 @@ export default function Lab() {
       </div>
       <h2>Função afim</h2>
       <Graph />
+      <Explore />
       <h2>Equilíbrio de uma equação</h2>
       <Balance />
     </>

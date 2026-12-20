@@ -1,0 +1,7 @@
+# Lote 01 — Base 9b7c2f5
+
+A aplicação usa React com roteamento por caminho, catálogo JSON e Worker D1. A inspeção dos arquivos rastreados, rotas, contratos, migrações, dados e testes encontrou 781 nós em 45 unidades e 586 conteúdos. Três tópicos no 7º ano ligam ao piloto gratuito. Há três aulas, seis exemplos, doze questões de treino e três de avaliação. O comentário de cada resposta no piloto é uma dica acompanhada do resultado, sem resolução completa para todas. O gabarito do piloto está no bundle, inadequado para avaliações de domínio. Os demais anos têm navegação mas não têm aulas na semente. Títulos repetidos em contextos diferentes não são automaticamente duplicatas. O manifesto identifica folhas e títulos coincidentes.
+
+A conta depende de Firebase externo, sem credenciais de produção verificadas. O Worker valida o UID, a sessão e o segundo fator da proprietária. O progresso antigo usa listas restritas a 1–3 e um vetor de acertos sem questão. As novas respostas exigem identificação do item e um registro separado. A busca original usa títulos. O editor já suporta versões e Markdown. Assistente e cobrança estão desligados, algumas páginas administrativas não têm fonte de dados. Não foram encontrados controles inertes nas jornadas do piloto testadas anteriormente. Não houve teste funcional de cada ação autenticada.
+
+Os materiais novos ficam em revisão e são acessíveis para estudo local. Publicação comercial exige revisão independente. Não usar notas da prévia como certificação.

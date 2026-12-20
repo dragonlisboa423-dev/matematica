@@ -14,6 +14,10 @@ export async function api<T>(path: string, data?: unknown): Promise<T> {
     body: data ? JSON.stringify(data) : undefined,
     cache: "no-store",
   });
+  if (response.status === 409 && path.startsWith("course/editor"))
+    throw Error(
+      "Atualize a versão e verifique se o texto foi revisado antes de publicar.",
+    );
   if (response.status === 409 && path.startsWith("admin/"))
     throw Error("Salve uma versão aprovada e publique sem alterar o texto.");
   if (!response.ok)

@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS course_units(id TEXT PRIMARY KEY,year INTEGER NOT NULL CHECK(year IN (1,2,3,6,7,8,9)),title TEXT NOT NULL,position INTEGER NOT NULL,UNIQUE(year,position));
+CREATE TABLE IF NOT EXISTS course_lessons(id TEXT PRIMARY KEY,unit TEXT REFERENCES course_units,topics TEXT CHECK(json_valid(topics)),body TEXT NOT NULL CHECK(json_valid(body)),revision INTEGER NOT NULL,stage TEXT DEFAULT 'AWAITING_REVIEW' CHECK(stage IN ('DRAFT','IN_PROGRESS','AWAITING_REVIEW','AUTO_VALIDATED','REVIEWED','PUBLISHED','ARCHIVED')));
+CREATE INDEX IF NOT EXISTS course_unit_idx ON course_lessons(unit,stage);
+CREATE TABLE IF NOT EXISTS course_items(id TEXT PRIMARY KEY,lesson TEXT NOT NULL REFERENCES course_lessons,kind TEXT,body TEXT CHECK(json_valid(body)));
+CREATE INDEX IF NOT EXISTS course_lessons_idx ON course_items(lesson);
+CREATE TABLE IF NOT EXISTS course_progress(uid TEXT REFERENCES users ON DELETE CASCADE,lesson TEXT REFERENCES course_lessons,record TEXT CHECK(json_valid(record)),updated INTEGER NOT NULL,PRIMARY KEY(uid,lesson));
+CREATE TABLE IF NOT EXISTS course_answers(id TEXT PRIMARY KEY,uid TEXT REFERENCES users ON DELETE CASCADE,item TEXT REFERENCES course_items,correct INTEGER CHECK(correct IN (0,1)),response TEXT,created INTEGER DEFAULT(unixepoch()));
+CREATE INDEX IF NOT EXISTS course_answers_by_user ON course_answers(uid,created);
+CREATE INDEX IF NOT EXISTS course_answers_by_question ON course_answers(item,correct);
+CREATE TABLE IF NOT EXISTS course_reports(uid TEXT REFERENCES users ON DELETE CASCADE,lesson TEXT REFERENCES course_lessons,reason TEXT,created INTEGER DEFAULT(unixepoch()),PRIMARY KEY(uid,lesson));

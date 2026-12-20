@@ -35,6 +35,7 @@ const Cards = lazy(() =>
   import("./features/Study").then((m) => ({ default: m.Cards })),
 );
 import "./style.css";
+const Course = lazy(() => import("./features/Course"));
 const Profile = lazy(() => import("./features/Account")),
   Admin = lazy(() => import("./features/Editor")),
   Published = lazy(() =>
@@ -79,7 +80,7 @@ function FAQ() {
         ],
         [
           "Todo o currículo está disponível?",
-          "Os sete anos já podem ser explorados. As aulas em preparação serão liberadas após revisão.",
+          "Os sete anos já podem ser explorados. Acesse o curso guiado para estudar os módulos em revisão.",
         ],
       ].map(([q, a]) => (
         <details key={q}>
@@ -108,7 +109,7 @@ function Home() {
             exercícios e veja a matemática em movimento.
           </p>
           <div className="row">
-            <Link className="primary" to="/aula/1">
+            <Link className="primary" to="/curso">
               Começar a estudar <ArrowRight size={18} />
             </Link>
             <Link to="/matematica">Ver biblioteca</Link>
@@ -231,6 +232,14 @@ function App() {
     switch (page) {
       case "":
         return <Home />;
+      case "curso":
+        return (
+          <Course
+            key={current?.uid + String(!!account)}
+            id={id}
+            account={!!account}
+          />
+        );
       case "matematica":
         return <Library path={path} p={p} />;
       case "aula":
@@ -257,6 +266,9 @@ function App() {
         return (
           <>
             <h1>Meus estudos</h1>
+            <Link className="primary" to="/curso">
+              Curso, anotações e diagnóstico →
+            </Link>
             <p>
               {account
                 ? "Conta conectada"
@@ -311,6 +323,9 @@ function App() {
       case "flashcards":
         return (
           <article>
+            <Link className="line" to="/curso">
+              Avaliações e novos exercícios por ano →
+            </Link>
             <span className="tag">Piloto · Em revisão pedagógica</span>
             <h1>{tools.find((t) => t[1] === page)?.[0]}</h1>
             <h3>Equações do primeiro grau</h3>
@@ -334,6 +349,7 @@ function App() {
               onClick={() => {
                 if (confirm("Apagar progresso de visitante?")) {
                   localStorage.removeItem("guest");
+                  localStorage.removeItem("trilhume-study-v1");
                   if (!account) P(empty);
                 }
               }}

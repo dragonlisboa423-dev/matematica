@@ -1,3 +1,4 @@
+import { loadCourse } from "./course.mjs";
 import { DatabaseSync } from "node:sqlite";
 import {
   readFileSync,
@@ -80,6 +81,7 @@ for (const p of paths)
     p.title,
     JSON.stringify(p.items),
   );
+loadCourse(run);
 assert.deepEqual(db.prepare("pragma foreign_key_check").all(), []);
 assert.equal(db.prepare("pragma integrity_check").get().integrity_check, "ok");
 db.exec("COMMIT");

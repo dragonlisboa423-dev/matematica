@@ -1,3 +1,4 @@
+import Revision from "./Revision";
 import "katex/dist/katex.min.css";
 import Markdown from "react-markdown";
 import math from "remark-math";
@@ -116,6 +117,13 @@ export default function Admin({ page }: { page: string }) {
     [version, V] = useState(0),
     [m, S] = useState(initial);
   const route = "admin/" + page;
+  const [stats, Stats] = useState<unknown>();
+  useEffect(() => {
+    if (page === "curriculo")
+      api("course/stats")
+        .then(Stats)
+        .catch(() => M("Indicadores indisponíveis."));
+  }, [page]);
   useEffect(() => {
     D(undefined);
     api<Results>(
@@ -153,6 +161,13 @@ export default function Admin({ page }: { page: string }) {
   return (
     <>
       <h1>Administração Geral</h1>
+      {page === "curriculo" && <Revision />}
+      {page === "curriculo" && (
+        <details>
+          <summary>Questões, relatos e lacunas por unidade</summary>
+          <RecordView value={stats} />
+        </details>
+      )}
       <nav className="row">
         {sections.map((s) => (
           <Link to={"/administracao/" + s} key={s}>

@@ -77,3 +77,113 @@ test("laboratório, avaliação, tema e modo visitante", async ({ page }) => {
   await page.goto("/conta");
   await expect(page.getByText(/aguardando configuração/)).toBeVisible();
 });
+test("jornada guiada e exercícios no Worker", async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  const index = await request.get("/api/course/index");
+  expect(index.status()).toBe(200);
+  const data = await index.json();
+  expect(data.length).toBe(73);
+  const problem = await request.post("/api/course/task", {
+    headers: { Origin: baseURL! },
+    data: { lesson: "6-1", slot: 1, seed: 0 },
+  });
+  expect(problem.status()).toBe(200);
+  expect(await problem.json()).not.toHaveProperty("answer");
+  await page.setViewportSize({ width: 320, height: 750 });
+  await page.goto("/curso");
+  await expect(
+    page.getByRole("heading", { name: "Curso de Matemática" }),
+  ).toBeVisible();
+  await page.getByLabel("Busca no curso").fill("romana");
+  await page.goto("/curso/6-1");
+  await expect(page.locator(".katex")).toBeVisible();
+  await page.locator("textarea").fill("Valor posicional");
+  await page.getByText("Concluir leitura").click();
+  await page.reload();
+  await expect(page.locator("textarea")).toHaveValue("Valor posicional");
+  await expect(page.getByText(/Concluído ·/)).toBeVisible();
+  await page.getByText("Avaliar o módulo").click();
+  for (const answer of ["6000", "128", "35"]) {
+    await page.getByLabel("Resposta numérica ou fração").fill(answer);
+    await page.getByText("Enviar resposta").click();
+    await expect(page.getByText("Correto!")).toBeVisible();
+    await page
+      .getByRole("button", {
+        name: answer === "35" ? "Ver relatório" : "Continuar",
+      })
+      .click();
+  }
+  await expect(page.getByText("Resultado · 100%")).toBeVisible();
+  await page.getByText("Voltar aos estudos").click();
+  await expect(page.getByText(/Dominado ·/)).toBeVisible();
+  for (const id of ["7-1", "8-1", "9-1", "1-1", "2-1", "3-1"]) {
+    await page.goto("/curso/" + id);
+    await expect(page.locator(".katex")).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(320);
+  }
+});
+test("laboratório ampliado", async ({ page }) => {
+  await page.goto("/laboratorio");
+  for (let i = 0; i < 11; i++) {
+    await page.getByLabel("Experimento").selectOption(String(i));
+    await expect(page.getByLabel("Experimento")).toHaveValue(String(i));
+  }
+  await page.getByLabel("Entrada").fill("16");
+  await expect(page.locator("output").filter({ hasText: /^4$/ })).toBeVisible();
+});
+test("novas tentativas, alternativas e recuperação", async ({ page }) => {
+  await page.goto("/curso/6-1");
+  await expect(page.getByText("Banco completo · 40")).toBeVisible();
+  await expect(page.getByText("Quanto vale um espaço?")).toBeVisible();
+  await page.getByText("Escolha e verdadeiro ou falso").click();
+  await expect(page.getByRole("radio")).toHaveCount(4);
+  await page.getByRole("radio").first().check();
+  await page.getByText("Enviar resposta").click();
+  await page.getByRole("button", { name: "Continuar" }).click();
+  await expect(page.getByRole("radio")).toHaveCount(2);
+  await page.getByRole("radio").last().check();
+  await page.getByText("Enviar resposta").click();
+  await page.getByText("Ver relatório").click();
+  await expect(page.getByText(/Resultado ·/)).toBeVisible();
+  await page.goto("/curso/7-1");
+  await page.getByText("Gerar questão").click();
+  await page.getByLabel("Resposta numérica ou fração").fill("10000");
+  await page.getByText("Enviar resposta").click();
+  await expect(page.getByText("Revise o raciocínio.")).toBeVisible();
+  await page.goto("/curso");
+  await page.getByText(/Caderno de erros/).click();
+  await page.getByText("Refazer", { exact: true }).first().click();
+  await expect(page.getByLabel("Resposta numérica ou fração")).toBeVisible();
+});
+test("leitura dos 73 módulos e páginas por tópico", async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(150000);
+  const lessons = (await (await request.get("/api/course/index")).json()) as {
+    id: string;
+    title: string;
+    topics: string[];
+    objective: string;
+    summary: string;
+  }[];
+  expect(lessons).toHaveLength(73);
+  await page.setViewportSize({ width: 360, height: 780 });
+  for (const l of lessons) {
+    await page.goto("/curso/" + l.id + "?topico=1");
+    await expect(page.locator("h1")).toHaveText(l.title);
+    await expect(page.locator("h2").first()).toHaveText(l.topics[0]);
+    await expect(page.locator("article")).toContainText(l.objective);
+    await expect(page.locator("article")).toContainText(l.summary);
+    await expect(page.locator(".katex")).toHaveCount(1);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      l.id,
+    ).toBeLessThanOrEqual(360);
+  }
+});

@@ -1,0 +1,37 @@
+Qual o algarismo das dezenas em 7 408?|0|Separe unidades, dezenas e centenas da direita para a esquerda. O 8 indica unidades e a casa seguinte é zero.
+Qual o sucessor de 9 999?|10000|Some uma unidade. Cada casa com nove reagrupa dez em uma unidade da próxima ordem. Surge uma dezena de milhar.
+Quantos algarismos tem o menor natural de seis ordens?|6|A sexta ordem exige uma centena de milhar não nula. O menor exemplo é 100 000, com seis algarismos.
+Como se escreve em algarismos três mil e cinco?|3005|São três milhares, nenhuma centena, nenhuma dezena e cinco unidades. Reserve as duas casas com zeros.
+Qual o menor natural se incluirmos o zero?|0|O conjunto adotado começa em 0 e avança uma unidade por vez. Nenhum natural fica antes dele.
+Escreva em decimal o numeral romano XVII.|17|X representa dez, V cinco e cada I uma unidade. Em ordem decrescente somamos 10 + 5 + 1 + 1.
+Quantas unidades existem em quatro centenas e duas dezenas?|420|Quatro grupos de cem dão 400 e dois de dez dão 20. Junte os valores.
+Quantas classes aparecem em 7 204 015?|3|Separe em blocos de até três ordens pela direita. Há unidades simples, milhares e milhões.
+Qual é o antecessor de 50 000?|49999|Retire uma unidade. Desfaça um agrupamento de dez mil em nove milhares, nove centenas, nove dezenas e nove unidades.
+Quantos naturais existem estritamente entre 98 e 104?|5|As duas pontas são excluídas. Liste 99, 100, 101, 102 e 103.
+Ordene 9 099, 9 909, 9 090 e 9 900 do menor ao maior. Qual ocupa a terceira posição?|9900|As centenas separam dois pares. Ordenando pelas unidades em cada par obtemos 9 090, 9 099, 9 900, 9 909.
+Se o 2 em 235 for deslocado uma ordem à esquerda e os outros algarismos mantiverem seu valor, qual será o novo número?|2035|O 2 passa de 200 a 2 000. Como as três dezenas e cinco unidades permanecem, acrescente 35.
+Qual é o menor número de quatro algarismos diferentes que usa apenas 0, 2, 5 e 8?|2058|A posição inicial não aceita zero. Use o menor não nulo, 2, e depois os restantes em ordem crescente.
+Uma marca fica exatamente no meio de 376 e 424. Que número marca?|400|O intervalo mede 48. Avance metade, 24, a partir de 376.
+Quantas vezes o valor do 8 mais à esquerda em 8 080 supera o do outro 8?|100|Os valores são 8 000 e 80. Duas ordens de diferença multiplicam o valor por dez duas vezes.
+Que número decimal corresponde ao romano XLIX?|49|Em XL, retire dez de cinquenta. Em IX, retire um de dez. Some 40 e 9.
+Qual o maior número possível com os algarismos de 10 203 sem repetir além do que já aparece?|32100|Maximize primeiro as ordens de maior valor. Organize 3, 2, 1 e os dois zeros nessa ordem.
+Qual número corresponde a 13 centenas, 24 dezenas e 18 unidades?|1558|Troque cada grupo por unidades. Some 1 300, 240 e 18, reagrupando dez em cada ordem.
+Em uma reta, a marca 2 vale 14 e a marca 7 vale 49. Quanto vale a marca 12, mantendo espaçamento uniforme crescente?|84|Cinco intervalos medem 35, logo o passo é sete. Da sétima à décima segunda avance mais 35.
+Quantas vezes se escreve o algarismo 1 ao numerar de 1 a 25 inclusive?|13|Na unidade aparece em 1, 11 e 21. Na dezena aparece nos dez números de 10 a 19. Conte as duas ocorrências de 11.
+Quantos números de três algarismos diferentes podem ser feitos só com 0, 1, 2 e 3?|18|Há três escolhas não nulas para a centena. Depois restam três possibilidades para a dezena, inclusive zero, e duas para a unidade. Multiplique 3 × 3 × 2.
+Um número de dois algarismos tem soma dos algarismos 11 e a dezena supera a unidade por 3. Qual é o número?|74|Desconte as três unidades a mais da soma. Divida as oito restantes em partes iguais. A unidade é quatro e a dezena é sete.
+Ao inverter os algarismos de 73, quanto o valor diminui?|36|Sete dezenas e três unidades viram três dezenas e sete unidades. Perdem-se quatro dezenas e ganham-se quatro unidades. O saldo é 40 − 4.
+Qual o menor natural de cinco ordens cuja soma dos algarismos é 3?|10002|Coloque 1 na maior ordem para garantir cinco algarismos. Para minimizar o restante, concentre as duas unidades de soma na última posição.
+Qual a maior quantidade de algarismos 9 consecutivos ao final de um natural positivo menor que 10 000?|4|O número 9 999 alcança quatro. Cinco noves exigiriam pelo menos 99 999 e excederiam o limite.
+Se o algarismo das centenas de 18 746 for trocado por 2 e o das dezenas por 8, quanto o valor original diminui?|460|Passar de sete a duas centenas retira 500. Passar de quatro a oito dezenas acrescenta 40. A perda líquida é 460.
+Um número tem 36 dezenas completas e termina em 7. Qual o dobro dele?|734|Reconstrua o número com 360 mais 7. Duplique 360 e 7 separadamente e some 720 e 14.
+Um painel de senhas mostra 0097. Após seis chamadas consecutivas, que valor numérico aparecerá?|103|Os zeros iniciais só completam o espaço do painel. Some seis a 97. O painel mostrará 0103.
+Uma biblioteca usa códigos de 300 a 399 inclusive. Quantos exemplares cabem nesse intervalo sem repetir código?|100|A distância entre pontas é 99. Como o primeiro código também é utilizado, acrescente um.
+Um contador de bicicletas marcou 12 998 antes do recreio e 13 012 depois. Quantas passaram sem reiniciar o contador?|14|Faltavam duas até 13 000. Depois passaram mais doze. Some as duas etapas.
+Uma fábrica agrupa peças em caixas de cem. Com 4 079 peças, quantas ficam soltas após encher o máximo de caixas?|79|Quarenta caixas guardam 4 000 peças. As restantes não completam outra centena.
+As placas de uma trilha marcam 1 250 e 1 850 metros. Serão criados três trechos iguais entre elas. Qual a marca em metros da segunda placa intermediária?|1650|A distância de 600 m forma três trechos de 200 m. Avance 400 m a partir de 1 250.
+Quantos algarismos são necessários para numerar as páginas de 1 a 120 sem zeros à esquerda?|252|Nove páginas usam um algarismo, noventa usam dois e vinte e uma usam três. Some 9 + 180 + 63.
+O numeral romano XC vale quantas dezenas completas?|9|X antes de C subtrai dez de cem. Noventa unidades formam nove dezenas.
+Escrever um zero à direita de um natural positivo aumenta seu valor em 432. Qual era o natural?|48|Acrescentar o zero multiplica por dez. O aumento representa nove cópias do valor inicial. Divida 432 por nove.
+Quantos palíndromos de três algarismos existem no sistema decimal?|90|O primeiro algarismo pode ser qualquer um de 1 a 9. O centro tem dez escolhas e o final repete o início. Multiplique nove por dez.
+Qual é a soma de todos os naturais de dois algarismos iguais, de 11 até 99?|495|Eles são onze vezes os números de um a nove. Junte quatro pares de soma dez e o cinco central. Multiplique 45 por 11.

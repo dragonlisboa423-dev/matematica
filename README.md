@@ -26,3 +26,9 @@ npm run e2e
 O build inclui verificação estrita de tipos. O Playwright usa /usr/bin/chromium se disponível. Em outras máquinas instale o navegador com `npx playwright install chromium`. Use `npm run format` para aplicar Prettier.
 
 Consulte [arquitetura](docs/architecture.md), [cobertura por ano](docs/curriculum.md), [conta da Sary](docs/security.md), [integrações](docs/integrations.md), [execução](docs/deployment.md), [custos](docs/costs.md), [dependências](docs/licenses.md) e [pendências](docs/roadmap.md).
+
+## Curso guiado
+
+Depois do build, execute `npm run local` para importar o conteúdo e `npm start` para iniciar o Worker local na porta 8787. Abra **Começar a estudar** ou o caminho `/curso`. Em um Codespace, use o encaminhamento privado da porta 8787. A prévia do curso depende do Worker. O servidor de arquivos sozinho não atende às avaliações.
+
+A variável COURSE_PREVIEW é definida somente no comando de desenvolvimento local. Nunca habilite esse modo em produção. Os módulos estão em revisão. Consulte o [inventário](docs/content-manifest.json), o [mapa](docs/CURRICULUM_MAP.md), a [situação dos lotes](docs/CONTENT_PROGRESS.md) e as [pendências](docs/REMAINING_TASKS.md).

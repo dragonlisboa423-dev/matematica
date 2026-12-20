@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS course_history(lesson TEXT REFERENCES course_lessons,revision INTEGER,content TEXT CHECK(json_valid(content)),stage TEXT,created INTEGER DEFAULT(unixepoch()),PRIMARY KEY(lesson,revision));

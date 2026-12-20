@@ -31,6 +31,8 @@ beforeEach(() => {
     "0002_access",
     "0003_security",
     "0004_groups",
+    "0005_course",
+    "0006_history",
   ])
     db.exec(readFileSync("database/migrations/" + file + ".sql", "utf8"));
   db.exec(
@@ -210,4 +212,105 @@ test("cortesia, suspensão, auditoria e confirmação", async () => {
   expect(db.prepare("SELECT count(*) n FROM audit").get()?.n).toBe(2);
   login();
   expect((await call(paid)).status).not.toBe(200);
+});
+function courseData() {
+  const lesson = {
+    id: "6-1",
+    title: "Números",
+    formula: "10",
+    theory: "Dez unidades formam uma dezena.",
+    example: "20 são duas dezenas.",
+    mistake: "Observe a posição.",
+  };
+  db.prepare("INSERT INTO course_units VALUES('u',6,'Números',1)").run();
+  db.prepare(
+    "INSERT INTO course_lessons(id,unit,body,revision) VALUES('6-1','u',?,1)",
+  ).run(JSON.stringify(lesson));
+  db.prepare("INSERT INTO course_items VALUES('6-1-1','6-1','numeric',?)").run(
+    JSON.stringify({
+      id: "6-1-1",
+      lesson: "6-1",
+      prompt: "Quantas dezenas em 30?",
+      answer: 3,
+      solution: "Divida trinta por dez.",
+    }),
+  );
+}
+test("controle editorial exige proprietária e revisão prévia", async () => {
+  courseData();
+  const path = "course/editor?id=6-1";
+  expect((await call(path)).status).not.toBe(200);
+  expect(await (await call("course/index")).json()).toEqual([]);
+  login("owner", true);
+  const initial = (await (await call(path)).json()) as { snapshot: unknown };
+  const post = (stage: string, revision: number) =>
+    call(path, {
+      stage,
+      revision,
+      reason: "revisão de teste",
+      confirm: true,
+      snapshot: initial.snapshot,
+    });
+  expect((await post("PUBLISHED", 1)).status).toBe(409);
+  expect((await post("REVIEWED", 1)).status).toBe(200);
+  expect((await post("PUBLISHED", 2)).status).toBe(200);
+  expect(await (await call("course/index")).json()).toHaveLength(1);
+  expect(db.prepare("SELECT count(*) n FROM course_history").get()?.n).toBe(2);
+});
+test("a conta controla suas anotações e respostas", async () => {
+  courseData();
+  env.COURSE_PREVIEW = "local";
+  const data = {
+    note: "teste pessoal",
+    favorite: true,
+    goal: 4,
+    last: 5,
+    completed: false,
+  };
+  expect((await call("course/records", { lesson: "6-1", data })).status).toBe(
+    200,
+  );
+  const res = await worker.fetch(
+    new Request("https://example.org/api/course/task", {
+      method: "POST",
+      headers: {
+        origin: "https://example.org",
+        "Content-Type": "application/json",
+        authorization: "Bearer test",
+      },
+      body: JSON.stringify({ lesson: "6-1", slot: 1, seed: 3, answer: "3" }),
+    }),
+    env,
+  );
+  expect(await res.json()).toMatchObject({ correct: true });
+  expect(await (await call("course/records")).json()).toMatchObject({
+    notes: { "6-1": data },
+    attempts: [{ answer: "3" }],
+  });
+  login("b");
+  expect(await (await call("course/records?uid=a")).json()).toEqual({
+    notes: {},
+    attempts: [],
+  });
+});
+test("exercício gerado tem registro próprio vinculado à conta", async () => {
+  courseData();
+  env.COURSE_PREVIEW = "local";
+  db.exec("INSERT INTO course_items VALUES('6-1-g','6-1','generator','{}')");
+  const response = await worker.fetch(
+    new Request("https://example.org/api/course/task", {
+      method: "POST",
+      headers: {
+        origin: "https://example.org",
+        "Content-Type": "application/json",
+        authorization: "Bearer test",
+      },
+      body: JSON.stringify({ lesson: "6-1", slot: 0, seed: 0, answer: "202" }),
+    }),
+    env,
+  );
+  expect(response.status).toBe(200);
+  expect(
+    db.prepare("SELECT item,correct FROM course_answers WHERE uid='a'").get(),
+  ).toMatchObject({ item: "6-1-g", correct: 1 });
 });

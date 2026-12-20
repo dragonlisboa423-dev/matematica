@@ -1,3 +1,4 @@
+import { course } from "./course";
 import { z } from "zod";
 import { brand, sections } from "../src/config";
 import { identify, type Env } from "./identity";
@@ -98,6 +99,17 @@ async function serve(req: Request, env: Env) {
     env.DB.prepare(query).bind(...args);
   const rows = async (q: string, ...args: (string | number)[]) =>
     (await sql(q, ...args).all()).results;
+  const read = async () => {
+    const raw = await req.text();
+    if (raw.length > 50000) throw new Error("413");
+    return JSON.parse(raw);
+  };
+  const courseRoute = path.startsWith("/api/course/") ? path.slice(12) : "";
+  if (
+    courseRoute === "index" ||
+    (courseRoute === "task" && !req.headers.has("authorization"))
+  )
+    return course(env, courseRoute, post ? await read() : null);
   if (path === "/api/ai") return invalid(503);
   if (path === "/api/library")
     return json(
@@ -154,11 +166,6 @@ async function serve(req: Request, env: Env) {
     ).first<number>("count");
     if (rate && rate > 60) return invalid(429);
   }
-  const read = async () => {
-    const raw = await req.text();
-    if (raw.length > 50000) throw new Error("413");
-    return JSON.parse(raw);
-  };
   await sql(
     "INSERT INTO users(uid,seen) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET seen=excluded.seen WHERE users.seen < excluded.seen-300",
     uid,
@@ -175,6 +182,16 @@ async function serve(req: Request, env: Env) {
   if (path === "/api/delete") return invalid(401);
   if (user.suspended) return invalid();
   const admin = owner(uid, env.TRILHUME_OWNER_UID, mfa, auth, user.revoked);
+  if (courseRoute === "editor" && post && !fresh) return invalid(401);
+  if (courseRoute)
+    return course(
+      env,
+      courseRoute,
+      post ? await read() : null,
+      uid,
+      admin,
+      params,
+    );
   if (path.startsWith("/api/admin/")) {
     const page = path.slice(11);
     if (!can("admin", "", admin, "") || !sections.includes(page))

@@ -1,0 +1,73 @@
+6-1|Decompor números, interpretar zeros e ordenar naturais em escalas.|Cada casa vale dez vezes a anterior. Uma escala divide a diferença entre as pontas pelo número de espaços, não de marcas.
+6-2|Escolher operações, calcular expressões e interpretar sobras.|O quociente conta grupos e o resto indica o que não coube. Decida se a situação exige mais um recipiente.
+6-3|Relacionar áreas quadradas a potências, raízes e estimativas.|Quadrados vizinhos dão limites para uma raiz. Compare o quadrado do ponto médio para decidir o arredondamento.
+6-4|Decidir entre agrupar, testar divisibilidade e sincronizar eventos.|O MDC reparte todos sem sobrar. O MMC positivo reúne os ciclos pela primeira vez.
+6-5|Representar e comparar partes de uma mesma unidade.|Partes de tamanhos diferentes precisam de uma subdivisão comum para serem contadas juntas.
+6-6|Converter frações e calcular preços com casas decimais.|Uma porcentagem compara com cem. Separe o valor descontado do que ainda falta pagar.
+6-7|Descrever padrões e resolver partilhas proporcionais.|Na partilha some os pesos, calcule uma parte e depois reconstrua cada parcela.
+6-8|Reconhecer elementos planos e calcular somas angulares.|Cada novo lado de um polígono convexo acrescenta um triângulo à decomposição.
+6-9|Prever a montagem de um sólido e a mudança de escala.|Uma base e um topo pontudo caracterizam a pirâmide. Duplicar comprimentos quadruplica áreas.
+6-10|Escolher unidades e converter medidas de naturezas diferentes.|A quantidade de direções define quantas vezes aplicar o fator de comprimento.
+6-11|Distinguir contorno e superfície ao planejar materiais.|Some comprimentos para cercar. Conte quadrados para cobrir.
+6-12|Enumerar possibilidades e medir chances simples.|Liste os resultados elementares antes de decidir se são equiprováveis.
+6-13|Organizar uma pesquisa e converter uma tabela em barras.|Uma barra só informa uma quantidade quando conhecemos a escala e a unidade da contagem.
+7-1|Comparar posições negativas e revisar divisores comuns.|O módulo ignora a direção. A diferença final menos inicial conserva o sentido do deslocamento.
+7-2|Calcular com frações e interpretar o sinal de potências.|Ao elevar um negativo ao quadrado o sinal se torna positivo. A raiz quadrada principal também é não negativa.
+7-3|Testar relações diretas e inversas antes de calcular.|Na relação direta preserve o quociente. Na inversa preserve o produto.
+7-4|Avaliar o impacto de taxas e despesas fixas no orçamento.|A variação percentual compara a mudança ao preço anterior, inclusive em descontos.
+7-5|Modelar custos e encontrar uma incógnita.|Diferencie o que se paga uma vez do que se repete por unidade.
+7-6|Determinar imagens por reflexão, translação e rotação.|A reflexão conserva distâncias e troca orientação. A rotação conserva ambas.
+7-7|Converter voltas de uma roda em distância.|Uma volta sem deslizamento percorre o diâmetro multiplicado por π.
+7-8|Verificar construções e medir ângulos internos.|O maior lado precisa ser menor que a soma dos outros dois. A soma das viradas de um polígono convexo é uma volta.
+7-9|Usar camadas para calcular o espaço de um recipiente.|A área do fundo vezes a altura perpendicular fornece o volume de um prisma.
+7-10|Resumir amostras e interpretar setores circulares.|A média descreve o centro e a amplitude dá uma medida da variação, sensível aos extremos.
+8-1|Obter frações geratrizes de dízimas simples e compostas.|Alinhar as repetições transforma uma cauda infinita em uma subtração finita.
+8-2|Calcular ordens decimais e reconhecer a extensão dos racionais.|Um expoente inteiro negativo inverte a potência. A notação científica exige coeficiente normalizado.
+8-3|Combinar decisões e variações percentuais.|Multiplique as possibilidades sucessivas quando cada ramo tiver o mesmo número de continuações.
+8-4|Expandir um produto e reconhecer a fatoração inversa.|Os termos mistos do quadrado de uma soma aparecem duas vezes.
+8-5|Identificar soluções comuns e raízes de quadrados.|Um ponto de interseção satisfaz ambas as equações. Uma equação quadrática pode ter dois valores opostos.
+8-6|Escolher entre uma sequência e um modelo de produção.|Uma taxa de produção constante permite combinar tempo e número de máquinas pelo produto.
+8-7|Justificar construções usando congruência.|Na mediatriz compare distâncias às pontas. Na bissetriz compare aberturas.
+8-8|Relacionar área circular a volumes e capacidade.|O raio governa a área por seu quadrado. A altura acrescenta a terceira dimensão.
+8-9|Comparar frequências e medidas centrais em dados assimétricos.|Valores extremos podem mover a média muito mais que a mediana.
+9-1|Simplificar radicais e identificar restrições reais.|Extraia quadrados perfeitos antes de somar radicais. Um denominador racionalizado deve manter o mesmo valor.
+9-2|Comparar capitalização simples e composta.|No regime simples os acréscimos são constantes. No composto a base muda em cada período.
+9-3|Fatorar e simplificar sem aumentar o domínio.|Cancele fatores completos e mantenha todas as exclusões do denominador original.
+9-4|Relacionar discriminante, fatoração e quantidade de raízes.|O discriminante é o quadrado de uma expressão real nas soluções reais. Um valor negativo as impede.
+9-5|Interpretar gráficos dentro do domínio de um modelo.|Uma reta tem inclinação constante. A curva quadrática muda de inclinação ao longo do domínio.
+9-6|Calcular velocidade, densidade e distâncias em escala.|Registre as unidades no numerador e no denominador antes de dividir.
+9-7|Usar semelhança para justificar relações métricas.|A altura relativa à hipotenusa divide o triângulo em dois menores semelhantes ao original.
+9-8|Relacionar ângulos, arcos e razões trigonométricas.|A razão entre catetos compara altura e avanço. Um ângulo inscrito mede metade do arco interceptado em graus.
+9-9|Interpretar coordenadas, projeções e volumes.|Diferenças dão deslocamentos. Médias dão o centro do segmento. Projeções podem esconder profundidade.
+9-10|Distinguir dependência de coincidência e discutir viés.|Sem reposição, o espaço amostral da próxima retirada muda. Em pesquisas, descreva quem ficou de fora.
+1-1|Converter conectivos lógicos em operações de conjuntos.|O ou inclusivo mantém a interseção uma única vez. Negar uma condição troca também a inclusão da fronteira.
+1-2|Determinar interseções de intervalos de solução.|Separe o eixo pelos zeros dos fatores e verifique cada intervalo e cada fronteira.
+1-3|Examinar domínio, imagem e bijeção.|Para haver inversa na chegada inteira, cada saída do contradomínio deve ter exatamente uma origem.
+1-4|Compor regras e desfazer uma transformação afim.|A última operação realizada é a primeira a ser desfeita.
+1-5|Otimizar grandezas e interpretar funções por partes.|Na forma de vértice o sinal do multiplicador do quadrado distingue máximo de mínimo.
+1-6|Resolver comparações de crescimento e decaimento.|Aumentar o expoente diminui uma potência de base positiva menor que um.
+1-7|Recuperar expoentes e rejeitar soluções fora do domínio.|Cheque argumentos positivos antes de condensar logaritmos ou comparar expoentes.
+1-8|Distinguir progressões por diferenças e fatores.|Há uma transição a menos que a quantidade de termos. Confira separadamente a razão geométrica igual a um.
+1-9|Estimar alturas e discutir a precisão da estimativa.|As razões de lados não dependem da escala em figuras semelhantes. Verifique as condições físicas do modelo.
+2-1|Converter arcos em coordenadas e razões.|O quadrante determina os sinais. As coordenadas sobre o círculo unitário têm soma de quadrados igual a um.
+2-2|Encontrar soluções periódicas e modelar oscilações.|Resolva em uma volta, identifique simetrias e replique apenas onde o domínio permitir.
+2-3|Escolher a lei adequada aos dados de um triângulo.|Use cossenos com dois lados e o ângulo entre eles. Senos relacionam pares de lados e ângulos opostos.
+2-4|Compor transformações e verificar invertibilidade.|No produto matricial as dimensões internas coincidem. No caso quadrado, determinante não nulo permite inversão.
+2-5|Classificar sistemas após eliminação.|Observe contradições antes de contar variáveis livres.
+2-6|Justificar o fator que elimina contagens repetidas.|Pergunte se trocar posições altera o resultado. Em rodas, girar todos juntos não muda a vizinhança.
+2-7|Extrair coeficientes sem expandir todos os termos.|O coeficiente conta escolhas de posições e incorpora os fatores numéricos de cada parcela.
+2-8|Distinguir probabilidade condicional e independência.|Na condição, o denominador representa apenas os casos ainda possíveis.
+2-9|Combinar relações combinatórias e métricas de poliedros.|Euler relaciona contagens. Base e altura determinam o volume de prismas e pirâmides.
+2-10|Justificar volumes por cortes e semelhança.|Troncos podem ser medidos subtraindo dois sólidos semelhantes de alturas diferentes.
+2-11|Analisar retorno real e decompor prestações.|Compare fatores para corrigir a inflação. Uma prestação reúne juros e redução do principal.
+3-1|Calcular área e detectar alinhamento por coordenadas.|O módulo do determinante dos deslocamentos mede o dobro da área do triângulo.
+3-2|Associar inclinações e distâncias a equações de retas.|A distância é medida na direção perpendicular e exige normalização pelo comprimento do vetor normal.
+3-3|Classificar cônicas e reconhecer tangência.|Compare a distância do centro à reta com o raio para saber quantos pontos são comuns.
+3-4|Converter representações e interpretar potências.|Os módulos multiplicam e os argumentos se somam, sempre considerando voltas completas.
+3-5|Usar divisão sintética e o teorema do resto.|A avaliação na raiz do divisor linear elimina o múltiplo do divisor e revela o resto.
+3-6|Ler multiplicidades e reconstruir somas de raízes.|O grau conta raízes complexas com repetição, não apenas os cruzamentos do eixo horizontal.
+3-7|Escolher indicadores de centro, dispersão e associação.|A raiz da variância devolve a unidade original. Declare como calculou os quartis.
+3-8|Validar hipóteses de um modelo binomial.|Número fixo de ensaios, independência e probabilidade constante sustentam a fórmula.
+3-9|Comparar modelos de custo e interpretar limites.|Encontre o ponto de equilíbrio e teste uma quantidade de cada lado. Confira o domínio físico.
+3-10|Relacionar a taxa local à acumulação.|A derivada mede mudança instantânea. A integral da velocidade mede deslocamento com sinal.
+3-11|Usar invariantes para justificar impossibilidades.|Uma propriedade conservada em cada passo exclui alvos incompatíveis sem enumerar todas as rotas.
