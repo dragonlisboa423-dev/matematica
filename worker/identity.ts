@@ -1,6 +1,10 @@
 import { createRemoteJWKSet, jwtVerify } from "jose";
 export type Env = {
   DB: D1Database;
+  ENVIRONMENT?: string;
+  BILLING_ENABLED?: string;
+  ASAAS_API_KEY?: string;
+  ASAAS_WEBHOOK_TOKEN?: string;
   COURSE_PREVIEW?: string;
   ASSETS: Fetcher;
   FIREBASE_PROJECT_ID?: string;

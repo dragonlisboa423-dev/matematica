@@ -1,3 +1,4 @@
+import { acceptWebhook, billing, enabled, reconcile } from "./payments";
 import { allowPublic, localPreview } from "./limits";
 import { course } from "./course";
 import { z } from "zod";
@@ -88,6 +89,7 @@ async function serve(req: Request, env: Env) {
     return env.ASSETS.fetch(new Request(origin + "/"));
   }
   if (!path.startsWith("/api/")) return env.ASSETS.fetch(req);
+  if (path === "/api/webhooks/asaas") return acceptWebhook(req, env);
   const post = req.method === "POST";
   if (!post && req.method !== "GET") return invalid(405);
   if (
@@ -229,6 +231,12 @@ async function serve(req: Request, env: Env) {
   if (path === "/api/delete") return invalid(401);
   if (user.suspended) return invalid();
   const admin = owner(uid, env.TRILHUME_OWNER_UID, mfa, auth, user.revoked);
+  if (path.startsWith("/api/billing/")) {
+    const action = path.slice("/api/billing/".length);
+    if (!user.consent || user.role !== "STUDENT" || admin) return invalid();
+    if (post && !fresh) return invalid(401);
+    return billing(env, uid, action, post);
+  }
   if (courseRoute === "editor" || courseRoute === "stats") {
     if (!admin) return invalid();
     if (post && !fresh) return invalid(401);
@@ -498,6 +506,16 @@ async function serve(req: Request, env: Env) {
       product,
     ).all<{ state: string; until: number }>()
   ).results;
+  if (enabled(env)) {
+    const paid = await sql(
+      "SELECT max(ends) until FROM entitlement_ledger WHERE uid=? AND product=? AND active=1 AND starts<=? AND ends>?",
+      uid,
+      product,
+      now,
+      now,
+    ).first<number>("until");
+    if (paid) rights.push({ state: "ACTIVE", until: paid });
+  }
   if (post && path === "/api/trial") {
     if (
       !user.profile ||
@@ -578,9 +596,18 @@ async function serve(req: Request, env: Env) {
   return invalid(404);
 }
 export default {
-  async fetch(req: Request, env: Env) {
+  async scheduled(_controller: ScheduledController, env: Env) {
+    await reconcile(env);
+  },
+  async fetch(req: Request, env: Env, ctx?: ExecutionContext) {
     try {
       const response = await serve(req, env);
+      if (
+        ctx &&
+        new URL(req.url).pathname === "/api/webhooks/asaas" &&
+        response.ok
+      )
+        ctx.waitUntil(reconcile(env));
       if (!new URL(req.url).pathname.startsWith("/api/")) return response;
       const wrapped = new Response(response.body, response);
       wrapped.headers.set("X-Request-ID", crypto.randomUUID());

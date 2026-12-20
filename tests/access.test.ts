@@ -1,3 +1,4 @@
+import { reconcile, monthlyPeriod } from "../worker/payments";
 import { test, expect, vi, beforeEach, afterEach } from "vitest";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
@@ -36,6 +37,7 @@ beforeEach(() => {
     "0006_history",
     "0007_editorial",
     "0008_learning",
+    "0009_sandbox",
   ])
     db.exec(readFileSync("database/migrations/" + file + ".sql", "utf8"));
   db.exec(
@@ -67,6 +69,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   db.close();
+  vi.unstubAllGlobals();
   vi.useRealTimers();
 });
 const paid = "material?id=paid";
@@ -242,18 +245,24 @@ function courseData() {
 test("controle editorial exige proprietária e revisão prévia", async () => {
   courseData();
   const path = "course/editor?id=6-1";
-  expect((await call(path,undefined,true)).status).not.toBe(200);
+  expect((await call(path, undefined, true)).status).not.toBe(200);
   expect(await (await call("course/index")).json()).toEqual([]);
   login("owner", true);
-  const initial = (await (await call(path,undefined,true)).json()) as { snapshot: unknown };
+  const initial = (await (await call(path, undefined, true)).json()) as {
+    snapshot: unknown;
+  };
   const post = (stage: string, revision: number) =>
-    call(path, {
-      stage,
-      revision,
-      reason: "revisão de teste",
-      confirm: true,
-      snapshot: initial.snapshot,
-    },true);
+    call(
+      path,
+      {
+        stage,
+        revision,
+        reason: "revisão de teste",
+        confirm: true,
+        snapshot: initial.snapshot,
+      },
+      true,
+    );
   expect((await post("PUBLISHED", 1)).status).toBe(409);
   expect((await post("REVIEWED", 1)).status).toBe(200);
   expect((await post("PUBLISHED", 2)).status).toBe(200);
@@ -270,9 +279,9 @@ test("a conta controla suas anotações e respostas", async () => {
     last: 5,
     completed: false,
   };
-  expect((await call("course/records", { lesson: "6-1", data },true)).status).toBe(
-    200,
-  );
+  expect(
+    (await call("course/records", { lesson: "6-1", data }, true)).status,
+  ).toBe(200);
   const res = await worker.fetch(
     new Request("http://localhost/api/course/task", {
       method: "POST",
@@ -286,12 +295,16 @@ test("a conta controla suas anotações e respostas", async () => {
     env,
   );
   expect(await res.json()).toMatchObject({ correct: true });
-  expect(await (await call("course/records",undefined,true)).json()).toMatchObject({
+  expect(
+    await (await call("course/records", undefined, true)).json(),
+  ).toMatchObject({
     notes: { "6-1": data },
     attempts: [{ answer: "3" }],
   });
   login("b");
-  expect(await (await call("course/records?uid=a",undefined,true)).json()).toEqual({
+  expect(
+    await (await call("course/records?uid=a", undefined, true)).json(),
+  ).toEqual({
     notes: {},
     attempts: [],
   });
@@ -419,4 +432,129 @@ test("limite público por janela e proteção de cache", async () => {
   expect(result.headers.get("cache-control")).toContain("no-store");
   vi.advanceTimersByTime(60000);
   expect((await call("course/index")).status).toBe(200);
+});
+
+function sandbox() {
+  Object.assign(env, {
+    ENVIRONMENT: "sandbox",
+    BILLING_ENABLED: "sandbox",
+    ASAAS_API_KEY: "fixture-key",
+    ASAAS_WEBHOOK_TOKEN: "fixture-hook",
+  });
+  db.exec(
+    "INSERT INTO billing_customers VALUES('a','cus_fixture');INSERT INTO institutions VALUES('i','Teste');INSERT INTO referral_codes VALUES('code','i',1);INSERT INTO referrals(uid,code) VALUES('a','code')",
+  );
+}
+const notify = (event: string, token = "fixture-hook") =>
+  worker.fetch(
+    new Request("https://example.org/api/webhooks/asaas", {
+      method: "POST",
+      headers: { "asaas-access-token": token },
+      body: JSON.stringify({
+        id: event,
+        event: "PAYMENT_RECEIVED",
+        payment: { id: "pay_fixture" },
+      }),
+    }),
+    env,
+  );
+test("sandbox exige token próprio e confere a cobrança canônica, estorno e atribuição", async () => {
+  expect((await notify("e0")).status).toBe(404);
+  sandbox();
+  expect((await notify("e0", "")).status).toBe(401);
+  expect((await notify("e0", "fixture-key")).status).toBe(401);
+  let status = "PENDING";
+  const mock = vi.fn(async (url: string, init: RequestInit) => {
+    if (url.endsWith("/subscriptions")) {
+      const data = JSON.parse(String(init.body));
+      expect(data.value).toBe(24.9);
+      return Response.json({ id: "sub_fixture" });
+    }
+    if (init.method === "DELETE") return Response.json({ deleted: true });
+    if (url.endsWith("/payments"))
+      return Response.json({
+        data: [
+          {
+            customer: "cus_fixture",
+            subscription: "sub_fixture",
+            invoiceUrl: "https://sandbox.asaas.com/i/test",
+          },
+        ],
+      });
+    return Response.json({
+      id: "pay_fixture",
+      customer: "cus_fixture",
+      subscription: "sub_fixture",
+      status,
+      dueDate: new Date(start * 1000).toISOString().slice(0, 10),
+      value: 24.9,
+    });
+  });
+  vi.stubGlobal("fetch", mock);
+  await Promise.all([
+    call("billing/checkout", { price: 1 }),
+    call("billing/checkout", {}),
+  ]);
+  expect(
+    mock.mock.calls.filter(([url]) => url.endsWith("/subscriptions")),
+  ).toHaveLength(1);
+  const check = async (event: string, expected: number) => {
+    expect((await notify(event)).status).toBe(200);
+    await reconcile(env);
+    expect((await call(paid)).status).toBe(expected);
+  };
+  await check("e1", 403);
+  status = "CONFIRMED";
+  await check("e2", 200);
+  status = "RECEIVED";
+  await check("e3", 200);
+  await check("e3", 200);
+  expect(db.prepare("SELECT count(*) n FROM entitlement_ledger").get()?.n).toBe(
+    1,
+  );
+  expect(db.prepare("SELECT * FROM commissions").get()).toMatchObject({
+    amount: 498,
+    status: "PROVISIONAL",
+  });
+  expect((await call("billing/cancel", {})).status).toBe(200);
+  expect((await call(paid)).status).toBe(200);
+  login("b");
+  expect((await call(paid)).status).toBe(403);
+  login();
+  status = "REFUNDED";
+  await check("e4", 403);
+  status = "RECEIVED";
+  await check("late", 403);
+  expect(db.prepare("SELECT status FROM commissions").get()?.status).toBe(
+    "REVERSED",
+  );
+  expect(db.prepare("SELECT count(*) n FROM webhook_inbox").get()?.n).toBe(5);
+});
+test("falha da API e cobrança desconhecida ficam pendentes sem liberar", async () => {
+  sandbox();
+  await notify("retry");
+  vi.stubGlobal(
+    "fetch",
+    vi
+      .fn()
+      .mockRejectedValueOnce(Error())
+      .mockResolvedValue(
+        Response.json({
+          id: "pay_fixture",
+          customer: "unknown",
+          subscription: "other",
+          value: 12,
+          status: "RECEIVED",
+          dueDate: "2026-06-01",
+        }),
+      ),
+  );
+  await reconcile(env);
+  db.exec("UPDATE webhook_inbox SET available=0");
+  await reconcile(env);
+  expect(
+    db.prepare("SELECT attempts,status FROM webhook_inbox").get(),
+  ).toMatchObject({ attempts: 2, status: "PENDING" });
+  expect((await call(paid)).status).toBe(403);
+  expect(monthlyPeriod("2024-01-31")[1]).toBe(Date.UTC(2024, 1, 29) / 1000);
 });

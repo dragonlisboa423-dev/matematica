@@ -1,3 +1,4 @@
+import Billing from "./Billing";
 import { staticPilot } from "../config";
 import { useState } from "react";
 import { auth } from "../services/firebase";
@@ -260,6 +261,9 @@ export default function Profile({
                       Iniciar teste gratuito
                     </button>
                   )}
+                {!staticPilot &&
+                  account?.consent === 1 &&
+                  account.role === "STUDENT" && <Billing />}
                 <h2>Segurança</h2>
                 <label>
                   Nova senha

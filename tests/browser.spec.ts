@@ -33,7 +33,9 @@ test("navegação, progresso, busca e larguras", async ({ page }) => {
   await page.goto("/matematica");
   await page.getByLabel("Pesquisar assunto").fill("equacoes");
   await page.getByLabel("Disponíveis").check();
-  await page.locator(".line").click();
+  await page
+    .getByRole("link", { name: /Equações do primeiro grau 7º/ })
+    .click();
   await expect(page.locator("h1")).toHaveText("Equações do primeiro grau");
   await page.goto("/administracao/usuarios");
   await expect(page.locator("h1")).toHaveText("Acesso restrito");
