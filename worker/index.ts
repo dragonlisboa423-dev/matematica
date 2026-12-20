@@ -1,3 +1,4 @@
+import { management } from "./management";
 import { acceptWebhook, billing, enabled, reconcile } from "./payments";
 import { allowPublic, localPreview } from "./limits";
 import { course } from "./course";
@@ -207,7 +208,13 @@ async function serve(req: Request, env: Env) {
   }
   if (await sql("SELECT uid FROM pending_deletions WHERE uid=?", uid).first())
     return invalid();
-  if (post || courseRoute) {
+  if (
+    post ||
+    courseRoute ||
+    path.startsWith("/api/operations/") ||
+    path === "/api/me/progress" ||
+    path === "/api/institution"
+  ) {
     const rate = await sql(
       "INSERT INTO rate_limits VALUES(?,?,1) ON CONFLICT(subject) DO UPDATE SET window=excluded.window,count=CASE WHEN window=excluded.window THEN count+1 ELSE 1 END RETURNING count",
       uid,
@@ -231,6 +238,22 @@ async function serve(req: Request, env: Env) {
   if (path === "/api/delete") return invalid(401);
   if (user.suspended) return invalid();
   const admin = owner(uid, env.TRILHUME_OWNER_UID, mfa, auth, user.revoked);
+  if (
+    path.startsWith("/api/operations/") ||
+    ["/api/referral", "/api/institution", "/api/me/progress"].includes(path)
+  )
+    return management(
+      env,
+      path,
+      uid,
+      user.role,
+      !!user.consent,
+      admin,
+      fresh,
+      params,
+      post,
+      read,
+    );
   if (path.startsWith("/api/billing/")) {
     const action = path.slice("/api/billing/".length);
     if (!user.consent || user.role !== "STUDENT" || admin) return invalid();

@@ -167,6 +167,17 @@ export async function editorial(
           outcome,
         ),
       );
+    if (uid && question.skill)
+      writes.push(
+        query(
+          "INSERT INTO student_skills VALUES(?,?,?,?,?) ON CONFLICT(uid,topic,item) DO UPDATE SET outcome=excluded.outcome,skill=excluded.skill",
+          uid,
+          id,
+          input.item,
+          question.skill,
+          outcome,
+        ),
+      );
     results.push({ item: input.item, outcome, answer, solution, rubric });
   }
   if (uid) {

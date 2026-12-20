@@ -1,3 +1,4 @@
+import { StudyReview } from "./features/Review";
 import {
   PublicLayout,
   StudentLayout,
@@ -310,12 +311,15 @@ function App() {
         return (
           <>
             <h1>Meus estudos</h1>
+            {account && !staticPilot && (
+              <StudyReview key={current?.uid} account={account} />
+            )}
             {!p.history.length && (
               <p>Escolha uma aula para começar seu histórico de estudo.</p>
             )}
             {staticPilot && (
               <Link to="/matematica" className="primary">
-                Explorar 303 aulas →
+                Explorar catálogo →
               </Link>
             )}
             {!staticPilot && (

@@ -38,6 +38,8 @@ beforeEach(() => {
     "0007_editorial",
     "0008_learning",
     "0009_sandbox",
+    "0010_review",
+    "0011_feedback",
   ])
     db.exec(readFileSync("database/migrations/" + file + ".sql", "utf8"));
   db.exec(
@@ -557,4 +559,93 @@ test("falha da API e cobrança desconhecida ficam pendentes sem liberar", async 
   ).toMatchObject({ attempts: 2, status: "PENDING" });
   expect((await call(paid)).status).toBe(403);
   expect(monthlyPeriod("2024-01-31")[1]).toBe(Date.UTC(2024, 1, 29) / 1000);
+});
+test("atribuição única e portal agregado isolado por instituição", async () => {
+  db.exec(
+    "INSERT INTO institutions VALUES('s','S'),('y','Y');INSERT INTO referral_codes VALUES('ABC','s',1),('XYZ','y',1)",
+  );
+  expect((await call("institution")).status).toBe(403);
+  for (const code of ["ABC", "ABC", "XYZ"])
+    expect((await call("referral", { code })).status).toBe(
+      code === "ABC" ? 200 : 409,
+    );
+  db.exec("UPDATE users SET role='INSTITUTION_MANAGER' WHERE uid='b'");
+  login("b");
+  expect((await call("institution")).status).toBe(403);
+  db.exec("INSERT INTO institution_managers VALUES('b','s')");
+  expect(await (await call("institution")).json()).toEqual({
+    codes: [{ code: "ABC" }],
+    totals: [],
+  });
+  expect((await call("referral", { code: "XYZ" })).status).toBe(403);
+});
+test("revisão exige titular, MFA, sessão recente e bloqueia promoção sem validação", async () => {
+  db.exec(
+    "INSERT INTO course_units VALUES('6u1',6,'Números',1); INSERT INTO course_lessons VALUES('6-1','6u1','[]','{}',1,'PUBLISHED'); INSERT INTO curriculum_topics VALUES('6-1t1','6-1','História',1);INSERT INTO topic_revisions(topic,revision,body,stage) VALUES('6-1t1',2,'{}','DRAFT')",
+  );
+  const path = "operations/topic?id=6-1t1",
+    args = {
+      revision: 2,
+      decision: "IN_REVIEW",
+      reason: "Iniciar revisão",
+      human: true,
+    };
+  expect((await call(path, args)).status).toBe(403);
+  login("owner");
+  expect((await call(path)).status).toBe(403);
+  login("owner", true);
+  expect((await call(path, args)).status).toBe(200);
+  expect((await call(path, args)).status).toBe(409);
+  expect((await call(path, { ...args, decision: "APPROVED" })).status).toBe(
+    409,
+  );
+  expect(db.prepare("SELECT action FROM audit").get()?.action).toBe(
+    "topic_IN_REVIEW",
+  );
+  vi.setSystemTime((start + 300) * 1000);
+  expect((await call(path)).status).toBe(401);
+});
+test("revisão espaçada, habilidade e tentativas continuam privadas após expirar", async () => {
+  db.exec(
+    "INSERT INTO course_units VALUES('6u1',6,'Números',1); INSERT INTO course_lessons VALUES('6-1','6u1','[]','{}',1,'PUBLISHED'); INSERT INTO curriculum_topics VALUES('6-1t1','6-1','História',1);INSERT INTO topic_aliases VALUES('/curso/6-1?topico=1','6-1t1');INSERT INTO editorial_topics VALUES('6-1t1','6-1',1,'{}','fixture')",
+  );
+  db.prepare(
+    "INSERT INTO topic_revisions(topic,revision,body,stage) VALUES('6-1t1',2,?,'PUBLISHED')",
+  ).run(
+    JSON.stringify({
+      exercises: [
+        {
+          id: "q",
+          skill: "contar",
+          type: "numérico",
+          answer: "2",
+          solution: "privada",
+        },
+      ],
+      assessment: [],
+    }),
+  );
+  await call("trial", {});
+  expect(
+    (
+      await call(
+        "course/editorial-answer?id=6-1t1",
+        { item: "q", answer: "3" },
+        true,
+      )
+    ).status,
+  ).toBe(200);
+  vi.setSystemTime((start + 604800) * 1000);
+  expect((await call("topics/6-1t1", undefined, true)).status).toBe(403);
+  const record = await (await call("me/progress")).json();
+  expect(record).toMatchObject({
+    items: [{ topic: "6-1t1", attempts: 1 }],
+    skills: [{ skill: "contar", errors: 1 }],
+  });
+  expect(JSON.stringify(record)).not.toContain("privada");
+  login("b");
+  expect(await (await call("me/progress?uid=a")).json()).toMatchObject({
+    items: [],
+    skills: [],
+  });
 });
