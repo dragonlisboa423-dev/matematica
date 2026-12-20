@@ -1,0 +1,5 @@
+# Operação local
+
+Use os comandos do README na raiz. Em sandbox com HOME somente leitura, use um HOME temporário gravável e npm_config_cache em /tmp. npm run db prepara .local/trilhume.sqlite, .local/seed.sql e o relatório. npm run local também aplica as migrações D1 e importa a semente no emulador. Os dois bancos são independentes. Mudanças no catálogo exigem repetir a importação e o build.
+
+Antes de uma publicação autorizada, atribua o ID real do banco ao binding DB, revise os segredos e as permissões, faça backup consistente e valide restauração em cópia isolada com integrity_check e foreign_key_check. Aplique migrações primeiro em homologação e teste rotas e permissões. Restaure a versão anterior dos assets e Worker em caso de regressão. Para migrações irreversíveis preserve snapshot e reconcilie escritas posteriores antes de restaurar. Automatizar backups e testar esse procedimento ainda são pendências. A meta mensal de 99,9% exige monitoramento externo e alertas. O processo local não fornece hospedagem contínua.

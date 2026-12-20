@@ -1,0 +1,30 @@
+import type { User } from "firebase/auth";
+export let current: User | null = null;
+export function bind(user: User | null) {
+  current = user;
+}
+export async function api<T>(path: string, data?: unknown): Promise<T> {
+  const token = await current?.getIdToken();
+  const response = await fetch("/api/" + path, {
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: "Bearer " + token } : {}),
+    },
+    method: data ? "POST" : "GET",
+    body: data ? JSON.stringify(data) : undefined,
+    cache: "no-store",
+  });
+  if (response.status === 409 && path.startsWith("admin/"))
+    throw Error("Salve uma versão aprovada e publique sem alterar o texto.");
+  if (!response.ok)
+    throw Error(
+      (
+        {
+          401: "Entre novamente para continuar.",
+          403: "Acesso restrito. Confira suas autorizações.",
+          409: "Teste já utilizado.",
+        } as Record<number, string>
+      )[response.status] || "Serviço temporariamente indisponível.",
+    );
+  return response.json();
+}

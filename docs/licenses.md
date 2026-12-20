@@ -1,0 +1,31 @@
+# Dependências diretas
+
+- @cloudflare/workers-types 5.20261217.1 MIT OR Apache-2.0
+- @playwright/test 1.66.1 Apache-2.0
+- @tailwindcss/vite 4.3.5 MIT
+- @types/katex 0.16.8 MIT
+- @types/node 26.6.12 MIT
+- @types/react 19.3.4 MIT
+- @types/react-dom 19.3.0 MIT
+- @vitejs/plugin-react 5.2.0 MIT
+- eslint 9.39.5 MIT
+- firebase 13.5.1 Apache-2.0
+- jose 6.3.1 MIT
+- katex 0.19.1 MIT
+- lucide-react 1.94.0 ISC
+- mathjs 15.3.0 Apache-2.0
+- prettier 3.10.3 MIT
+- react 19.3.1 MIT
+- react-dom 19.3.1 MIT
+- react-markdown 10.1.0 MIT
+- react-router-dom 7.18.8 MIT
+- rehype-katex 7.0.1 MIT
+- remark-gfm 4.0.1 MIT
+- remark-math 6.0.0 MIT
+- tailwindcss 4.3.5 MIT
+- typescript 5.9.3 Apache-2.0
+- typescript-eslint 8.76.0 MIT
+- vite 7.3.8 MIT
+- vitest 4.1.12 MIT
+- wrangler 4.176.0 MIT OR Apache-2.0
+- zod 4.6.7 MIT
