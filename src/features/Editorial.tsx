@@ -269,31 +269,13 @@ export default function Editorial({ id }: { id: string }) {
           })}
         </p>
       )}
-      {topic.graphics.map((g, i) => {
-        if (g.type === "text") return <p key={i}>{g.content}</p>;
-        const filename = g.src.slice(8);
-        const src =
-          import.meta.env.BASE_URL + "acervo/" + encodeURIComponent(filename);
-        return (
-          <div key={i}>
-            <figure className="box">
-              <img
-                loading="lazy"
-                style={{ maxWidth: "100%", height: "auto" }}
-                src={src}
-                alt={g.alt}
-              />
-              <figcaption>
-                {g.caption} ·{" "}
-                <a href={src} target="_blank" rel="noreferrer">
-                  Ampliar imagem
-                </a>
-              </figcaption>
-            </figure>
-            <Diagram filename={filename} />
-          </div>
-        );
-      })}
+      {topic.graphics.map((g, i) =>
+        g.type === "text" ? (
+          <p key={i}>{g.content}</p>
+        ) : (
+          <TopicFigure key={g.src} id={id} graphic={g} />
+        ),
+      )}
       {sections.map(
         ([title, field]) =>
           topic[field].length > 0 && (
@@ -343,12 +325,22 @@ export default function Editorial({ id }: { id: string }) {
         progress={progress}
         save={save}
       />
-      <Questions
+      <Exam
         topic={id}
-        title="Avaliação do tópico"
         questions={topic.assessment}
-        progress={progress}
-        save={save}
+        save={(results) => {
+          const next = {
+            ...progress,
+            ...Object.fromEntries(results.map((r) => [r.item, r.outcome])),
+          };
+          setProgress(next);
+          if (!uid)
+            try {
+              localStorage.setItem(key, JSON.stringify(next));
+            } catch {
+              setError(true);
+            }
+        }}
       />
     </section>
   );
@@ -357,11 +349,149 @@ export default function Editorial({ id }: { id: string }) {
 export function PublicLesson({ moduleId }: { moduleId?: string }) {
   const position =
     new URLSearchParams(useLocation().search).get("topico") || "1";
-  const id = moduleId + "t" + position;
   return (
     <article>
-      <Link to="/matematica">← Biblioteca · 303 aulas</Link>
-      {/^[126789]-\d{1,2}t\d{1,2}$/.test(id) && <Editorial key={id} id={id} />}
+      <h1>Acesso ao curso</h1>
+      <p>
+        Módulo {moduleId} · Tópico {position}
+      </p>
+      <p>
+        Esta edição oferece o catálogo e a demonstração. As aulas completas
+        exigem o servidor de estudos.
+      </p>
+      <Link to="/matematica">Biblioteca</Link> ·{" "}
+      <Link to="/aula/1">Ver aula demonstrativa</Link>
     </article>
+  );
+}
+
+function TopicFigure({
+  id,
+  graphic,
+}: {
+  id: string;
+  graphic: Extract<Graphic, { type: "image" }>;
+}) {
+  const name = graphic.src.slice(8);
+  const [src, setSrc] = useState("");
+  useEffect(() => {
+    let live = true,
+      url = "";
+    async function load() {
+      const token = await current?.getIdToken();
+      const res = await fetch(
+        "/api/course/asset?" + new URLSearchParams({ id, name }),
+        {
+          headers: token ? { Authorization: "Bearer " + token } : {},
+          cache: "no-store",
+        },
+      );
+      if (!res.ok) throw Error();
+      const blob = await res.blob();
+      if (live) {
+        url = URL.createObjectURL(blob);
+        setSrc(url);
+      }
+    }
+    load().catch(() => {
+      if (live) setSrc("");
+    });
+    return () => {
+      live = false;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [id, name]);
+  return (
+    <>
+      <figure className="box">
+        {src ? (
+          <img loading="lazy" alt={graphic.alt} src={src} />
+        ) : (
+          <p>{graphic.alt}</p>
+        )}
+        <figcaption>
+          {graphic.caption}{" "}
+          {src && (
+            <a href={src} target="_blank" rel="noreferrer">
+              Ampliar imagem
+            </a>
+          )}
+        </figcaption>
+      </figure>
+      <Diagram filename={name} />
+    </>
+  );
+}
+
+function Exam({
+  topic,
+  questions,
+  save,
+}: {
+  topic: string;
+  questions: Question[];
+  save: (results: (Feedback & { item: string })[]) => void;
+}) {
+  const [results, setResults] = useState<(Feedback & { item: string })[]>([]);
+  const [busy, setBusy] = useState(false),
+    [error, setError] = useState("");
+  return (
+    <details className="box">
+      <summary>Avaliação do tópico · {questions.length} questões</summary>
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          const form = new FormData(e.currentTarget);
+          setBusy(true);
+          setError("");
+          try {
+            const data = await api<(Feedback & { item: string })[]>(
+              "course/exam?id=" + topic,
+              questions.map((q) => ({ item: q.id, answer: form.get(q.id) })),
+            );
+            setResults(data);
+            save(data);
+          } catch {
+            setError("Confira todas as respostas e tente enviar novamente.");
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        {questions.map((q, i) => (
+          <section key={q.id}>
+            <label>
+              {i + 1}. {q.prompt}
+              <textarea
+                name={q.id}
+                required
+                maxLength={1500}
+                disabled={busy || !!results.length}
+              />
+            </label>
+            {results[i] && (
+              <div>
+                <strong>{messages[results[i].outcome]}</strong>
+                <p>Resposta de referência · {results[i].answer}</p>
+                <p>{results[i].solution}</p>
+                {results[i].rubric?.map((c) => (
+                  <p key={c}>{c}</p>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+        {results.length ? (
+          <p role="status">
+            Entrega concluída ·{" "}
+            {results.filter((r) => r.outcome === "correct").length} acertos ·{" "}
+            {results.filter((r) => r.outcome === "review").length} para revisão
+          </p>
+        ) : (
+          <button disabled={busy}>Entregar avaliação</button>
+        )}
+        <p role="alert">{error}</p>
+      </form>
+    </details>
   );
 }

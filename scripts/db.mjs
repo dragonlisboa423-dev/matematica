@@ -30,7 +30,8 @@ paths.forEach((p) =>
   p.items.forEach((i) => assert(index.has(i.ref) || p.title === "PAS/UNB")),
 );
 mkdirSync(".local", { recursive: true });
-const db = new DatabaseSync(".local/trilhume.sqlite");
+const dryRun = process.argv.includes("--dry-run");
+const db = new DatabaseSync(dryRun ? ":memory:" : ".local/trilhume.sqlite");
 db.exec("PRAGMA foreign_keys=ON; BEGIN");
 for (const f of readdirSync("database/migrations").sort())
   db.exec(readFileSync("database/migrations/" + f, "utf8"));
@@ -85,6 +86,25 @@ for (const p of paths)
 loadEditorial(run, loadCourse(run).lessons);
 assert.deepEqual(db.prepare("pragma foreign_key_check").all(), []);
 assert.equal(db.prepare("pragma integrity_check").get().integrity_check, "ok");
+if (dryRun) {
+  db.exec(sql);
+  assert.equal(
+    db.prepare("SELECT count(*) n FROM topic_aliases").get().n,
+    db.prepare("SELECT count(*) n FROM curriculum_topics").get().n,
+  );
+  assert.deepEqual(db.prepare("pragma foreign_key_check").all(), []);
+  console.log(
+    "Segunda importação isolada",
+    db
+      .prepare(
+        "SELECT count(*) temas,count(distinct lesson) modulos FROM editorial_topics",
+      )
+      .get(),
+  );
+  db.exec("ROLLBACK");
+  db.close();
+  process.exit(0);
+}
 db.exec("COMMIT");
 db.close();
 writeFileSync(".local/seed.sql", sql);

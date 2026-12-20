@@ -1,3 +1,4 @@
+import { allowPublic, localPreview } from "./limits";
 import { course } from "./course";
 import { z } from "zod";
 import { brand, sections } from "../src/config";
@@ -104,20 +105,58 @@ async function serve(req: Request, env: Env) {
     if (raw.length > 50000) throw new Error("413");
     return JSON.parse(raw);
   };
-  const courseRoute = path.startsWith("/api/course/") ? path.slice(12) : "";
+  const preview = localPreview(req, env);
+  const courseEnv = preview ? env : { ...env, COURSE_PREVIEW: undefined };
+  const topicPath = path.match(
+    /^\/api\/topics\/([1-36789]-\d+t\d+)(\/exercises)?$/,
+  );
+  if (topicPath) params.set("id", topicPath[1]);
+  const courseRoute =
+    path === "/api/catalog"
+      ? "catalog"
+      : path === "/api/attempts"
+        ? "editorial-answer"
+        : topicPath
+          ? topicPath[2]
+            ? "exercises"
+            : "editorial"
+          : path.startsWith("/api/course/")
+            ? path.slice(12)
+            : "";
+  const metadata = courseRoute === "index" || courseRoute === "catalog";
+  const publicPreview =
+    preview &&
+    [
+      "lesson",
+      "task",
+      "editorial",
+      "editorial-answer",
+      "asset",
+      "exercises",
+      "exam",
+    ].includes(courseRoute) &&
+    !req.headers.has("authorization");
   if (
-    courseRoute === "index" ||
-    (["task", "editorial", "editorial-answer"].includes(courseRoute) &&
-      !req.headers.has("authorization"))
-  )
+    metadata ||
+    publicPreview ||
+    path === "/api/library" ||
+    path === "/api/material" ||
+    !req.headers.has("authorization")
+  ) {
+    if (!(await allowPublic(req, env))) return invalid(429);
+  }
+  if (metadata || publicPreview) {
+    if (metadata && post) return invalid(405);
     return course(
-      env,
+      courseEnv,
       courseRoute,
       post ? await read() : null,
       undefined,
       false,
       params,
     );
+  }
+  if (courseRoute && !req.headers.has("authorization")) return invalid(401);
   if (path === "/api/ai") return invalid(503);
   if (path === "/api/library")
     return json(
@@ -166,7 +205,7 @@ async function serve(req: Request, env: Env) {
   }
   if (await sql("SELECT uid FROM pending_deletions WHERE uid=?", uid).first())
     return invalid();
-  if (post) {
+  if (post || courseRoute) {
     const rate = await sql(
       "INSERT INTO rate_limits VALUES(?,?,1) ON CONFLICT(subject) DO UPDATE SET window=excluded.window,count=CASE WHEN window=excluded.window THEN count+1 ELSE 1 END RETURNING count",
       uid,
@@ -190,16 +229,18 @@ async function serve(req: Request, env: Env) {
   if (path === "/api/delete") return invalid(401);
   if (user.suspended) return invalid();
   const admin = owner(uid, env.TRILHUME_OWNER_UID, mfa, auth, user.revoked);
-  if (courseRoute === "editor" && post && !fresh) return invalid(401);
-  if (courseRoute)
+  if (courseRoute === "editor" || courseRoute === "stats") {
+    if (!admin) return invalid();
+    if (post && !fresh) return invalid(401);
     return course(
-      env,
+      courseEnv,
       courseRoute,
       post ? await read() : null,
       uid,
-      admin,
+      true,
       params,
     );
+  }
   if (path.startsWith("/api/admin/")) {
     const page = path.slice(11);
     if (!can("admin", "", admin, "") || !sections.includes(page))
@@ -474,8 +515,26 @@ async function serve(req: Request, env: Env) {
     product,
   ).first<number>("ends");
   const level = state(Math.floor(Date.now() / 1000), ends, rights);
+  const entitled =
+    admin || (!!user.consent && can("course", level, false, "PREMIUM"));
+  if (path === "/api/me/entitlement")
+    return json({ level, ends, entitled, product, now });
+  if (courseRoute) {
+    if (!preview && !entitled && !(courseRoute === "records" && !post))
+      return invalid();
+    return course(
+      courseEnv,
+      courseRoute,
+      post ? await read() : null,
+      uid,
+      admin,
+      params,
+      entitled || preview,
+    );
+  }
   if (item)
-    return can("lesson", level, admin, String(item.access))
+    return (item.access === "FREE" || entitled) &&
+      can("lesson", level, admin, String(item.access))
       ? json(item)
       : invalid();
   if (path === "/api/activity" && post) {
@@ -521,7 +580,12 @@ async function serve(req: Request, env: Env) {
 export default {
   async fetch(req: Request, env: Env) {
     try {
-      return await serve(req, env);
+      const response = await serve(req, env);
+      if (!new URL(req.url).pathname.startsWith("/api/")) return response;
+      const wrapped = new Response(response.body, response);
+      wrapped.headers.set("X-Request-ID", crypto.randomUUID());
+      wrapped.headers.set("Cache-Control", "private, no-store");
+      return wrapped;
     } catch (e) {
       const status =
         e instanceof z.ZodError || e instanceof SyntaxError

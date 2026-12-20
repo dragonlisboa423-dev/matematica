@@ -24,8 +24,13 @@ export async function course(
   uid?: string,
   admin = false,
   query = new URLSearchParams(),
+  entitled = false,
 ) {
-  if (route === "editorial" || route === "editorial-answer")
+  if (
+    ["editorial", "editorial-answer", "exercises", "exam", "asset"].includes(
+      route,
+    )
+  )
     return editorial(env, route, body, uid, query);
   const q = (s: string, ...args: (string | number)[]) =>
     env.DB.prepare(s).bind(...args);
@@ -191,22 +196,56 @@ export async function course(
       ).results,
     });
   }
-  if (route === "index") {
+  if (route === "lesson") {
+    const id = moduleId.parse(query.get("id"));
+    const row = await q(
+      `SELECT body FROM course_lessons WHERE id=? AND ${permitted}`,
+      id,
+    ).first<string>("body");
+    return row ? send(JSON.parse(row)) : send({}, 404);
+  }
+  if (route === "index" || route === "catalog") {
+    const year = query.get("year");
+    const unit = query.get("unit");
+    const offset = z.coerce
+      .number()
+      .int()
+      .min(0)
+      .max(100000)
+      .parse(query.get("cursor") ?? 0);
+    const paged = route === "catalog";
     const rows = await q(
-      `SELECT l.id,l.stage,l.body,(SELECT count(*) FROM course_items WHERE lesson=l.id AND kind='numeric') quantity, (SELECT count(*) FROM editorial_topics WHERE lesson=l.id) editorial_count FROM course_lessons l JOIN course_units u ON u.id=l.unit WHERE ${permitted} ORDER BY u.position,coalesce(json_extract(l.body,'$.position'),cast(substr(l.id,3) AS integer)),cast(substr(l.id,3) AS integer)`,
-    ).all<{
-      body: string;
-      stage: string;
-      quantity: number;
-      editorial_count: number;
-    }>();
+      `SELECT l.id,l.stage,u.year,u.title unit,
+      json_extract(l.body,'$.title') title,json_extract(l.body,'$.level') level,
+      json_extract(l.body,'$.topics') topics,
+      (SELECT count(*) FROM course_items WHERE lesson=l.id AND kind='numeric') quantity,
+      (SELECT count(*) FROM editorial_topics t WHERE lesson=l.id AND
+      (?=1 OR EXISTS(SELECT 1 FROM topic_revisions v WHERE v.topic=t.id AND v.stage='PUBLISHED'))) editorial_count
+      FROM course_lessons l JOIN course_units u ON u.id=l.unit WHERE ${permitted}
+      AND (?='' OR u.year=?) AND (?='' OR u.title=?)
+      ORDER BY u.position,coalesce(json_extract(l.body,'$.position'),cast(substr(l.id,3) AS integer)),l.id LIMIT ? OFFSET ?`,
+      Number(env.COURSE_PREVIEW === "local"),
+      year || "",
+      year || "",
+      unit || "",
+      unit || "",
+      paged ? 21 : -1,
+      offset,
+    ).all<{ topics: string; editorial_count: number }>();
+    const entries = rows.results.map(
+      ({ topics, editorial_count, ...metadata }) => ({
+        ...metadata,
+        topics: JSON.parse(topics || "[]"),
+        editorial: editorial_count > 0,
+      }),
+    );
     return send(
-      rows.results.map((r) => ({
-        ...JSON.parse(r.body),
-        stage: r.stage,
-        quantity: r.quantity,
-        editorial: env.COURSE_PREVIEW === "local" && r.editorial_count > 0,
-      })),
+      paged
+        ? {
+            items: entries.slice(0, 20),
+            next: entries.length > 20 ? offset + 20 : null,
+          }
+        : entries,
     );
   }
   if (route === "records" && uid) {
@@ -232,7 +271,12 @@ export async function course(
       notes: Object.fromEntries(
         notes.results.map((v) => [v.lesson, JSON.parse(v.record)]),
       ),
-      attempts: attempts.results.map((v) => JSON.parse(v.response)),
+      attempts: attempts.results.map((v) => {
+        const attempt = JSON.parse(v.response);
+        if (entitled) return attempt;
+        const { lesson, slot, seed, correct, at, format } = attempt;
+        return { lesson, slot, seed, correct, at, format };
+      }),
     });
   }
   if (route === "report" && uid && body) {

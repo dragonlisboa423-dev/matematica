@@ -9,11 +9,11 @@ let db: DatabaseSync, env: Env;
 const start = 1800000000;
 const call = (path: string, data?: unknown, authenticated = false) =>
   worker.fetch(
-    new Request("https://example.org/api/" + path, {
+    new Request("http://localhost/api/" + path, {
       method: data ? "POST" : "GET",
       headers: {
         ...(authenticated ? { Authorization: "Bearer fixture" } : {}),
-        origin: "https://example.org",
+        origin: "http://localhost",
         "Content-Type": "application/json",
       },
       body: data ? JSON.stringify(data) : undefined,
@@ -35,6 +35,7 @@ beforeEach(() => {
     "0005_course",
     "0006_history",
     "0007_editorial",
+    "0008_learning",
   ])
     db.exec(readFileSync("database/migrations/" + file + ".sql", "utf8"));
   db.exec(
@@ -241,10 +242,10 @@ function courseData() {
 test("controle editorial exige proprietária e revisão prévia", async () => {
   courseData();
   const path = "course/editor?id=6-1";
-  expect((await call(path)).status).not.toBe(200);
+  expect((await call(path,undefined,true)).status).not.toBe(200);
   expect(await (await call("course/index")).json()).toEqual([]);
   login("owner", true);
-  const initial = (await (await call(path)).json()) as { snapshot: unknown };
+  const initial = (await (await call(path,undefined,true)).json()) as { snapshot: unknown };
   const post = (stage: string, revision: number) =>
     call(path, {
       stage,
@@ -252,7 +253,7 @@ test("controle editorial exige proprietária e revisão prévia", async () => {
       reason: "revisão de teste",
       confirm: true,
       snapshot: initial.snapshot,
-    });
+    },true);
   expect((await post("PUBLISHED", 1)).status).toBe(409);
   expect((await post("REVIEWED", 1)).status).toBe(200);
   expect((await post("PUBLISHED", 2)).status).toBe(200);
@@ -269,14 +270,14 @@ test("a conta controla suas anotações e respostas", async () => {
     last: 5,
     completed: false,
   };
-  expect((await call("course/records", { lesson: "6-1", data })).status).toBe(
+  expect((await call("course/records", { lesson: "6-1", data },true)).status).toBe(
     200,
   );
   const res = await worker.fetch(
-    new Request("https://example.org/api/course/task", {
+    new Request("http://localhost/api/course/task", {
       method: "POST",
       headers: {
-        origin: "https://example.org",
+        origin: "http://localhost",
         "Content-Type": "application/json",
         authorization: "Bearer test",
       },
@@ -285,12 +286,12 @@ test("a conta controla suas anotações e respostas", async () => {
     env,
   );
   expect(await res.json()).toMatchObject({ correct: true });
-  expect(await (await call("course/records")).json()).toMatchObject({
+  expect(await (await call("course/records",undefined,true)).json()).toMatchObject({
     notes: { "6-1": data },
     attempts: [{ answer: "3" }],
   });
   login("b");
-  expect(await (await call("course/records?uid=a")).json()).toEqual({
+  expect(await (await call("course/records?uid=a",undefined,true)).json()).toEqual({
     notes: {},
     attempts: [],
   });
@@ -300,10 +301,10 @@ test("exercício gerado tem registro próprio vinculado à conta", async () => {
   env.COURSE_PREVIEW = "local";
   db.exec("INSERT INTO course_items VALUES('6-1-g','6-1','generator','{}')");
   const response = await worker.fetch(
-    new Request("https://example.org/api/course/task", {
+    new Request("http://localhost/api/course/task", {
       method: "POST",
       headers: {
-        origin: "https://example.org",
+        origin: "http://localhost",
         "Content-Type": "application/json",
         authorization: "Bearer test",
       },
@@ -334,14 +335,17 @@ test("acervo mantém gabaritos no servidor e tentativas isoladas por UID", async
     "6-1t1",
     "6-1",
     1,
-    JSON.stringify({ exercises: [], assessment: [item] }),
+    JSON.stringify({
+      exercises: [item],
+      assessment: [{ ...item, id: "exam" }],
+    }),
     "fixture",
   );
-  expect((await call(endpoint)).status).toBe(404);
+  expect((await call(endpoint)).status).toBe(401);
   env.COURSE_PREVIEW = "local";
   const published = await (await call(endpoint)).json();
   expect(published).toMatchObject({
-    assessment: [{ id: item.id, prompt: item.prompt }],
+    assessment: [{ id: "exam", prompt: item.prompt }],
   });
   expect(JSON.stringify(published)).not.toContain(item.solution);
   expect(JSON.stringify(published)).not.toContain(item.answer);
@@ -369,4 +373,50 @@ test("acervo mantém gabaritos no servidor e tentativas isoladas por UID", async
     progress: {},
   });
   expect(await (await call(endpoint)).json()).toMatchObject({ progress: {} });
+});
+test("catálogo sem corpo e direitos por produto em todas as rotas", async () => {
+  courseData();
+  db.exec("UPDATE course_lessons SET stage='PUBLISHED'");
+  const index = await call("catalog?year=6");
+  expect(await index.json()).toMatchObject({ items: [{ id: "6-1" }] });
+  const list = await (await call("course/index")).text();
+  expect(list).not.toContain("theory");
+  for (const path of [
+    "course/task",
+    "course/lesson?id=6-1",
+    "topics/6-1t1",
+    "course/asset?id=6-1t1",
+    "attempts?id=6-1t1",
+    "course/exam?id=6-1t1",
+  ]) {
+    expect((await call(path)).status).toBe(401);
+    expect((await call(path, undefined, true)).status).toBe(403);
+  }
+  const lesson = () => call("course/lesson?id=6-1", undefined, true);
+  db.exec(
+    "INSERT INTO entitlements VALUES('abc','a','fisica','subscription','ACTIVE',1900000000,NULL)",
+  );
+  expect((await lesson()).status).toBe(403);
+  db.exec("UPDATE entitlements SET product='matematica'");
+  expect((await lesson()).status).toBe(200);
+  db.exec("UPDATE entitlements SET state='PAST_DUE'");
+  expect((await lesson()).status).toBe(403);
+  expect((await call("trial", {})).status).toBe(200);
+  expect((await lesson()).status).toBe(200);
+  vi.advanceTimersByTime(604800000);
+  expect((await lesson()).status).toBe(403);
+  expect((await call("course/records", undefined, true)).status).toBe(200);
+  login("owner");
+  expect((await lesson()).status).toBe(403);
+  login("owner", true);
+  expect((await lesson()).status).toBe(200);
+});
+test("limite público por janela e proteção de cache", async () => {
+  for (let n = 0; n < 120; n++)
+    expect((await call("course/index")).status).toBe(200);
+  const result = await call("course/index");
+  expect(result.status).toBe(429);
+  expect(result.headers.get("cache-control")).toContain("no-store");
+  vi.advanceTimersByTime(60000);
+  expect((await call("course/index")).status).toBe(200);
 });

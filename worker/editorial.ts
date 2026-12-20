@@ -2,8 +2,7 @@ import { z } from "zod";
 import type { Env } from "./identity";
 import { editorialGrade } from "./editorial-math";
 
-export type Outcome = "correct" | "incorrect" | "review";
-type EditorialItem = {
+type Item = {
   id: string;
   prompt: string;
   type: string;
@@ -11,11 +10,27 @@ type EditorialItem = {
   answer: string;
   solution: string;
   rubric?: string[];
+  hints?: string[];
+  skill?: string;
 };
-type EditorialTopic = Record<string, unknown> & {
-  exercises: EditorialItem[];
-  assessment: EditorialItem[];
+type Topic = {
+  exercises: Item[];
+  assessment: Item[];
+  graphics: { src?: string }[];
+  resources?: { status: string }[];
 };
+const answerSchema = z.object({
+  item: z.string().max(100),
+  answer: z.string().trim().min(1).max(1500),
+});
+const prompt = ({ id, prompt, type, difficulty, hints, skill }: Item) => ({
+  id,
+  prompt,
+  type,
+  difficulty,
+  hints,
+  skill,
+});
 
 export async function editorial(
   env: Env,
@@ -29,64 +44,131 @@ export async function editorial(
       status,
       headers: { "Cache-Control": "private, no-store" },
     });
-  // Editorial status is independent of the existing lesson's publication status.
-  if (env.COURSE_PREVIEW !== "local") return send({}, 404);
   const id = z
     .string()
-    .regex(/^[126789]-\d{1,2}t\d{1,2}$/)
+    .regex(/^[1-36789]-\d{1,2}t\d{1,2}$/)
     .parse(params.get("id"));
+  const preview = env.COURSE_PREVIEW === "local";
   const row = await env.DB.prepare(
-    "SELECT t.body FROM editorial_topics t JOIN course_lessons l ON l.id=t.lesson WHERE t.id=? AND l.stage!='ARCHIVED'",
+    `SELECT coalesce(v.body,t.body) body, coalesce(v.revision,0) revision
+ FROM editorial_topics t JOIN course_lessons l ON l.id=t.lesson LEFT JOIN topic_revisions v ON v.topic=t.id
+ WHERE t.id=? AND ${preview ? "l.stage!='ARCHIVED' AND (v.stage IS NULL OR v.stage!='ARCHIVED')" : "v.stage='PUBLISHED' AND l.stage='PUBLISHED'"} ORDER BY v.revision DESC LIMIT 1`,
   )
     .bind(id)
-    .first<{ body: string }>();
+    .first<{ body: string; revision: number }>();
   if (!row) return send({}, 404);
-
-  const { exercises, assessment, ...lesson } = JSON.parse(
+  const { exercises, assessment, resources, ...lesson } = JSON.parse(
     row.body,
-  ) as EditorialTopic;
-  const prompts = (items: EditorialItem[]) =>
-    items.map(({ id, prompt, type, difficulty }) => ({
-      id,
-      prompt,
-      type,
-      difficulty,
-    }));
+  ) as Topic;
+  const query = (sql: string, ...args: (string | number)[]) =>
+    env.DB.prepare(sql).bind(...args);
+  if (route === "asset") {
+    const path = params.get("name");
+    if (!path || !lesson.graphics.some((g) => g.src === "imagens/" + path))
+      return send({}, 404);
+    const chunks = await query(
+      "SELECT data FROM topic_assets WHERE name=? ORDER BY part",
+      path,
+    ).all<{ data: string }>();
+    if (!chunks.results.length) return send({}, 404);
+    const bytes = Uint8Array.from(
+      atob(chunks.results.map((r) => r.data).join("")),
+      (c) => c.charCodeAt(0),
+    );
+    return new Response(bytes, {
+      headers: {
+        "Content-Type": "image/png",
+        "Cache-Control": "private, no-store",
+      },
+    });
+  }
+  if (route === "exercises") {
+    const offset = z.coerce
+      .number()
+      .int()
+      .nonnegative()
+      .parse(params.get("cursor") ?? 0);
+    const level = params.get("difficulty");
+    const filtered = exercises.filter((i) => !level || i.difficulty === level);
+    return send({
+      items: filtered.slice(offset, offset + 10).map(prompt),
+      next: filtered.length > offset + 10 ? offset + 10 : null,
+    });
+  }
   if (route === "editorial" && !payload) {
     const progress = uid
       ? (
-          await env.DB.prepare(
+          await query(
             "SELECT item,outcome FROM editorial_attempts WHERE uid=? AND topic=?",
-          )
-            .bind(uid, id)
-            .all<{ item: string; outcome: Outcome }>()
+            uid,
+            id,
+          ).all<{ item: string; outcome: string }>()
         ).results
       : [];
     return send({
       ...lesson,
-      exercises: prompts(exercises),
-      assessment: prompts(assessment),
+      revision: row.revision,
+      resources: resources?.filter((r) => r.status === "VERIFIED"),
+      exercises: exercises.map(prompt),
+      assessment: assessment.map(({ id, prompt, type, difficulty }) => ({
+        id,
+        prompt,
+        type,
+        difficulty,
+      })),
       progress: Object.fromEntries(progress.map((a) => [a.item, a.outcome])),
     });
   }
-  if (route !== "editorial-answer" || !payload) return send({}, 405);
-  const input = z
-    .object({
-      item: z.string().max(80),
-      answer: z.string().trim().min(1).max(1500),
-    })
-    .parse(payload);
-  const question = [...exercises, ...assessment].find(
-    (q) => q.id === input.item,
-  );
-  if (!question) return send({}, 404);
-  const { answer, solution, rubric } = question;
-  const outcome = editorialGrade(input.answer, answer, question.type);
-  if (uid)
-    await env.DB.prepare(
-      "INSERT INTO editorial_attempts(uid,topic,item,outcome) VALUES(?,?,?,?) ON CONFLICT(uid,topic,item) DO UPDATE SET outcome=excluded.outcome",
-    )
-      .bind(uid, id, input.item, outcome)
-      .run();
-  return send({ outcome, answer, solution, rubric });
+  if (!payload) return send({}, 405);
+  const exam = route === "exam";
+  const inputs = exam
+    ? z.array(answerSchema).length(assessment.length).parse(payload)
+    : [answerSchema.parse(payload)];
+  if (
+    !inputs.length ||
+    new Set(inputs.map((i) => i.item)).size !== inputs.length
+  )
+    return send({}, 400);
+  const writes: D1PreparedStatement[] = [];
+  const results = [];
+  for (const input of inputs) {
+    const question = (exam ? assessment : exercises).find(
+      (q) => q.id === input.item,
+    );
+    if (!question) return send({}, 404);
+    const { answer, solution, rubric } = question;
+    const outcome = editorialGrade(input.answer, answer, question.type);
+    if (uid)
+      writes.push(
+        query(
+          "INSERT INTO editorial_attempts(uid,topic,item,outcome) VALUES(?,?,?,?) ON CONFLICT(uid,topic,item) DO UPDATE SET outcome=excluded.outcome",
+          uid,
+          id,
+          input.item,
+          outcome,
+        ),
+        query(
+          "INSERT INTO exercise_attempts(uid,topic,item,revision,outcome) VALUES(?,?,?,?,?)",
+          uid,
+          id,
+          input.item,
+          row.revision,
+          outcome,
+        ),
+      );
+    results.push({ item: input.item, outcome, answer, solution, rubric });
+  }
+  if (uid) {
+    writes.push(
+      query(
+        `INSERT INTO user_topic_progress VALUES(?,?,unixepoch(),unixepoch()+?)
+    ON CONFLICT(uid,topic) DO UPDATE SET last_seen=excluded.last_seen,review_at=excluded.review_at`,
+        uid,
+        id,
+        results.every((r) => r.outcome === "correct") ? 604800 : 86400,
+      ),
+    );
+    await env.DB.batch(writes);
+  }
+  return send(exam ? results : results[0]);
 }

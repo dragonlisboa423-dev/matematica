@@ -1,3 +1,4 @@
+import registry from "../database/course/registry.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
@@ -75,7 +76,7 @@ export function loadEditorial(run, lessons) {
   for (const [path, image] of assets) {
     assert.match(path, /^imagens\/[\p{L}\d_-]+\.png$/u);
     assert(image.alt && image.caption, path);
-    const png = readFileSync("public/acervo/" + path.slice(8));
+    const png = readFileSync("database/editorial/images/" + path.slice(8));
     assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", path);
   }
   const items = new Set();
@@ -129,12 +130,44 @@ export function loadEditorial(run, lessons) {
   }
   assert.equal(index.size, 0);
   assert.equal(items.size, 16059);
-  // PNGs not referenced by a topic remain available in the visual catalogue.
+  for (const entry of registry) {
+    const position = Number(
+      new URL(entry.url, "https://trilhume.local").searchParams.get("topico"),
+    );
+    run(
+      "INSERT INTO curriculum_topics VALUES(?,?,?,?) ON CONFLICT(id) DO NOTHING",
+      entry.id,
+      entry.module,
+      entry.title,
+      position,
+    );
+    run(
+      "INSERT INTO topic_aliases VALUES(?,?) ON CONFLICT(url) DO NOTHING",
+      entry.url,
+      entry.id,
+    );
+  }
+  for (const path of used) {
+    const name = path.slice(8);
+    const data = readFileSync("database/editorial/images/" + name).toString(
+      "base64",
+    );
+    for (let offset = 0; offset < data.length; offset += 48000)
+      run(
+        "INSERT INTO topic_assets VALUES(?,?,?) ON CONFLICT(name,part) DO NOTHING",
+        name,
+        offset / 48000,
+        data.slice(offset, offset + 48000),
+      );
+  }
   for (const args of statements)
     run(
       "INSERT INTO editorial_topics(id,lesson,position,body,source) VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
       ...args,
     );
+  run(
+    "INSERT INTO topic_revisions(topic,revision,body,stage) SELECT id,1,body,'DRAFT' FROM editorial_topics WHERE true ON CONFLICT(topic,revision) DO NOTHING",
+  );
   console.log(
     "Acervo:",
     statements.length,

@@ -341,6 +341,9 @@ export default function Course({
     let live = true;
     Promise.all([
       api<Lesson[]>("course/index"),
+      id
+        ? api<Lesson>("course/lesson?id=" + encodeURIComponent(id))
+        : Promise.resolve(null),
       remote
         ? api<Records>("course/records")
         : Promise.resolve().then(
@@ -348,19 +351,19 @@ export default function Course({
               JSON.parse(localStorage.getItem(key) || "null") as Records | null,
           ),
     ])
-      .then(([a, s]) => {
+      .then(([a, detail, s]) => {
         if (!live) return;
         if (s) S(s);
-        A(a);
+        A(a.map((m) => (m.id === detail?.id ? { ...m, ...detail } : m)));
         if (!a.length) E("Nenhuma aula liberada neste ambiente.");
       })
-      .catch(() =>
-        E("Falha na conexão com o curso. Recarregue para tentar novamente."),
-      );
+      .catch((error) => {
+        if (live) E(error.message);
+      });
     return () => {
       live = false;
     };
-  }, [remote]);
+  }, [remote, id]);
   function update(next: Records) {
     S(next);
     if (!remote)
@@ -414,7 +417,21 @@ export default function Course({
       </small>
     </Link>
   );
-  if (!all.length) return <p role="status">{err || "Abrindo o curso…"}</p>;
+  if (!all.length)
+    return err ? (
+      <section>
+        <h1>Curso de Matemática</h1>
+        <p role="status">{err}</p>
+        <p>O curso completo requer uma conta elegível e acesso vigente.</p>
+        <div className="row">
+          <Link to="/conta">Entrar</Link>
+          <Link to="/planos">Consultar plano</Link>
+          <Link to="/aula/1">Ver demonstração</Link>
+        </div>
+      </section>
+    ) : (
+      <p role="status">Abrindo o curso…</p>
+    );
   if (tasks.length)
     return (
       <article>
