@@ -220,7 +220,7 @@ export function Library({ path, p }: { path: string; p: Progress }) {
           </>
         )}
       </div>
-      {staticPilot && <p>Do 6º EF ao 2º EM · Material em revisão</p>}
+      {staticPilot && <p>Do 6º EF ao 3º EM · Catálogo de assuntos</p>}
       {staticPilot && loading && <p role="status">Carregando aulas…</p>}
       {failed && (
         <p role="alert">Falha ao carregar a Biblioteca. Atualize a página.</p>
@@ -230,7 +230,10 @@ export function Library({ path, p }: { path: string; p: Progress }) {
       )}
       {!level && lessons.length > 0 && (
         <section>
-          <h2>Aulas por assunto · {lessons.length}</h2>
+          <h2>
+            {staticPilot ? "Tópicos planejados" : "Aulas por assunto"} ·{" "}
+            {lessons.length}
+          </h2>
           {years.map((grade) => {
             const group = lessons.filter((t) => t.year === grade.year);
             return (
@@ -238,7 +241,7 @@ export function Library({ path, p }: { path: string; p: Progress }) {
                 <details key={grade.id} open={!!q || !!n.year || !!year}>
                   <summary>
                     {grade.year}º {grade.year < 4 ? "EM" : "EF"} ·{" "}
-                    {group.length} aulas
+                    {group.length} {staticPilot ? "tópicos" : "aulas"}
                   </summary>
                   {group.map((t) => (
                     <p key={t.url}>

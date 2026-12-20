@@ -87,13 +87,13 @@ function FAQ() {
         ],
         [
           "Preciso de uma conta?",
-          "O piloto é gratuito. Como visitante, seu progresso fica neste navegador.",
+          "A demonstração é gratuita. Visitantes salvam o progresso neste navegador. Para acessar o curso, é preciso ter uma conta elegível e acesso vigente.",
         ],
         [
           "Todo o currículo está disponível?",
           staticPilot
-            ? "A Biblioteca inclui 303 aulas em revisão do 6º EF ao 2º EM."
-            : "Os sete anos já podem ser explorados. Acesse o curso guiado para estudar os módulos em revisão.",
+            ? "Esta versão mostra o catálogo dos sete anos e as demonstrações gratuitas."
+            : "A Biblioteca mostra o planejamento dos sete anos. A liberação das aulas depende da revisão pedagógica.",
         ],
       ].map(([q, a]) => (
         <details key={q}>

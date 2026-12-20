@@ -272,3 +272,35 @@ test("acervo dos seis anos serve imagens e corrige após envio", async ({
     }),
   ).toBeVisible();
 });
+test("oficina por teclado, imagem protegida e leitura de mídia local", async ({
+  page,
+  request,
+}) => {
+  const topic = await (await request.get("/api/topics/6-1t1")).json();
+  await page.goto("/curso/6-1?topico=1");
+  const slider = page.getByLabel("Quantidade de fichas");
+  await slider.press("ArrowRight");
+  await expect(page.getByText(/18 fichas · 1 dezena/)).toBeVisible();
+  const image = page.locator("figure img").first();
+  await image.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() => image.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0);
+  if (topic.revision === 2) {
+    await page
+      .getByText(/^Vídeo ·/)
+      .first()
+      .click();
+    const video = page.locator("video").first();
+    await expect
+      .poll(() => video.evaluate((el) => (el as HTMLVideoElement).duration))
+      .toBe(60);
+    await page
+      .getByText(/^Leitura ·/)
+      .first()
+      .click();
+    await expect(
+      page.locator("#recursos details[open] > p[style]").first(),
+    ).toBeVisible();
+  }
+});

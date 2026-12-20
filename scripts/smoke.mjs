@@ -34,5 +34,7 @@ times.sort((a, b) => a - b);
 console.log({
   requests: times.length,
   parallel: 8,
+  p50ms: Math.round(times[Math.ceil(times.length * 0.5) - 1]),
+  p99ms: Math.round(times[Math.ceil(times.length * 0.99) - 1]),
   p95ms: Math.round(times[Math.ceil(times.length * 0.95) - 1]),
 });

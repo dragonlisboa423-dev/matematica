@@ -43,6 +43,13 @@
     "local": "npm run db && wrangler d1 migrations apply trilhume --local && wrangler d1 execute trilhume --local --file=.local/seed.sql",
     "start": "wrangler dev --local --port 8787 --var COURSE_PREVIEW:local",
     "format": "prettier --write src tests worker scripts docs",
-    "build:pages": "vite build --mode pages --base=/matematica/ --outDir .local/pages --emptyOutDir && node scripts/pages.mjs"
+    "build:pages": "vite build --mode pages --base=/matematica/ --outDir .local/pages --emptyOutDir && node scripts/pages.mjs",
+    "validate:curriculum": "node scripts/rebuild.mjs curriculum",
+    "validate:content": "node scripts/db.mjs --dry-run",
+    "validate:math": "node scripts/rebuild.mjs math",
+    "validate:links": "node scripts/rebuild.mjs links",
+    "validate:security": "node scripts/rebuild.mjs security",
+    "validate:migration": "node scripts/db.mjs --dry-run && node scripts/restore-check.mjs",
+    "release:check": "node scripts/rebuild.mjs release"
   }
 }

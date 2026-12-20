@@ -1,3 +1,4 @@
+import { evidence } from "./evidence.mjs";
 import registry from "../database/course/registry.json" with { type: "json" };
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -225,6 +226,26 @@ export function loadPrivate(run, lessons, assets) {
     const t = topicV2.parse(
       JSON.parse(readFileSync(base + "topic.json", "utf8")),
     );
+    const proof = evidence(t);
+    if (t.validation.status === "AUTO_VALIDATED") {
+      assert(
+        proof.links && proof.official,
+        "Sem evidências externas para " + t.id,
+      );
+      for (const key of [
+        "objectives",
+        "definitions",
+        "properties",
+        "formulas",
+        "demonstrations",
+        "applications",
+        "common_errors",
+        "strategies",
+        "references",
+        "graphics",
+      ])
+        assert(t[key].length, t.id + " " + key);
+    }
     const lesson = lessons.find((l) => l.id === ref.module);
     assert.deepEqual(
       [t.id, t.module, t.year, t.title],

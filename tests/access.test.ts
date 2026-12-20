@@ -508,6 +508,8 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
   await check("e1", 403);
   status = "CONFIRMED";
   await check("e2", 200);
+  status = "OVERDUE";
+  await check("late-overdue", 200);
   status = "RECEIVED";
   await check("e3", 200);
   await check("e3", 200);
@@ -530,7 +532,7 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
   expect(db.prepare("SELECT status FROM commissions").get()?.status).toBe(
     "REVERSED",
   );
-  expect(db.prepare("SELECT count(*) n FROM webhook_inbox").get()?.n).toBe(5);
+  expect(db.prepare("SELECT count(*) n FROM webhook_inbox").get()?.n).toBe(6);
 });
 test("falha da API e cobrança desconhecida ficam pendentes sem liberar", async () => {
   sandbox();

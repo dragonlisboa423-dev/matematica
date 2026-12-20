@@ -656,7 +656,9 @@ function Grouping() {
         />
       </label>
       <p aria-live="polite">
-        {n} fichas · {Math.floor(n / 10)} dezenas e {n % 10} unidades soltas
+        {n} fichas · {Math.floor(n / 10)}{" "}
+        {Math.floor(n / 10) === 1 ? "dezena" : "dezenas"} e {n % 10} unidades
+        soltas
       </p>
       <table>
         <caption>Uma marca por ficha, com grupos entre colchetes</caption>

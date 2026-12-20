@@ -129,7 +129,7 @@ export async function reconcile(env: Env) {
  WHERE EXISTS(SELECT 1 FROM webhook_inbox WHERE event=? AND lease=?)
  ON CONFLICT(payment) DO UPDATE SET status=excluded.status,updated=unixepoch()
  WHERE billing_payments.subscription=excluded.subscription AND billing_payments.status NOT IN ('REFUNDED','CHARGEBACK_REQUESTED','CHARGEBACK_DISPUTE')
- AND NOT(billing_payments.status='RECEIVED' AND excluded.status IN('CONFIRMED','PENDING','OVERDUE'))`,
+ AND NOT(billing_payments.status='RECEIVED' AND excluded.status='CONFIRMED') AND NOT(billing_payments.status IN('RECEIVED','CONFIRMED') AND excluded.status IN('PENDING','OVERDUE'))`,
         p.id,
         p.subscription,
         subscription.amount,
