@@ -1,4 +1,5 @@
 {
+ "triggers":{"crons":["*/2 * * * *"]},
  "name":"trilhume-matematica","main":"worker/index.ts","compatibility_date":"2026-05-01",
  "assets":{"directory":"dist","not_found_handling":"single-page-application","run_worker_first":["/api/*","/administracao","/administracao/*"],"binding":"ASSETS"},
  "d1_databases":[{"binding":"DB","database_name":"trilhume","database_id":"00000000-0000-0000-0000-000000000000","migrations_dir":"database/migrations"}]

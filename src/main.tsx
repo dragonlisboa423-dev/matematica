@@ -104,6 +104,40 @@ function FAQ() {
     </>
   );
 }
+function Contact() {
+  const [email, set] = useState<string | null>(),
+    [failed, fail] = useState(false);
+  useEffect(() => {
+    if (staticPilot) {
+      set(null);
+      return;
+    }
+    api<{ email: string | null }>("contact")
+      .then((r) => set(r.email))
+      .catch(() => fail(true));
+  }, []);
+  return (
+    <article>
+      <h1>Contato</h1>
+      <p>
+        Para relatar um erro, anote o título da aula e o passo em que ocorreu.
+        Omita senhas, documentos e dados pessoais.
+      </p>
+      {failed ? (
+        <p role="alert">Não foi possível consultar o contato.</p>
+      ) : email === undefined ? (
+        <p role="status">Consultando canal de suporte…</p>
+      ) : email ? (
+        <a href={"mailto:" + email}>{email}</a>
+      ) : (
+        <p>O atendimento por e-mail ainda está em preparação.</p>
+      )}
+      <Link className="line" to="/ajuda">
+        Central de ajuda
+      </Link>
+    </article>
+  );
+}
 function Home() {
   return (
     <>
@@ -135,6 +169,7 @@ function Home() {
         </div>
       </section>
       <How />
+      <Link to="/beneficios">Recursos para o seu estudo →</Link>
       <Years />
       <Offer />
       <FAQ />
@@ -145,7 +180,7 @@ const pages: Record<string, string> = {
   assistente:
     "O assistente de dúvidas está desativado. Consulte os exemplos resolvidos nas aulas.",
   privacidade:
-    "O modo visitante salva progresso e tema no navegador. Com conta, o Firebase processa credenciais e a plataforma registra perfil e progresso. Não inclua dados sensíveis no perfil. Exclusão em Minha conta. Política preliminar em revisão.",
+    "O modo visitante salva progresso e tema no navegador. Com conta, o Firebase processa credenciais e a plataforma registra perfil e progresso. Não inclua dados sensíveis no perfil. Exclusão em Minha conta. A contratação em ambiente de testes transmite dados do pagador ao Asaas. Para solicitar atendimento, consulte Contato. Política preliminar em revisão.",
   termos:
     "Ambiente piloto de estudo individual, com materiais sujeitos a revisão. Sem cobranças ou vínculo institucional com órgãos oficiais. Termos preliminares.",
   restrito: "Acesso restrito.",
@@ -400,8 +435,55 @@ function App() {
             )}
           </article>
         );
+      case "contato":
+        return <Contact />;
+      case "beneficios":
+        return (
+          <>
+            <h1>Aprenda com prática e revisão</h1>
+            <p>
+              Use o gráfico para testar hipóteses, compare sua solução com
+              exemplos e guarde aulas nos favoritos.
+            </p>
+            <Resources />
+            <Link to="/demonstracao">Experimentar agora →</Link>
+          </>
+        );
+      case "perguntas":
+        return (
+          <>
+            <h1>Dúvidas sobre o curso</h1>
+            <FAQ />
+          </>
+        );
+      case "demonstracao":
+        return (
+          <>
+            <h1>Como uma parábola se move?</h1>
+            <p>
+              Altere o termo constante e observe o encontro com o eixo vertical.
+              Depois, mude o sinal do coeficiente quadrático.
+            </p>
+            <Graph curve />
+            <Link className="primary" to="/aula/1">
+              Resolver equações
+            </Link>
+          </>
+        );
       case "ajuda":
-        return <FAQ />;
+        return (
+          <>
+            <h1>Central de ajuda</h1>
+            <p>
+              Em Minha conta, confirme seu e-mail, escolha o ano e salve o
+              perfil. Se já tiver uma conta, use Recuperar senha para receber um
+              link.
+            </p>
+            <Link to="/conta">Minha conta</Link> ·{" "}
+            <Link to="/contato">Contato</Link>
+            <FAQ />
+          </>
+        );
       case "configuracoes":
         return (
           <>
@@ -484,7 +566,7 @@ function App() {
         )}
         {account?.state === "EXPIRED" && (
           <p>
-            Seu teste terminou. Seu progresso continua salvo.{" "}
+            Seu período de acesso terminou. Seu progresso continua salvo.{" "}
             <Link to="/planos">Conhecer planos</Link> ·{" "}
             <Link to="/progresso">Meu progresso</Link> ·{" "}
             <Link to="/aula/1">Aulas gratuitas</Link>
@@ -505,6 +587,7 @@ function App() {
       <footer className="wrap row">
         {[
           "ajuda",
+          "contato",
           "planos",
           "privacidade",
           "termos",
@@ -515,6 +598,7 @@ function App() {
             {
               [
                 "Ajuda",
+                "Contato",
                 "Planos",
                 "Privacidade",
                 "Termos",

@@ -1,4 +1,4 @@
-import { reconcile, monthlyPeriod } from "../worker/payments";
+import { reconcile, monthlyPeriod, sweep } from "../worker/payments";
 import { test, expect, vi, beforeEach, afterEach } from "vitest";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
@@ -40,6 +40,7 @@ beforeEach(() => {
     "0009_sandbox",
     "0010_review",
     "0011_feedback",
+    "0012_launch",
   ])
     db.exec(readFileSync("database/migrations/" + file + ".sql", "utf8"));
   db.exec(
@@ -48,11 +49,22 @@ beforeEach(() => {
   env = {
     TRILHUME_OWNER_UID: "owner",
     DB: {
-      batch: async (ops: { run: () => unknown }[]) => ops.map((op) => op.run()),
+      batch: async (ops: { run: () => unknown }[]) => {
+        db.exec("BEGIN");
+        try {
+          const result = await Promise.all(ops.map((op) => op.run()));
+          db.exec("COMMIT");
+          return result;
+        } catch (e) {
+          db.exec("ROLLBACK");
+          throw e;
+        }
+      },
       prepare(q: string) {
         const stmt = db.prepare(q);
         return {
           run: async () => stmt.run(),
+          all: async () => ({ results: stmt.all() }),
           bind(...args: string[]) {
             return {
               first: (key?: string) => {
@@ -471,7 +483,7 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
     if (url.endsWith("/subscriptions")) {
       const data = JSON.parse(String(init.body));
       expect(data.value).toBe(19.0);
-      return Response.json({ id: "sub_fixture" });
+      return Response.json({ ...data, id: "sub_fixture" });
     }
     if (init.method === "DELETE") return Response.json({ deleted: true });
     if (url.endsWith("/payments"))
@@ -481,6 +493,8 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
             customer: "cus_fixture",
             subscription: "sub_fixture",
             invoiceUrl: "https://sandbox.asaas.com/i/test",
+            status: "PENDING",
+            value: 19,
           },
         ],
       });
@@ -495,8 +509,8 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
   });
   vi.stubGlobal("fetch", mock);
   await Promise.all([
-    call("billing/checkout", { price: 1 }),
-    call("billing/checkout", {}),
+    call("billing/checkout", { accept: true }),
+    call("billing/checkout", { accept: true }),
   ]);
   expect(
     mock.mock.calls.filter(([url]) => url.endsWith("/subscriptions")),
@@ -636,4 +650,110 @@ test("revisão espaçada, habilidade e tentativas continuam privadas após expir
     items: [],
     skills: [],
   });
+});
+test("teste, cliente, fatura, confirmação, renovação e cancelamento com API simulada", async () => {
+  sandbox();
+  db.exec("DELETE FROM billing_customers");
+  expect((await call("trial", {})).status).toBe(200);
+  vi.setSystemTime((start + 604800) * 1000);
+  vi.mocked(identify).mockResolvedValue({
+    uid: "a",
+    auth: start + 604799,
+    mfa: false,
+  });
+  expect((await call(paid)).status).toBe(403);
+  const form = {
+    payer: { name: "Teste sintético", cpfCnpj: "0".repeat(11) },
+    accept: true,
+    method: "PIX",
+  };
+  let payment = "pay_fixture",
+    dueDate = new Date(Date.now()).toISOString().slice(0, 10),
+    status = "PENDING";
+  const api = vi.fn(async (url: string, init: RequestInit) => {
+    const body = JSON.parse(String(init.body || "{}"));
+    if (url.endsWith("/customers"))
+      return Response.json({
+        id: "cus_fixture",
+        externalReference: body.externalReference,
+      });
+    if (url.endsWith("/subscriptions"))
+      return Response.json({ ...body, id: "sub_fixture" });
+    if (init.method === "DELETE") return Response.json({ deleted: true });
+    const row = {
+      id: payment,
+      subscription: "sub_fixture",
+      customer: "cus_fixture",
+      dueDate,
+      status,
+      value: 19,
+      netValue: 18,
+      billingType: "PIX",
+      invoiceUrl: "https://sandbox.asaas.com/i/example",
+    };
+    return Response.json(
+      url.includes("/subscriptions/") ? { data: [row] } : row,
+    );
+  });
+  vi.stubGlobal("fetch", api);
+  expect((await call("billing/checkout", { ...form, price: 1 })).status).toBe(
+    400,
+  );
+  expect(
+    (await call("billing/checkout", { ...form, card: "forbidden" })).status,
+  ).toBe(400);
+  expect(api).not.toHaveBeenCalled();
+  expect(await (await call("billing/checkout", form)).json()).toMatchObject({
+    invoice: "https://sandbox.asaas.com/i/example",
+    status: "PENDING",
+  });
+  expect((await call(paid)).status).toBe(403);
+  expect(api.mock.calls.filter(([u]) => u.endsWith("/customers"))).toHaveLength(
+    1,
+  );
+  expect(
+    JSON.stringify(db.prepare("SELECT * FROM customer_requests").get()),
+  ).not.toContain(form.payer.cpfCnpj);
+  status = "CONFIRMED";
+  await notify("confirmed");
+  await reconcile(env);
+  expect((await call(paid)).status).toBe(200);
+  const until = monthlyPeriod(dueDate)[1];
+  payment = "pay_renewal";
+  dueDate = new Date(until * 1000).toISOString().slice(0, 10);
+  status = "RECEIVED";
+  await sweep(env);
+  expect(db.prepare("SELECT count(*) n FROM entitlement_ledger").get()?.n).toBe(
+    2,
+  );
+  expect((await call("billing/cancel", {})).status).toBe(200);
+  expect((await call("billing/checkout", form)).status).toBe(409);
+  vi.setSystemTime(until * 1000);
+  expect((await call(paid)).status).toBe(200);
+  expect(await (await call("billing/status")).json()).toMatchObject({
+    access: "ACTIVE",
+    status: "CANCELED",
+    paidUntil: monthlyPeriod(dueDate)[1],
+  });
+  login("b");
+  expect(await (await call("billing/status")).json()).toMatchObject({
+    history: [],
+    status: "NONE",
+  });
+  login("owner", true);
+  expect(await (await call("admin/visao-geral")).json()).toMatchObject({
+    lancamento: { acessos_pagos_vigentes: 1, mrr_centavos: 0 },
+  });
+  vi.setSystemTime(monthlyPeriod(dueDate)[1] * 1000);
+  login("a");
+  expect((await call(paid)).status).toBe(403);
+});
+test("configuração misturada não habilita o gateway nem a prévia", async () => {
+  sandbox();
+  env.ASAAS_ENV = "production";
+  env.ENVIRONMENT = "production";
+  env.COURSE_PREVIEW = "local";
+  expect((await notify("blocked")).status).toBe(404);
+  expect((await call("course/lesson?id=6-1")).status).toBe(401);
+  expect((await call("billing/checkout", { accept: true })).status).toBe(404);
 });

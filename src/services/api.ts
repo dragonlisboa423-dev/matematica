@@ -25,6 +25,14 @@ export async function api<T>(path: string, data?: unknown): Promise<T> {
     );
   if (response.status === 409 && path.startsWith("admin/"))
     throw Error("Salve uma versão aprovada e publique sem alterar o texto.");
+  if (response.status === 409 && path === "delete")
+    throw Error("Cancele a renovação antes de excluir a conta.");
+  if (response.status === 409 && path.startsWith("billing/"))
+    throw Error(
+      "Há um cadastro ou período pago em andamento. Atualize a situação antes de tentar novamente.",
+    );
+  if (response.status === 400 && path.startsWith("billing/"))
+    throw Error("Confira os dados de teste do pagador.");
   if (!response.ok)
     throw Error(
       (

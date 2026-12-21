@@ -273,12 +273,14 @@ export default function Profile({
                       className="primary"
                       onClick={() => run(() => api("trial", {}))}
                     >
-                      Iniciar teste gratuito
+                      Iniciar teste gratuito de sete dias
                     </button>
                   )}
                 {!staticPilot &&
                   account?.consent === 1 &&
-                  account.role === "STUDENT" && <Billing />}
+                  account.role === "STUDENT" && (
+                    <Billing key={user.uid} refresh={refresh} />
+                  )}
                 <h2>Segurança</h2>
                 <label>
                   Nova senha

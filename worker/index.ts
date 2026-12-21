@@ -1,5 +1,6 @@
+import { overview } from "./metrics";
 import { management } from "./management";
-import { acceptWebhook, billing, enabled, reconcile } from "./payments";
+import { acceptWebhook, billing, enabled, reconcile, sweep } from "./payments";
 import { allowPublic, localPreview } from "./limits";
 import { course } from "./course";
 import { z } from "zod";
@@ -61,7 +62,7 @@ const material = z.strictObject({
 });
 const product = brand.product;
 async function serve(req: Request, env: Env) {
-  const ownerUid = env.OWNER_UID ?? env.TRILHUME_OWNER_UID;
+  const ownerUid = env.OWNER_UID || env.TRILHUME_OWNER_UID;
   const { pathname: path, searchParams: params, origin } = new URL(req.url);
   if (path === "/administracao" || path.startsWith("/administracao/")) {
     // Direct navigation never returns the panel or administrative data.
@@ -161,6 +162,12 @@ async function serve(req: Request, env: Env) {
       params,
     );
   }
+  if (path === "/api/contact" && !post)
+    return json({
+      email: z.email().safeParse(env.SUPPORT_EMAIL).success
+        ? env.SUPPORT_EMAIL
+        : null,
+    });
   if (courseRoute && !req.headers.has("authorization")) return invalid(401);
   if (path === "/api/ai") return invalid(503);
   if (path === "/api/library")
@@ -188,6 +195,13 @@ async function serve(req: Request, env: Env) {
     ).first<number>("revoked");
     if (previous !== null && auth <= previous) return invalid(401);
     if (uid === ownerUid && !mfa) return invalid();
+    if (
+      await sql(
+        "SELECT 1 FROM billing_subscriptions WHERE uid=? AND status!='CANCELED'",
+        uid,
+      ).first()
+    )
+      return json({ error: "CANCEL_FIRST" }, 409);
     await env.DB.batch([
       sql("INSERT OR IGNORE INTO pending_deletions(uid) VALUES(?)", uid),
       sql("DELETE FROM rate_limits WHERE subject=?", uid),
@@ -214,6 +228,7 @@ async function serve(req: Request, env: Env) {
     post ||
     courseRoute ||
     path.startsWith("/api/operations/") ||
+    path.startsWith("/api/billing/") ||
     path === "/api/me/progress" ||
     path === "/api/institution"
   ) {
@@ -261,7 +276,9 @@ async function serve(req: Request, env: Env) {
     const action = path.slice("/api/billing/".length);
     if (!user.consent || user.role !== "STUDENT" || admin) return invalid();
     if (post && !fresh) return invalid(401);
-    return billing(env, uid, action, post);
+    if (env.APP_BASE_URL && new URL(env.APP_BASE_URL).origin !== origin)
+      return invalid();
+    return billing(env, uid, action, post, post ? await read() : undefined);
   }
   if (courseRoute === "editor" || courseRoute === "stats") {
     if (!admin) return invalid();
@@ -454,7 +471,8 @@ async function serve(req: Request, env: Env) {
       });
     const queries: Record<string, string> = {
       "testes-gratuitos": "SELECT * FROM trials",
-      assinaturas: "SELECT * FROM entitlements",
+      assinaturas:
+        "SELECT c.status,c.created,c.amount centavos,c.canceled,p.status pagamento,p.starts,p.ends FROM contracts c LEFT JOIN billing_payments p ON p.subscription=c.provider ORDER BY c.created DESC",
       auditoria: "SELECT * FROM audit ORDER BY id DESC",
       seguranca: "SELECT * FROM security_events",
       instituicoes: "SELECT * FROM institutions",
@@ -469,14 +487,7 @@ async function serve(req: Request, env: Env) {
         from,
         to,
       ),
-      conversao: await sql(
-        "SELECT 100.0*avg(EXISTS(SELECT 1 FROM entitlements e WHERE e.uid=t.uid AND e.kind='subscription' AND state IN ('ACTIVE','CANCELED'))) percentual FROM trials t WHERE started BETWEEN ? AND ?",
-        from,
-        to,
-      ).first(),
-      cancelamento: await sql(
-        "SELECT 100.0*avg(state='CANCELED') percentual FROM entitlements WHERE kind='subscription'",
-      ).first(),
+      lancamento: await overview(env, now, from, to),
       usuarios: await sql(
         "SELECT count(*) total,count(*) FILTER(WHERE created BETWEEN ? AND ?) cadastros,count(*) FILTER(WHERE seen BETWEEN ? AND ?) ativos FROM users",
         from,
@@ -625,7 +636,7 @@ async function serve(req: Request, env: Env) {
 }
 export default {
   async scheduled(_controller: ScheduledController, env: Env) {
-    await reconcile(env);
+    await sweep(env);
   },
   async fetch(req: Request, env: Env, ctx?: ExecutionContext) {
     try {

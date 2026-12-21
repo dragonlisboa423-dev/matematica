@@ -24,6 +24,10 @@ export const publicPages = new Set([
   "",
   "como-funciona",
   "escolas",
+  "contato",
+  "beneficios",
+  "perguntas",
+  "demonstracao",
   "planos",
   "ajuda",
   "privacidade",
@@ -93,7 +97,10 @@ export function Offer() {
           Proposta de acesso com sete dias de teste sem cartão. A contagem
           começa quando você ativa o teste em uma conta elegível.
         </p>
-        <p>Comercialização indisponível durante a revisão.</p>
+        <p>
+          Sem taxa de adesão. Oferta provisória em revisão. A venda ainda está
+          fechada.
+        </p>
       </div>
       <div>
         <strong>

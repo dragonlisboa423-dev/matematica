@@ -16,6 +16,9 @@ const paymentSchema = z.object({
   value: z.number().positive(),
   dueDate: z.string().date(),
   currency: z.literal("BRL").optional(),
+  invoiceUrl: z.string().nullish(),
+  netValue: z.number().nonnegative().nullish(),
+  billingType: identifier.nullish(),
   refunds: z.array(z.unknown()).optional(),
 });
 const response = (body: unknown, status = 200) =>
@@ -100,14 +103,14 @@ export async function reconcile(env: Env) {
     .bind(lease)
     .first<{ event: string; payment: string; attempts: number }>();
   if (!job) return;
-  const q = (sql: string, ...args: (string | number)[]) =>
+  const q = (sql: string, ...args: (string | number | null)[]) =>
     db.prepare(sql).bind(...args);
   try {
     const p = paymentSchema.parse(
       await asaas(env, "/payments/" + identifier.parse(job.payment)),
     );
     const subscription = await q(
-      `SELECT s.uid,s.amount FROM billing_subscriptions s JOIN billing_customers c ON c.uid=s.uid
+      `SELECT s.uid,s.amount FROM contracts s JOIN billing_customers c ON c.uid=s.uid
  WHERE s.provider=? AND c.provider=? AND s.product=?`,
       p.subscription,
       p.customer,
@@ -164,7 +167,20 @@ export async function reconcile(env: Env) {
           ]
         : []),
       q(
-        `UPDATE billing_subscriptions SET status=(SELECT status FROM billing_payments WHERE subscription=? ORDER BY starts DESC,updated DESC LIMIT 1)
+        `INSERT INTO invoice_details(payment,url,method,net,confirmed,checked)
+      SELECT payment,?,?,?,CASE WHEN status IN('RECEIVED','CONFIRMED') THEN unixepoch() END,unixepoch()
+      FROM billing_payments WHERE payment=? AND subscription=? AND EXISTS(SELECT 1 FROM webhook_inbox WHERE event=? AND lease=?)
+      ON CONFLICT(payment) DO UPDATE SET url=coalesce(excluded.url,url),method=excluded.method,net=coalesce(excluded.net,net),confirmed=coalesce(confirmed,excluded.confirmed),checked=excluded.checked`,
+        safeInvoice(p.invoiceUrl),
+        p.billingType ?? null,
+        p.netValue == null ? null : Math.round(100 * p.netValue),
+        p.id,
+        p.subscription,
+        job.event,
+        lease,
+      ),
+      q(
+        `UPDATE billing_subscriptions SET invoice=NULL,status=(SELECT status FROM billing_payments WHERE subscription=? ORDER BY starts DESC,updated DESC LIMIT 1)
          WHERE provider=? AND status!='CANCELED' AND EXISTS(SELECT 1 FROM billing_payments WHERE subscription=?)`,
         p.subscription,
         p.subscription,
@@ -204,6 +220,7 @@ export async function billing(
   uid: string,
   action: string,
   post: boolean,
+  input?: unknown,
 ) {
   if (!enabled(env))
     return response({ enabled: false }, action === "status" ? 200 : 404);
@@ -216,37 +233,175 @@ export async function billing(
       )
       .bind(...args)
       .first<Subscription>();
-  const current = await read();
-  const summary = (s: Subscription | null) =>
-    response({
+  let current = await read();
+  const summary = async (s: Subscription | null) => {
+    const history = (
+      await db
+        .prepare(
+          `SELECT p.starts,p.ends,p.status,p.amount,i.method,CASE WHEN c.status!='CANCELED' THEN i.url END url FROM billing_payments p JOIN contracts c ON c.provider=p.subscription LEFT JOIN invoice_details i USING(payment) WHERE c.uid=? AND c.product=? ORDER BY p.starts DESC,p.updated DESC LIMIT 100`,
+        )
+        .bind(...args)
+        .all<{
+          starts: number;
+          ends: number;
+          status: string;
+          url: string | null;
+        }>()
+    ).results;
+    const now = Math.floor(Date.now() / 1000);
+    const paidUntil = await db
+      .prepare(
+        "SELECT max(ends) end FROM entitlement_ledger WHERE uid=? AND product=? AND active=1 AND starts<=? AND ends>?",
+      )
+      .bind(...args, now, now)
+      .first<number>("end");
+    const status = s?.status ?? "NONE";
+    const invoice = await db
+      .prepare(
+        "SELECT i.url FROM invoice_details i JOIN billing_payments p USING(payment) WHERE p.subscription=? AND p.status IN ('PENDING','OVERDUE') ORDER BY p.starts DESC LIMIT 1",
+      )
+      .bind(s?.provider ?? "")
+      .first<string>("url");
+    return response({
       enabled: true,
-      status: s?.status ?? "NONE",
-      invoice: s?.status === "CANCELED" ? null : s?.invoice,
+      hasCustomer: !!(await db
+        .prepare("SELECT 1 FROM billing_customers WHERE uid=?")
+        .bind(uid)
+        .first()),
+      status,
+      access: paidUntil
+        ? "ACTIVE"
+        : status === "CANCELED"
+          ? "CANCELED"
+          : status === "OVERDUE"
+            ? "PAST_DUE"
+            : status === "REFUNDED" || status.startsWith("CHARGEBACK")
+              ? "REVOKED"
+              : history.some((r) => r.ends <= now)
+                ? "EXPIRED"
+                : status === "NONE"
+                  ? "NONE"
+                  : "PENDING",
+      paidUntil,
+      now,
+      history: history.map(({ url, ...row }) => ({
+        ...row,
+        url: safeInvoice(url),
+      })),
+      invoice:
+        status === "CANCELED" ? null : safeInvoice(invoice ?? s?.invoice),
     });
+  };
   if (action === "status" && !post) return summary(current);
   if (!post) return response({}, 405);
   if (action === "cancel" && current?.provider) {
     if (current.status !== "CANCELED") {
-      await asaas(
-        env,
-        "/subscriptions/" + identifier.parse(current.provider),
-        "DELETE",
+      z.object({ deleted: z.literal(true) }).parse(
+        await asaas(
+          env,
+          "/subscriptions/" + identifier.parse(current.provider),
+          "DELETE",
+        ),
       );
-      await db
-        .prepare(
-          "UPDATE billing_subscriptions SET status='CANCELED',invoice=NULL WHERE provider=?",
-        )
-        .bind(current.provider)
-        .run();
+      await db.batch([
+        db
+          .prepare(
+            "UPDATE billing_subscriptions SET status='CANCELED',invoice=NULL WHERE provider=?",
+          )
+          .bind(current.provider),
+        db
+          .prepare(
+            "INSERT OR IGNORE INTO contract_history VALUES(?,?,unixepoch())",
+          )
+          .bind(current.reference, brand.product),
+      ]);
     }
     return summary(await read());
   }
   if (action !== "checkout") return response({}, 404);
-  const customer = await db
+  const form = z
+    .object({
+      method: z
+        .enum(["UNDEFINED", "PIX", "BOLETO", "CREDIT_CARD"])
+        .default("UNDEFINED"),
+      payer: z
+        .strictObject({
+          name: z.string().trim().min(3).max(100),
+          cpfCnpj: z.string().regex(/^(?:\d{11}|\d{14})$/),
+        })
+        .optional(),
+      accept: z.literal(true),
+    })
+    .strict()
+    .parse(input);
+  if (current?.status === "CANCELED") {
+    // Keep the provider key and foreign keys for late refunds. Free only the current slot.
+    const moved = await db
+      .prepare(
+        `UPDATE billing_subscriptions SET product='archived/'||reference WHERE uid=? AND product=? AND status='CANCELED' AND reference=? AND EXISTS(SELECT 1 FROM contract_history WHERE reference=billing_subscriptions.reference) AND NOT EXISTS(SELECT 1 FROM entitlement_ledger WHERE uid=? AND product=? AND active=1 AND ends>?)`,
+      )
+      .bind(...args, current.reference, ...args, Math.floor(Date.now() / 1000))
+      .run();
+    if (!moved.meta.changes) return response({}, 409);
+    current = null;
+  }
+  let customer = await db
     .prepare("SELECT provider FROM billing_customers WHERE uid=?")
     .bind(uid)
     .first<string>("provider");
-  if (!customer) return response({ error: "CUSTOMER_REQUIRED" }, 409);
+  if (!customer) {
+    if (!form.payer) return response({ error: "CUSTOMER_REQUIRED" }, 409);
+    const ref = crypto.randomUUID();
+    const claim = await db
+      .prepare(
+        "INSERT OR IGNORE INTO customer_requests(uid,reference) VALUES(?,?)",
+      )
+      .bind(uid, ref)
+      .run();
+    const schema = z.object({ id: identifier, externalReference: z.string() });
+    if (claim.meta.changes) {
+      const c = schema.parse(
+        await asaas(env, "/customers", "POST", {
+          ...form.payer,
+          externalReference: ref,
+          notificationDisabled: true,
+        }),
+      );
+      if (c.externalReference !== ref) throw Error("503");
+      customer = c.id;
+    } else {
+      const pending = await db
+        .prepare("SELECT reference FROM customer_requests WHERE uid=?")
+        .bind(uid)
+        .first<string>("reference");
+      if (!pending) return response({}, 409);
+      const matches = z
+        .object({ data: z.array(schema) })
+        .parse(
+          await asaas(
+            env,
+            "/customers?" + new URLSearchParams({ externalReference: pending }),
+          ),
+        )
+        .data.filter((c) => c.externalReference === pending);
+      if (matches.length !== 1)
+        return response({ error: "CHECK_CUSTOMER" }, 409);
+      customer = matches[0].id;
+    }
+    await db
+      .prepare(
+        "INSERT INTO billing_customers VALUES(?,?) ON CONFLICT(uid) DO NOTHING",
+      )
+      .bind(uid, customer)
+      .run();
+    if (
+      (await db
+        .prepare("SELECT provider FROM billing_customers WHERE uid=?")
+        .bind(uid)
+        .first("provider")) !== customer
+    )
+      throw Error("503");
+  }
   const reference = crypto.randomUUID();
   const insert = await db
     .prepare(
@@ -256,16 +411,23 @@ export async function billing(
     .run();
   let provider = current?.provider;
   if (insert.meta.changes) {
-    const subscription = z.object({ id: identifier }).parse(
-      await asaas(env, "/subscriptions", "POST", {
-        customer,
-        billingType: "UNDEFINED",
-        cycle: brand.cycle,
-        value: brand.monthly / 100,
-        nextDueDate: new Date().toISOString().slice(0, 10),
-        externalReference: reference,
-      }),
-    );
+    const subscription = z
+      .object({
+        id: identifier,
+        customer: z.literal(customer),
+        value: z.literal(brand.monthly / 100),
+        externalReference: z.literal(reference),
+      })
+      .parse(
+        await asaas(env, "/subscriptions", "POST", {
+          customer,
+          billingType: form.method,
+          cycle: brand.cycle,
+          value: brand.monthly / 100,
+          nextDueDate: new Date().toISOString().slice(0, 10),
+          externalReference: reference,
+        }),
+      );
     provider = subscription.id;
     await db
       .prepare(
@@ -307,13 +469,14 @@ export async function billing(
         .run();
     }
   }
-  if (!provider || current?.status === "CANCELED" || current?.invoice)
-    return summary(await read());
+  if (!provider || current?.invoice) return summary(await read());
   const data = z
     .object({
       data: z.array(
         z.object({
-          invoiceUrl: z.string().url(),
+          invoiceUrl: z.string().url().nullish(),
+          status: identifier,
+          value: z.number(),
           customer: identifier,
           subscription: identifier,
         }),
@@ -326,12 +489,13 @@ export async function billing(
       ),
     );
   const invoice = data.data.find(
-    (i) => i.subscription === provider && i.customer === customer,
+    (i) =>
+      i.subscription === provider &&
+      i.customer === customer &&
+      i.value === brand.monthly / 100 &&
+      ["PENDING", "OVERDUE"].includes(i.status),
   );
-  if (
-    invoice &&
-    new URL(invoice.invoiceUrl).origin === "https://sandbox.asaas.com"
-  ) {
+  if (invoice?.invoiceUrl && safeInvoice(invoice.invoiceUrl)) {
     await db
       .prepare(
         "UPDATE billing_subscriptions SET invoice=? WHERE provider=? AND status='PENDING'",
@@ -340,4 +504,75 @@ export async function billing(
       .run();
   }
   return summary(await read());
+}
+
+function safeInvoice(raw?: string | null) {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    return u.origin === "https://sandbox.asaas.com" &&
+      !u.username &&
+      !u.password
+      ? u.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+// Poll a bounded rotating sample. Use the same canonical lookup as a webhook.
+export async function sweep(env: Env) {
+  if (!enabled(env)) return;
+  const db = env.DB;
+  const slot = Math.floor(Date.now() / 60000);
+  await db
+    .prepare(
+      "INSERT OR IGNORE INTO billing_checks(provider) SELECT provider FROM billing_subscriptions WHERE provider IS NOT NULL",
+    )
+    .run();
+  const due = await db
+    .prepare(
+      "UPDATE billing_checks SET checked=unixepoch() WHERE provider IN(SELECT provider FROM billing_checks WHERE checked<=unixepoch()-900 ORDER BY checked,provider LIMIT 3) RETURNING provider",
+    )
+    .all<{ provider: string }>();
+  for (const { provider } of due.results) {
+    try {
+      const payments = z
+        .object({
+          data: z.array(
+            z.object({
+              id: identifier,
+              subscription: identifier,
+              status: identifier,
+            }),
+          ),
+        })
+        .parse(
+          await asaas(
+            env,
+            "/subscriptions/" +
+              identifier.parse(provider) +
+              "/payments?limit=10",
+          ),
+        );
+      for (const p of payments.data) {
+        if (p.subscription !== provider) continue;
+        await db
+          .prepare(
+            `INSERT OR IGNORE INTO webhook_inbox(event,payment,kind,digest)
+ SELECT ?,?,'POLL','internal' WHERE NOT EXISTS(SELECT 1 FROM webhook_inbox WHERE payment=? AND status IN('PENDING','RUNNING','REVIEW'))
+ AND NOT EXISTS(SELECT 1 FROM billing_payments WHERE payment=? AND status=?)`,
+          )
+          .bind("poll:" + slot + ":" + p.id, p.id, p.id, p.id, p.status)
+          .run();
+      }
+    } catch {
+      await db
+        .prepare(
+          "INSERT INTO security_events(event) VALUES('asaas_poll_failed')",
+        )
+        .run();
+    }
+  }
+  for (let n = 0; n < 4; n++) await reconcile(env);
 }
