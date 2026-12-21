@@ -328,6 +328,7 @@ export default function Course({
     [level, L] = useState(""),
     [unit, U] = useState(""),
     [all, A] = useState<Lesson[]>([]),
+    [reload, retry] = useState(0),
     [r, S] = useState<Records>({ notes: {}, attempts: [] }),
     [err, E] = useState(""),
     [tasks, T] = useState<Task[]>([]),
@@ -339,6 +340,7 @@ export default function Course({
   const lesson = id ? byId(id) : undefined;
   useEffect(() => {
     let live = true;
+    E("");
     Promise.all([
       api<Lesson[]>("course/index"),
       id
@@ -346,10 +348,20 @@ export default function Course({
         : Promise.resolve(null),
       remote
         ? api<Records>("course/records")
-        : Promise.resolve().then(
-            () =>
-              JSON.parse(localStorage.getItem(key) || "null") as Records | null,
-          ),
+        : Promise.resolve().then(() => {
+            try {
+              const data = JSON.parse(
+                localStorage.getItem(key) || "null",
+              ) as Records | null;
+              if (data && (!data.notes || !Array.isArray(data.attempts)))
+                throw Error();
+              return data;
+            } catch {
+              throw Error(
+                "Não foi possível ler o progresso local. Confira o armazenamento do navegador nas configurações.",
+              );
+            }
+          }),
     ])
       .then(([a, detail, s]) => {
         if (!live) return;
@@ -363,7 +375,7 @@ export default function Course({
     return () => {
       live = false;
     };
-  }, [remote, id]);
+  }, [remote, id, reload]);
   function update(next: Records) {
     S(next);
     if (!remote)
@@ -422,6 +434,9 @@ export default function Course({
       <section>
         <h1>Curso de Matemática</h1>
         <p role="status">{err}</p>
+        <button onClick={() => retry((n) => n + 1)}>
+          Tentar carregar novamente
+        </button>
         <p>O curso completo requer uma conta elegível e acesso vigente.</p>
         <div className="row">
           <Link to="/conta">Entrar</Link>

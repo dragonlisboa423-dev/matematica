@@ -643,3 +643,32 @@ header nav .trialLink {
     padding: 0.32rem;
   }
 }
+.explorer {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.explorer svg {
+  display: block;
+  margin: 1rem auto;
+  max-width: 28rem;
+  width: 100%;
+  color: var(--blue);
+  background: var(--paper);
+  border-radius: 12px;
+}
+.explorer label {
+  display: block;
+  margin-block: 0.75rem;
+  font-weight: 600;
+}
+.explorer input {
+  display: block;
+  width: 100%;
+  min-height: 36px;
+  accent-color: var(--blue);
+}
+.reason {
+  border-left: 4px solid var(--teal);
+  padding-inline: 1rem;
+}

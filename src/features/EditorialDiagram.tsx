@@ -487,6 +487,9 @@ export default function Diagram({ filename }: { filename: string }) {
         {drawing}
       </svg>
       <p aria-live="polite">{value}</p>
+      <button type="button" onClick={() => set(3)}>
+        Reiniciar diagrama
+      </button>
     </details>
   );
 }

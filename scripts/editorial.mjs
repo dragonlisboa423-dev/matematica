@@ -1,3 +1,4 @@
+import { thirdYear } from "./third.mjs";
 import { evidence } from "./evidence.mjs";
 import registry from "../database/course/registry.json" with { type: "json" };
 import assert from "node:assert/strict";
@@ -161,6 +162,15 @@ export function loadEditorial(run, lessons) {
         data.slice(offset, offset + 48000),
       );
   }
+  const additions = thirdYear(false);
+  for (const t of additions)
+    statements.push([
+      t.id,
+      t.module,
+      Number(t.id.split("t")[1]),
+      JSON.stringify(t),
+      "terceiro-introducao-v1",
+    ]);
   for (const args of statements)
     run(
       "INSERT INTO editorial_topics(id,lesson,position,body,source) VALUES(?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
@@ -169,13 +179,23 @@ export function loadEditorial(run, lessons) {
   run(
     "INSERT INTO topic_revisions(topic,revision,body,stage) SELECT id,1,body,'DRAFT' FROM editorial_topics WHERE true ON CONFLICT(topic,revision) DO NOTHING",
   );
+  for (const t of [
+    ...thirdYear().filter((t) => t.revision > 1),
+    ...corrections(),
+  ])
+    run(
+      "INSERT INTO topic_revisions(topic,revision,body,stage) VALUES(?,?,?,'DRAFT') ON CONFLICT(topic,revision) DO NOTHING",
+      t.id,
+      t.revision,
+      JSON.stringify(t),
+    );
   loadPrivate(run, lessons, assets);
   console.log(
     "Acervo:",
     statements.length,
     "tópicos;",
-    items.size,
-    "itens;",
+    items.size + additions.length * 2,
+    "itens incluindo exemplos na revisão 1, antes das substituições;",
     used.size,
     "imagens vinculadas de",
     assets.size,
@@ -325,4 +345,45 @@ export function loadPrivate(run, lessons, assets) {
     );
   }
   return ids.size;
+}
+
+// Correções privadas criam novas revisões de rascunho. O original continua consultável.
+export function corrections() {
+  const file = ".local/private/erratas.json";
+  if (!existsSync(file)) return [];
+  const entries = z
+    .array(
+      z.strictObject({
+        topic: text,
+        revision: z.int().min(2),
+        item: text,
+        replacement: z.strictObject({
+          prompt: text,
+          answer: text,
+          solution: text,
+          skill: text,
+          hints: z.array(text).nonempty(),
+          difficulty: text,
+          type: z.literal("numérico"),
+        }),
+      }),
+    )
+    .parse(JSON.parse(readFileSync(file, "utf8")));
+  const revised = new Map();
+  for (const e of entries) {
+    const original = exportData.topics.find((t) => t.id === e.topic);
+    assert(original);
+    const body = revised.get(e.topic) ?? {
+      ...structuredClone(original),
+      revision: e.revision,
+    };
+    assert.equal(body.revision, e.revision);
+    const q = [...body.exercises, ...body.assessment].find(
+      (q) => q.id === e.item,
+    );
+    assert(q && e.item.startsWith(body.id + "-"));
+    Object.assign(q, e.replacement);
+    revised.set(e.topic, topic.parse(body));
+  }
+  return Array.from(revised.values());
 }

@@ -1,3 +1,4 @@
+import { Interactive, GuidedExample } from "./Interactive";
 import { staticPilot } from "../config";
 import { useLocation } from "react-router-dom";
 import "katex/dist/katex.min.css";
@@ -35,6 +36,7 @@ type Resource = {
 };
 type Topic = {
   revision: number;
+  introductory?: boolean;
   minutes?: number;
   difficulty?: string;
   recovery?: string;
@@ -274,9 +276,16 @@ export default function Editorial({ id }: { id: string }) {
           Versão {topic.revision} · {topic.difficulty} · {topic.minutes} minutos
         </p>
       )}
+      {topic.introductory && <p className="tag">Introdução · estudo guiado</p>}
       <nav aria-label="Nesta aula">
         <a href="#teoria">Teoria</a> · <a href="#exemplos">Exemplos</a> ·{" "}
-        <a href="#pratica">Prática</a> · <a href="#prova">Avaliação</a>
+        <a href="#pratica">Prática</a>
+        {!!topic.assessment.length && (
+          <>
+            {" "}
+            · <a href="#prova">Avaliação</a>
+          </>
+        )}
         {!!topic.resources?.length && (
           <>
             {" "}
@@ -284,8 +293,8 @@ export default function Editorial({ id }: { id: string }) {
           </>
         )}
       </nav>
-      <p id="teoria">{topic.introduction}</p>
-      <h3>Teoria</h3>
+      <p>{topic.introduction}</p>
+      <h3 id="teoria">Teoria</h3>
       <p>{topic.theory}</p>
       {topic.prerequisites.length > 0 && (
         <p>
@@ -316,14 +325,12 @@ export default function Editorial({ id }: { id: string }) {
           <TopicFigure key={g.src} id={id} graphic={g} />
         ),
       )}
-      <TopicVisualization
-        id={id}
-        title={topic.title}
-        formulas={topic.formulas}
-      />
+      <GuidedExample title={topic.title} examples={topic.examples} />
+      {id === "6-1t1" && <Grouping />}
+      <Interactive id={id} />
       {sections.map(
         ([title, field]) =>
-          topic[field].length > 0 && (
+          topic[field]?.length > 0 && (
             <details key={field}>
               <summary>{title}</summary>
               <ul>
@@ -356,13 +363,17 @@ export default function Editorial({ id }: { id: string }) {
                 <strong>{item.prompt}</strong>
               </p>
               <p>{item.solution}</p>
-              <p>Resposta · {item.answer}</p>
+              {item.answer && <p>Resposta · {item.answer}</p>}
             </li>
           ))}
         </ol>
       </details>
-      <h3>Resumo do tópico</h3>
-      <p>{topic.summary}</p>
+      {topic.summary && (
+        <>
+          <h3>Resumo do tópico</h3>
+          <p>{topic.summary}</p>
+        </>
+      )}
       {topic.flashcards?.map(([front, back]) => (
         <details key={front}>
           <summary>{front}</summary>
@@ -385,25 +396,29 @@ export default function Editorial({ id }: { id: string }) {
         progress={progress}
         save={save}
       />
-      <h3 id="prova">Confira o que aprendeu</h3>
-      {topic.recovery && <p>{topic.recovery}</p>}
-      <Exam
-        topic={id}
-        questions={topic.assessment}
-        save={(results) => {
-          const next = {
-            ...progress,
-            ...Object.fromEntries(results.map((r) => [r.item, r.outcome])),
-          };
-          setProgress(next);
-          if (!uid)
-            try {
-              localStorage.setItem(key, JSON.stringify(next));
-            } catch {
-              setError(true);
-            }
-        }}
-      />
+      {!!topic.assessment.length && (
+        <>
+          <h3 id="prova">Confira o que aprendeu</h3>
+          {topic.recovery && <p>{topic.recovery}</p>}
+          <Exam
+            topic={id}
+            questions={topic.assessment}
+            save={(results) => {
+              const next = {
+                ...progress,
+                ...Object.fromEntries(results.map((r) => [r.item, r.outcome])),
+              };
+              setProgress(next);
+              if (!uid)
+                try {
+                  localStorage.setItem(key, JSON.stringify(next));
+                } catch {
+                  setError(true);
+                }
+            }}
+          />
+        </>
+      )}
     </section>
   );
 }
@@ -640,121 +655,59 @@ function ResourceView({ id, resource: r }: { id: string; resource: Resource }) {
     </details>
   );
 }
-export function TopicVisualization({
-  id,
-  title,
-  formulas = [],
-}: {
-  id: string;
-  title: string;
-  formulas?: string[];
-}) {
-  const name = title.toLocaleLowerCase("pt-BR");
-  const kind =
-    name.includes("fraç") || name.includes("porcent")
-      ? "fração"
-      : name.includes("funç") || name.includes("gráfic")
-        ? "função"
-        : name.includes("probab") || name.includes("estatíst")
-          ? "dados"
-          : name.includes("triâng") ||
-              name.includes("geometr") ||
-              name.includes("ângul")
-            ? "geometria"
-            : name.includes("numera") ||
-                name.includes("algar") ||
-                name.includes("ordem") ||
-                name.includes("posição")
-              ? "numeração"
-              : name.includes("equa") || name.includes("álgebr")
-                ? "equação"
-                : "reta";
-  const [a, setA] = useState(4),
-    [b, setB] = useState(3);
-  const reset = () => {
-    setA(4);
-    setB(3);
-  };
-  const readout =
-    kind === "fração"
-      ? `${a}/${Math.max(1, b)} = ${(a / Math.max(1, b)).toFixed(2)}`
-      : kind === "função"
-        ? `f(x) = ${a}x + ${b}; f(2) = ${2 * a + b}`
-        : kind === "dados"
-          ? `Dados ${a}, ${b}, ${a + b} · média ${((a + b + a + b) / 4).toFixed(1)}`
-          : kind === "geometria"
-            ? `Base ${a}, altura ${b} · área ${(a * b) / 2}`
-            : kind === "equação"
-              ? `${a}x + ${b} = ${a * 2 + b} · solução x = 2`
-              : `${a} grupos de ${b} · total ${a * b}`;
+
+function Grouping() {
+  const [n, set] = useState(17);
   return (
-    <section
-      id={`visual-${id}`}
-      className="box"
-      aria-label={`Exploração interativa de ${title}`}
-    >
-      <h3>Explore · {title}</h3>
+    <section className="box">
+      <h3>Oficina de agrupamentos</h3>
       <p>
-        Altere os controles e observe como o resultado acompanha a
-        representação.
+        Mova o controle. Observe o que acontece com as sobras ao passar de 19
+        para 20.
       </p>
       <label>
-        Parâmetro A{" "}
+        Quantidade de fichas{" "}
         <input
-          aria-label="Parâmetro A"
           type="range"
           min="1"
-          max="12"
-          value={a}
-          onChange={(e) => setA(+e.target.value)}
+          max="39"
+          value={n}
+          onChange={(e) => set(+e.target.value)}
         />
       </label>
-      <label>
-        Parâmetro B{" "}
-        <input
-          aria-label="Parâmetro B"
-          type="range"
-          min="1"
-          max="12"
-          value={b}
-          onChange={(e) => setB(+e.target.value)}
-        />
-      </label>
-      <svg
-        role="img"
-        aria-label={`${title}: ${readout}`}
-        viewBox="0 0 320 120"
-        style={{ width: "100%", maxHeight: 180 }}
-      >
-        <path d="M20 100H300M35 110V12" stroke="currentColor" fill="none" />
-        <rect x="65" y={100 - a * 6} width="38" height={a * 6} fill="#3157c8" />
-        <rect
-          x="135"
-          y={100 - b * 6}
-          width="38"
-          height={b * 6}
-          fill="#0f8b84"
-        />
-        <circle
-          cx="235"
-          cy={Math.max(18, 100 - (a * b) / 2)}
-          r="8"
-          fill="#d76b31"
-        />
-      </svg>
       <p aria-live="polite">
-        <strong>{readout}</strong>
+        {n} fichas · {Math.floor(n / 10)}{" "}
+        {Math.floor(n / 10) === 1 ? "dezena" : "dezenas"} e {n % 10} unidades
+        soltas
       </p>
-      {formulas.slice(0, 1).map((f) => (
-        <p key={f}>{f}</p>
-      ))}
-      <button type="button" onClick={reset}>
-        Reiniciar visualização
+      <table>
+        <caption>Uma marca por ficha, com grupos entre colchetes</caption>
+        <thead>
+          <tr>
+            <th>Grupo</th>
+            <th>Registro</th>
+            <th>Sobra</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[5, 10].map((k) => (
+            <tr key={k}>
+              <th scope="row">{k} fichas</th>
+              <td
+                style={{ overflowWrap: "anywhere" }}
+                aria-label={Math.floor(n / k) + " grupos"}
+              >
+                {("[" + "•".repeat(k) + "] ").repeat(Math.floor(n / k)) || "—"}
+              </td>
+              <td>{n % k}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <button type="button" onClick={() => set(17)}>
+        Reiniciar oficina
       </button>
-      <small>
-        Esquema exploratório adaptado ao tópico. Conferir a correspondência
-        conceitual na revisão pedagógica.
-      </small>
+      <small>Fonte · contagem calculada a partir do controle.</small>
     </section>
   );
 }

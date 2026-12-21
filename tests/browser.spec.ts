@@ -305,18 +305,151 @@ test("oficina por teclado, imagem protegida e leitura de mídia local", async ({
   }
 });
 
-test("visualização interativa responde a controle e reinicia", async ({
+import models from "../src/features/models.json" with { type: "json" };
+import { existsSync } from "node:fs";
+test("modelos de matemática respondem aos dois controles e reiniciam", async ({
   page,
 }) => {
+  test.setTimeout(350000);
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const id of Object.values(models).flat()) {
+    if (id.startsWith("3-") && !existsSync(".local/private/terceiro.txt"))
+      continue;
+    const [mod, n] = id.split("t");
+    await page.goto("/curso/" + mod + "?topico=" + n);
+    const panel = page.getByRole("region", { name: "Modelo matemático" });
+    const svg = panel.getByRole("img");
+    await expect(svg, id).toBeVisible();
+    const before = await svg.getAttribute("aria-label");
+    if (id === "7-10t2") expect(before).toContain("(3 + 4 + 5) / 3");
+    for (const input of await panel.getByRole("slider").all()) {
+      const prev = await svg.getAttribute("aria-label");
+      await input.press("ArrowRight");
+      await expect
+        .poll(() => svg.getAttribute("aria-label"), { message: id })
+        .not.toBe(prev);
+    }
+    await panel.getByRole("button").click();
+    await expect(svg).toHaveAttribute("aria-label", before!);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      id,
+    ).toBeLessThanOrEqual(320);
+  }
+  expect(errors).toEqual([]);
+});
+test("ano final, resolução guiada, prática e persistência de visitante", async ({
+  page,
+}) => {
+  test.skip(!existsSync(".local/private/terceiro.txt"), "Lote reservado");
+  await page.goto("/curso/3-1?topico=3");
+  await page.getByText("Conferir raciocínio", { exact: true }).click();
+  await expect(page.locator(".reason")).toContainText("√(9+16)=5");
+  await page.getByText("Prática do tópico", { exact: false }).click();
+  await page
+    .getByLabel("Resposta", { exact: true })
+    .first()
+    .fill(
+      readFileSync(".local/private/terceiro.txt", "utf8")
+        .split("\n")
+        .find((row) => row.startsWith("3-1t3|"))!
+        .split("|")[5],
+    );
+  await page.getByText("Enviar resposta", { exact: true }).click();
+  await expect(
+    page.getByText("Resposta correta.", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByText("Prática do tópico · 1/1 enviadas"),
+  ).toBeVisible();
+});
+test("navegação pública e plano provisório", async ({ page }) => {
+  for (const route of [
+    "beneficios",
+    "contato",
+    "ajuda",
+    "perguntas",
+    "demonstracao",
+    "planos",
+    "privacidade",
+    "termos",
+  ]) {
+    await page.goto("/" + route);
+    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator("main")).not.toContainText(
+      "Página não encontrada",
+    );
+    if (route === "planos")
+      await expect(page.locator(".offer")).toContainText("19,00");
+  }
+});
+test("geometria analítica, controle por toque e prova completa", async ({
+  browser,
+  request,
+}) => {
+  const file = ".local/private/3-1t1/pratica.txt";
+  test.skip(!existsSync(file), "Banco reservado");
+  const answers = readFileSync(file, "utf8")
+    .trim()
+    .split(/\r?\n/)
+    .slice(-5)
+    .map((q) => q.split("|")[2]);
+  const body = await (await request.get("/api/topics/3-1t1")).json();
+  expect(body.revision).toBe(2);
+  expect(body.exercises).toHaveLength(35);
+  expect(body.assessment).toHaveLength(5);
+  for (const q of [...body.exercises, ...body.assessment]) {
+    expect(q).not.toHaveProperty("answer");
+    expect(q).not.toHaveProperty("solution");
+  }
+  const page = await browser.newPage({
+    viewport: { width: 320, height: 760 },
+    hasTouch: true,
+  });
+  await page.goto("/curso/3-1?topico=1");
+  const panel = page.getByRole("region", { name: "Modelo matemático" });
+  await expect(panel).toContainText("√25");
+  await panel
+    .getByRole("slider")
+    .first()
+    .tap({ position: { x: 12, y: 8 } });
+  await expect(panel).not.toContainText("√25");
+  await panel.getByRole("button").tap();
+  await expect(panel).toContainText("√25");
+  await page.getByText(/Avaliação do tópico · 5 questões/).tap();
+  const exam = page
+    .locator("details")
+    .filter({ hasText: "Entregar avaliação" })
+    .last();
+  await exam.getByRole("button").tap();
+  await expect(exam).not.toContainText("Resposta de referência");
+  for (const [i, answer] of answers.entries())
+    await exam.locator("textarea").nth(i).fill(answer);
+  await page.getByText("Entregar avaliação", { exact: true }).tap();
+  await expect(page.getByText(/Entrega concluída · 5 acertos/)).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
+  await page.close();
+});
+test("recuperação de falha temporária e persistente de leitura", async ({
+  page,
+}) => {
+  let hits = 0;
+  await page.route("**/api/course/index", (route) =>
+    ++hits <= 2 ? route.fulfill({ status: 503, json: {} }) : route.continue(),
+  );
   await page.goto("/curso/6-1?topico=1");
-  const panel = page.getByRole("region", { name: /Exploração interativa de/ });
-  await panel.scrollIntoViewIfNeeded();
-  const before = await panel.locator("svg").getAttribute("aria-label");
-  const slider = panel.getByLabel("Parâmetro A");
-  await slider.press("ArrowRight");
-  await expect
-    .poll(() => panel.locator("svg").getAttribute("aria-label"))
-    .not.toBe(before);
-  await panel.getByRole("button", { name: "Reiniciar visualização" }).click();
-  await expect(slider).toHaveValue("4");
+  const retry = page.getByRole("button", { name: "Tentar carregar novamente" });
+  await expect(retry).toBeVisible();
+  expect(hits).toBe(2);
+  await retry.click();
+  await expect(page.getByLabel("Quantidade de fichas")).toBeVisible();
+  expect(hits).toBe(3);
 });
