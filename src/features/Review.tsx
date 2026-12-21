@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../services/api";
+import { brand } from "../config";
 import type { Account } from "../config";
 type Page = {
   items: {
@@ -37,7 +38,7 @@ export function StudyReview({ account }: { account: Account }) {
       .catch(() => {
         if (live) notify("Não foi possível carregar as revisões.");
       });
-    if (account.role === "INSTITUTION_MANAGER")
+    if (brand.institutions && account.role === "INSTITUTION_MANAGER")
       api<Institution>("institution")
         .then((p) => {
           if (live) load(p);
@@ -90,33 +91,37 @@ export function StudyReview({ account }: { account: Account }) {
           )}
         </>
       )}
-      {account.role === "STUDENT" && !!account.consent && (
-        <details>
-          <summary>Tenho um código de indicação</summary>
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              try {
-                await api("referral", {
-                  code: new FormData(e.currentTarget).get("code"),
-                });
-                notify("Indicação registrada.");
-              } catch {
-                notify(
-                  "Confira o código. Só é possível vincular uma instituição antes de assinar.",
-                );
-              }
-            }}
-          >
-            <label>
-              Código da instituição
-              <input name="code" required maxLength={40} />
-            </label>
-            <p>O vínculo é único. A instituição só recebe valores agregados.</p>
-            <button>Confirmar vínculo</button>
-          </form>
-        </details>
-      )}
+      {brand.institutions &&
+        account.role === "STUDENT" &&
+        !!account.consent && (
+          <details>
+            <summary>Tenho um código de indicação</summary>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                try {
+                  await api("referral", {
+                    code: new FormData(e.currentTarget).get("code"),
+                  });
+                  notify("Indicação registrada.");
+                } catch {
+                  notify(
+                    "Confira o código. Só é possível vincular uma instituição antes de assinar.",
+                  );
+                }
+              }}
+            >
+              <label>
+                Código da instituição
+                <input name="code" required maxLength={40} />
+              </label>
+              <p>
+                O vínculo é único. A instituição só recebe valores agregados.
+              </p>
+              <button>Confirmar vínculo</button>
+            </form>
+          </details>
+        )}
       {school && (
         <section className="box">
           <h2>Instituição</h2>

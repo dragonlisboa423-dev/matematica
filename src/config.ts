@@ -1,12 +1,5 @@
-export const brand = {
-  name: "Trilhume",
-  subject: "Matemática",
-  symbol: "∑",
-  product: "matematica",
-  trialHours: 168,
-  monthly: 1900,
-  commission: 0.3,
-};
+import { offer } from "../worker/offer";
+export const brand = { ...offer, symbol: "∑" };
 export const sections = [
   "visao-geral",
   "usuarios",
@@ -19,8 +12,7 @@ export const sections = [
   "flashcards",
   "laboratorios",
   "inteligencia-artificial",
-  "instituicoes",
-  "afiliados",
+  ...(brand.institutions ? ["instituicoes", "afiliados"] : []),
   "relatorios",
   "infraestrutura",
   "seguranca",

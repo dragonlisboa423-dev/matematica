@@ -3,7 +3,8 @@ import { acceptWebhook, billing, enabled, reconcile } from "./payments";
 import { allowPublic, localPreview } from "./limits";
 import { course } from "./course";
 import { z } from "zod";
-import { brand, sections } from "../src/config";
+import { offer as brand } from "./offer";
+import { sections } from "../src/config";
 import { identify, type Env } from "./identity";
 import { can, owner, state, trialSQL, trialArgs } from "./access";
 const json = (value: unknown, status = 200) =>
@@ -60,6 +61,7 @@ const material = z.strictObject({
 });
 const product = brand.product;
 async function serve(req: Request, env: Env) {
+  const ownerUid = env.OWNER_UID ?? env.TRILHUME_OWNER_UID;
   const { pathname: path, searchParams: params, origin } = new URL(req.url);
   if (path === "/administracao" || path.startsWith("/administracao/")) {
     // Direct navigation never returns the panel or administrative data.
@@ -84,7 +86,7 @@ async function serve(req: Request, env: Env) {
     if (
       !record ||
       record.suspended ||
-      !owner(who.uid, env.TRILHUME_OWNER_UID, who.mfa, who.auth, record.revoked)
+      !owner(who.uid, ownerUid, who.mfa, who.auth, record.revoked)
     )
       return invalid();
     return env.ASSETS.fetch(new Request(origin + "/"));
@@ -185,7 +187,7 @@ async function serve(req: Request, env: Env) {
       uid,
     ).first<number>("revoked");
     if (previous !== null && auth <= previous) return invalid(401);
-    if (uid === env.TRILHUME_OWNER_UID && !mfa) return invalid();
+    if (uid === ownerUid && !mfa) return invalid();
     await env.DB.batch([
       sql("INSERT OR IGNORE INTO pending_deletions(uid) VALUES(?)", uid),
       sql("DELETE FROM rate_limits WHERE subject=?", uid),
@@ -237,7 +239,7 @@ async function serve(req: Request, env: Env) {
   if (!user || auth <= user.revoked) return invalid(401);
   if (path === "/api/delete") return invalid(401);
   if (user.suspended) return invalid();
-  const admin = owner(uid, env.TRILHUME_OWNER_UID, mfa, auth, user.revoked);
+  const admin = owner(uid, ownerUid, mfa, auth, user.revoked);
   if (
     path.startsWith("/api/operations/") ||
     ["/api/referral", "/api/institution", "/api/me/progress"].includes(path)
@@ -255,6 +257,7 @@ async function serve(req: Request, env: Env) {
       read,
     );
   if (path.startsWith("/api/billing/")) {
+    if (uid === ownerUid) return invalid();
     const action = path.slice("/api/billing/".length);
     if (!user.consent || user.role !== "STUDENT" || admin) return invalid();
     if (post && !fresh) return invalid(401);
@@ -274,6 +277,8 @@ async function serve(req: Request, env: Env) {
   }
   if (path.startsWith("/api/admin/")) {
     const page = path.slice(11);
+    if (!brand.institutions && ["instituicoes", "afiliados"].includes(page))
+      return invalid(404);
     if (!can("admin", "", admin, "") || !sections.includes(page))
       return invalid();
     if (post) {

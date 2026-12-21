@@ -439,6 +439,7 @@ test("limite público por janela e proteção de cache", async () => {
 function sandbox() {
   Object.assign(env, {
     ENVIRONMENT: "sandbox",
+    ASAAS_ENV: "sandbox",
     BILLING_ENABLED: "sandbox",
     ASAAS_API_KEY: "fixture-key",
     ASAAS_WEBHOOK_TOKEN: "fixture-hook",
@@ -516,10 +517,7 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
   expect(db.prepare("SELECT count(*) n FROM entitlement_ledger").get()?.n).toBe(
     1,
   );
-  expect(db.prepare("SELECT * FROM commissions").get()).toMatchObject({
-    amount: 570,
-    status: "PROVISIONAL",
-  });
+  expect(db.prepare("SELECT * FROM commissions").all()).toEqual([]);
   expect((await call("billing/cancel", {})).status).toBe(200);
   expect((await call(paid)).status).toBe(200);
   login("b");
@@ -529,9 +527,7 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
   await check("e4", 403);
   status = "RECEIVED";
   await check("late", 403);
-  expect(db.prepare("SELECT status FROM commissions").get()?.status).toBe(
-    "REVERSED",
-  );
+  expect(db.prepare("SELECT * FROM commissions").all()).toEqual([]);
   expect(db.prepare("SELECT count(*) n FROM webhook_inbox").get()?.n).toBe(6);
 });
 test("falha da API e cobrança desconhecida ficam pendentes sem liberar", async () => {
@@ -562,24 +558,14 @@ test("falha da API e cobrança desconhecida ficam pendentes sem liberar", async 
   expect((await call(paid)).status).toBe(403);
   expect(monthlyPeriod("2024-01-31")[1]).toBe(Date.UTC(2024, 1, 29) / 1000);
 });
-test("atribuição única e portal agregado isolado por instituição", async () => {
+test("programa institucional fechado inclusive para gestores", async () => {
   db.exec(
-    "INSERT INTO institutions VALUES('s','S'),('y','Y');INSERT INTO referral_codes VALUES('ABC','s',1),('XYZ','y',1)",
+    "INSERT INTO institutions VALUES('s','S'); INSERT INTO referral_codes VALUES('ABC','s',1); INSERT INTO institution_managers VALUES('b','s'); UPDATE users SET role='INSTITUTION_MANAGER' WHERE uid='b'",
   );
-  expect((await call("institution")).status).toBe(403);
-  for (const code of ["ABC", "ABC", "XYZ"])
-    expect((await call("referral", { code })).status).toBe(
-      code === "ABC" ? 200 : 409,
-    );
-  db.exec("UPDATE users SET role='INSTITUTION_MANAGER' WHERE uid='b'");
+  expect((await call("referral", { code: "ABC" })).status).toBe(404);
   login("b");
-  expect((await call("institution")).status).toBe(403);
-  db.exec("INSERT INTO institution_managers VALUES('b','s')");
-  expect(await (await call("institution")).json()).toEqual({
-    codes: [{ code: "ABC" }],
-    totals: [],
-  });
-  expect((await call("referral", { code: "XYZ" })).status).toBe(403);
+  expect((await call("institution")).status).toBe(404);
+  expect(db.prepare("SELECT * FROM referrals").all()).toEqual([]);
 });
 test("revisão exige titular, MFA, sessão recente e bloqueia promoção sem validação", async () => {
   db.exec(

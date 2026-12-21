@@ -74,6 +74,7 @@ export default function Profile({
             ),
           );
           P("");
+          await refresh();
         } catch {
           M("Verificação adicional não concluída.");
         }
@@ -185,6 +186,20 @@ export default function Profile({
             {!user.emailVerified ? (
               <>
                 <p>Verifique seu e-mail e entre novamente.</p>
+                <button
+                  onClick={() =>
+                    run(async () => {
+                      await user.reload();
+                      if (!user.emailVerified)
+                        throw Error(
+                          "Abra o link de confirmação recebido por e-mail.",
+                        );
+                      await user.getIdToken(true);
+                    })
+                  }
+                >
+                  Já confirmei meu e-mail
+                </button>
                 <button onClick={() => run(() => sendEmailVerification(user))}>
                   Reenviar confirmação
                 </button>
@@ -314,8 +329,11 @@ export default function Profile({
                     <button
                       onClick={() =>
                         run(async () => {
-                          await api("logout", {});
-                          await signOut(a);
+                          try {
+                            await api("logout", {});
+                          } finally {
+                            await signOut(a);
+                          }
                         })
                       }
                     >

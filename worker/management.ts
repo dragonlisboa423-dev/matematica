@@ -1,3 +1,4 @@
+import { offer } from "./offer";
 import { z } from "zod";
 import type { Env } from "./identity";
 import { enabled, reconcile } from "./payments";
@@ -51,6 +52,11 @@ export async function management(
       skills,
     });
   }
+  if (
+    !offer.institutions &&
+    ["/api/institution", "/api/referral"].includes(path)
+  )
+    return deny(404);
   if (path === "/api/referral" && post) {
     if (role !== "STUDENT" || admin || !consent) return deny();
     const { code } = z

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { brand } from "../src/config";
+import { offer as brand } from "./offer";
 import type { Env } from "./identity";
 
 const identifier = z.string().regex(/^[A-Za-z0-9_-]{1,128}$/);
@@ -28,6 +28,7 @@ export function enabled(env: Env) {
   return (
     env.BILLING_ENABLED === "sandbox" &&
     env.ENVIRONMENT === "sandbox" &&
+    env.ASAAS_ENV === "sandbox" &&
     !!env.ASAAS_API_KEY &&
     !!env.ASAAS_WEBHOOK_TOKEN &&
     env.ASAAS_WEBHOOK_TOKEN !== env.ASAAS_API_KEY
@@ -147,17 +148,21 @@ export async function reconcile(env: Env) {
         p.id,
         p.subscription,
       ),
-      q(
-        `INSERT INTO commissions SELECT p.payment,c.institution,cast(round(p.amount*?) as integer),
+      ...(brand.institutions && brand.commission > 0
+        ? [
+            q(
+              `INSERT INTO commissions SELECT p.payment,c.institution,cast(round(p.amount*?) as integer),
  CASE WHEN p.status='RECEIVED' THEN 'PROVISIONAL' ELSE 'REVERSED' END FROM billing_payments p
  JOIN referrals r ON r.uid=? JOIN referral_codes c ON c.code=r.code
  WHERE p.payment=? AND p.subscription=? AND (p.status='RECEIVED' OR EXISTS(SELECT 1 FROM commissions WHERE payment=p.payment))
  ON CONFLICT(payment) DO UPDATE SET status=excluded.status`,
-        brand.commission,
-        subscription.uid,
-        p.id,
-        p.subscription,
-      ),
+              brand.commission,
+              subscription.uid,
+              p.id,
+              p.subscription,
+            ),
+          ]
+        : []),
       q(
         `UPDATE billing_subscriptions SET status=(SELECT status FROM billing_payments WHERE subscription=? ORDER BY starts DESC,updated DESC LIMIT 1)
          WHERE provider=? AND status!='CANCELED' AND EXISTS(SELECT 1 FROM billing_payments WHERE subscription=?)`,
@@ -255,7 +260,7 @@ export async function billing(
       await asaas(env, "/subscriptions", "POST", {
         customer,
         billingType: "UNDEFINED",
-        cycle: "MONTHLY",
+        cycle: brand.cycle,
         value: brand.monthly / 100,
         nextDueDate: new Date().toISOString().slice(0, 10),
         externalReference: reference,

@@ -3,6 +3,7 @@ import type { Env } from "./identity";
 // Only the local development worker can serve drafts.
 export function localPreview(req: Request, env: Env) {
   return (
+    (!env.ENVIRONMENT || env.ENVIRONMENT === "local") &&
     env.COURSE_PREVIEW === "local" &&
     ["localhost", "127.0.0.1", "[::1]"].includes(new URL(req.url).hostname)
   );

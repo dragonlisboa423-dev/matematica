@@ -1,4 +1,4 @@
-import { brand } from "../src/config";
+import { offer as brand } from "./offer";
 export const trialSQL =
   "INSERT INTO trials(uid,product,started,ends) SELECT uid,?, ?, ? FROM users WHERE uid=? AND consent=1 AND suspended=0 AND role='STUDENT' AND revoked<? ON CONFLICT(uid,product) DO NOTHING";
 export const trialArgs = (uid: string, now: number, auth: number) => [
