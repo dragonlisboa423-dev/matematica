@@ -1,6 +1,12 @@
+import { publicTitles } from "../src/publicRoutes";
+import { overview } from "./metrics";
+import { management } from "./management";
+import { acceptWebhook, billing, enabled, reconcile, sweep } from "./payments";
+import { allowPublic, localPreview } from "./limits";
 import { course } from "./course";
 import { z } from "zod";
-import { brand, sections } from "../src/config";
+import { offer as brand } from "./offer";
+import { sections } from "../src/config";
 import { identify, type Env } from "./identity";
 import { can, owner, state, trialSQL, trialArgs } from "./access";
 const json = (value: unknown, status = 200) =>
@@ -57,7 +63,29 @@ const material = z.strictObject({
 });
 const product = brand.product;
 async function serve(req: Request, env: Env) {
+  const ownerUid = env.OWNER_UID || env.TRILHUME_OWNER_UID;
   const { pathname: path, searchParams: params, origin } = new URL(req.url);
+  if (path === "/sitemap.xml") {
+    if (req.method !== "GET") return invalid(405);
+    const site = new URL(env.APP_BASE_URL || origin);
+    if (site.origin !== origin || !["https:", "http:"].includes(site.protocol))
+      return invalid(404);
+    const root = site.origin.replaceAll("&", "&amp;");
+    return new Response(
+      '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+        Array.from(
+          publicTitles.keys(),
+          (route) => "<url><loc>" + root + "/" + route + "</loc></url>",
+        ).join("") +
+        "</urlset>",
+      {
+        headers: {
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cache-Control": "public, max-age=900",
+        },
+      },
+    );
+  }
   if (path === "/administracao" || path.startsWith("/administracao/")) {
     // Direct navigation never returns the panel or administrative data.
     if (!req.headers.has("Authorization")) {
@@ -81,12 +109,13 @@ async function serve(req: Request, env: Env) {
     if (
       !record ||
       record.suspended ||
-      !owner(who.uid, env.TRILHUME_OWNER_UID, who.mfa, who.auth, record.revoked)
+      !owner(who.uid, ownerUid, who.mfa, who.auth, record.revoked)
     )
       return invalid();
     return env.ASSETS.fetch(new Request(origin + "/"));
   }
   if (!path.startsWith("/api/")) return env.ASSETS.fetch(req);
+  if (path === "/api/webhooks/asaas") return acceptWebhook(req, env);
   const post = req.method === "POST";
   if (!post && req.method !== "GET") return invalid(405);
   if (
@@ -104,12 +133,64 @@ async function serve(req: Request, env: Env) {
     if (raw.length > 50000) throw new Error("413");
     return JSON.parse(raw);
   };
-  const courseRoute = path.startsWith("/api/course/") ? path.slice(12) : "";
+  const preview = localPreview(req, env);
+  const courseEnv = preview ? env : { ...env, COURSE_PREVIEW: undefined };
+  const topicPath = path.match(
+    /^\/api\/topics\/([1-36789]-\d+t\d+)(\/exercises)?$/,
+  );
+  if (topicPath) params.set("id", topicPath[1]);
+  const courseRoute =
+    path === "/api/catalog"
+      ? "catalog"
+      : path === "/api/attempts"
+        ? "editorial-answer"
+        : topicPath
+          ? topicPath[2]
+            ? "exercises"
+            : "editorial"
+          : path.startsWith("/api/course/")
+            ? path.slice(12)
+            : "";
+  const metadata = courseRoute === "index" || courseRoute === "catalog";
+  const publicPreview =
+    preview &&
+    [
+      "lesson",
+      "task",
+      "editorial",
+      "editorial-answer",
+      "asset",
+      "exercises",
+      "exam",
+    ].includes(courseRoute) &&
+    !req.headers.has("authorization");
   if (
-    courseRoute === "index" ||
-    (courseRoute === "task" && !req.headers.has("authorization"))
-  )
-    return course(env, courseRoute, post ? await read() : null);
+    metadata ||
+    publicPreview ||
+    path === "/api/library" ||
+    path === "/api/material" ||
+    !req.headers.has("authorization")
+  ) {
+    if (!(await allowPublic(req, env))) return invalid(429);
+  }
+  if (metadata || publicPreview) {
+    if (metadata && post) return invalid(405);
+    return course(
+      courseEnv,
+      courseRoute,
+      post ? await read() : null,
+      undefined,
+      false,
+      params,
+    );
+  }
+  if (path === "/api/contact" && !post)
+    return json({
+      email: z.email().safeParse(env.SUPPORT_EMAIL).success
+        ? env.SUPPORT_EMAIL
+        : null,
+    });
+  if (courseRoute && !req.headers.has("authorization")) return invalid(401);
   if (path === "/api/ai") return invalid(503);
   if (path === "/api/library")
     return json(
@@ -135,7 +216,14 @@ async function serve(req: Request, env: Env) {
       uid,
     ).first<number>("revoked");
     if (previous !== null && auth <= previous) return invalid(401);
-    if (uid === env.TRILHUME_OWNER_UID && !mfa) return invalid();
+    if (uid === ownerUid && !mfa) return invalid();
+    if (
+      await sql(
+        "SELECT 1 FROM billing_subscriptions WHERE uid=? AND status!='CANCELED'",
+        uid,
+      ).first()
+    )
+      return json({ error: "CANCEL_FIRST" }, 409);
     await env.DB.batch([
       sql("INSERT OR IGNORE INTO pending_deletions(uid) VALUES(?)", uid),
       sql("DELETE FROM rate_limits WHERE subject=?", uid),
@@ -158,7 +246,14 @@ async function serve(req: Request, env: Env) {
   }
   if (await sql("SELECT uid FROM pending_deletions WHERE uid=?", uid).first())
     return invalid();
-  if (post) {
+  if (
+    post ||
+    courseRoute ||
+    path.startsWith("/api/operations/") ||
+    path.startsWith("/api/billing/") ||
+    path === "/api/me/progress" ||
+    path === "/api/institution"
+  ) {
     const rate = await sql(
       "INSERT INTO rate_limits VALUES(?,?,1) ON CONFLICT(subject) DO UPDATE SET window=excluded.window,count=CASE WHEN window=excluded.window THEN count+1 ELSE 1 END RETURNING count",
       uid,
@@ -181,19 +276,48 @@ async function serve(req: Request, env: Env) {
   if (!user || auth <= user.revoked) return invalid(401);
   if (path === "/api/delete") return invalid(401);
   if (user.suspended) return invalid();
-  const admin = owner(uid, env.TRILHUME_OWNER_UID, mfa, auth, user.revoked);
-  if (courseRoute === "editor" && post && !fresh) return invalid(401);
-  if (courseRoute)
-    return course(
+  const admin = owner(uid, ownerUid, mfa, auth, user.revoked);
+  if (
+    path.startsWith("/api/operations/") ||
+    ["/api/referral", "/api/institution", "/api/me/progress"].includes(path)
+  )
+    return management(
       env,
+      path,
+      uid,
+      user.role,
+      !!user.consent,
+      admin,
+      fresh,
+      params,
+      post,
+      read,
+    );
+  if (path.startsWith("/api/billing/")) {
+    if (uid === ownerUid) return invalid();
+    const action = path.slice("/api/billing/".length);
+    if (!user.consent || user.role !== "STUDENT" || admin) return invalid();
+    if (post && !fresh) return invalid(401);
+    if (env.APP_BASE_URL && new URL(env.APP_BASE_URL).origin !== origin)
+      return invalid();
+    return billing(env, uid, action, post, post ? await read() : undefined);
+  }
+  if (courseRoute === "editor" || courseRoute === "stats") {
+    if (!admin) return invalid();
+    if (post && !fresh) return invalid(401);
+    return course(
+      courseEnv,
       courseRoute,
       post ? await read() : null,
       uid,
-      admin,
+      true,
       params,
     );
+  }
   if (path.startsWith("/api/admin/")) {
     const page = path.slice(11);
+    if (!brand.institutions && ["instituicoes", "afiliados"].includes(page))
+      return invalid(404);
     if (!can("admin", "", admin, "") || !sections.includes(page))
       return invalid();
     if (post) {
@@ -369,7 +493,8 @@ async function serve(req: Request, env: Env) {
       });
     const queries: Record<string, string> = {
       "testes-gratuitos": "SELECT * FROM trials",
-      assinaturas: "SELECT * FROM entitlements",
+      assinaturas:
+        "SELECT c.status,c.created,c.amount centavos,c.canceled,p.status pagamento,p.starts,p.ends FROM contracts c LEFT JOIN billing_payments p ON p.subscription=c.provider ORDER BY c.created DESC",
       auditoria: "SELECT * FROM audit ORDER BY id DESC",
       seguranca: "SELECT * FROM security_events",
       instituicoes: "SELECT * FROM institutions",
@@ -384,14 +509,7 @@ async function serve(req: Request, env: Env) {
         from,
         to,
       ),
-      conversao: await sql(
-        "SELECT 100.0*avg(EXISTS(SELECT 1 FROM entitlements e WHERE e.uid=t.uid AND e.kind='subscription' AND state IN ('ACTIVE','CANCELED'))) percentual FROM trials t WHERE started BETWEEN ? AND ?",
-        from,
-        to,
-      ).first(),
-      cancelamento: await sql(
-        "SELECT 100.0*avg(state='CANCELED') percentual FROM entitlements WHERE kind='subscription'",
-      ).first(),
+      lancamento: await overview(env, now, from, to),
       usuarios: await sql(
         "SELECT count(*) total,count(*) FILTER(WHERE created BETWEEN ? AND ?) cadastros,count(*) FILTER(WHERE seen BETWEEN ? AND ?) ativos FROM users",
         from,
@@ -449,6 +567,16 @@ async function serve(req: Request, env: Env) {
       product,
     ).all<{ state: string; until: number }>()
   ).results;
+  if (enabled(env)) {
+    const paid = await sql(
+      "SELECT max(ends) until FROM entitlement_ledger WHERE uid=? AND product=? AND active=1 AND starts<=? AND ends>?",
+      uid,
+      product,
+      now,
+      now,
+    ).first<number>("until");
+    if (paid) rights.push({ state: "ACTIVE", until: paid });
+  }
   if (post && path === "/api/trial") {
     if (
       !user.profile ||
@@ -466,8 +594,26 @@ async function serve(req: Request, env: Env) {
     product,
   ).first<number>("ends");
   const level = state(Math.floor(Date.now() / 1000), ends, rights);
+  const entitled =
+    admin || (!!user.consent && can("course", level, false, "PREMIUM"));
+  if (path === "/api/me/entitlement")
+    return json({ level, ends, entitled, product, now });
+  if (courseRoute) {
+    if (!preview && !entitled && !(courseRoute === "records" && !post))
+      return invalid();
+    return course(
+      courseEnv,
+      courseRoute,
+      post ? await read() : null,
+      uid,
+      admin,
+      params,
+      entitled || preview,
+    );
+  }
   if (item)
-    return can("lesson", level, admin, String(item.access))
+    return (item.access === "FREE" || entitled) &&
+      can("lesson", level, admin, String(item.access))
       ? json(item)
       : invalid();
   if (path === "/api/activity" && post) {
@@ -511,9 +657,23 @@ async function serve(req: Request, env: Env) {
   return invalid(404);
 }
 export default {
-  async fetch(req: Request, env: Env) {
+  async scheduled(_controller: ScheduledController, env: Env) {
+    await sweep(env);
+  },
+  async fetch(req: Request, env: Env, ctx?: ExecutionContext) {
     try {
-      return await serve(req, env);
+      const response = await serve(req, env);
+      if (
+        ctx &&
+        new URL(req.url).pathname === "/api/webhooks/asaas" &&
+        response.ok
+      )
+        ctx.waitUntil(reconcile(env));
+      if (!new URL(req.url).pathname.startsWith("/api/")) return response;
+      const wrapped = new Response(response.body, response);
+      wrapped.headers.set("X-Request-ID", crypto.randomUUID());
+      wrapped.headers.set("Cache-Control", "private, no-store");
+      return wrapped;
     } catch (e) {
       const status =
         e instanceof z.ZodError || e instanceof SyntaxError

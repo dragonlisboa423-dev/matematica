@@ -1,0 +1,2174 @@
+[
+  {
+    "id": "6-1t1",
+    "module": "6-1",
+    "url": "/curso/6-1?topico=1",
+    "title": "História dos sistemas de numeração"
+  },
+  {
+    "id": "6-1t2",
+    "module": "6-1",
+    "url": "/curso/6-1?topico=2",
+    "title": "Sistema de numeração decimal"
+  },
+  {
+    "id": "6-1t3",
+    "module": "6-1",
+    "url": "/curso/6-1?topico=3",
+    "title": "Ordens e classes"
+  },
+  {
+    "id": "6-1t4",
+    "module": "6-1",
+    "url": "/curso/6-1?topico=4",
+    "title": "Valor posicional"
+  },
+  {
+    "id": "6-1t5",
+    "module": "6-1",
+    "url": "/curso/6-1?topico=5",
+    "title": "Números naturais"
+  },
+  {
+    "id": "6-1t6",
+    "module": "6-1",
+    "url": "/curso/6-1?topico=6",
+    "title": "Comparação e ordenação"
+  },
+  {
+    "id": "6-1t7",
+    "module": "6-1",
+    "url": "/curso/6-1?topico=7",
+    "title": "Reta numérica"
+  },
+  {
+    "id": "6-2t1",
+    "module": "6-2",
+    "url": "/curso/6-2?topico=1",
+    "title": "Adição"
+  },
+  {
+    "id": "6-2t2",
+    "module": "6-2",
+    "url": "/curso/6-2?topico=2",
+    "title": "Subtração"
+  },
+  {
+    "id": "6-2t3",
+    "module": "6-2",
+    "url": "/curso/6-2?topico=3",
+    "title": "Multiplicação"
+  },
+  {
+    "id": "6-2t4",
+    "module": "6-2",
+    "url": "/curso/6-2?topico=4",
+    "title": "Divisão"
+  },
+  {
+    "id": "6-2t5",
+    "module": "6-2",
+    "url": "/curso/6-2?topico=5",
+    "title": "Propriedades das operações"
+  },
+  {
+    "id": "6-2t6",
+    "module": "6-2",
+    "url": "/curso/6-2?topico=6",
+    "title": "Expressões numéricas"
+  },
+  {
+    "id": "6-3t1",
+    "module": "6-3",
+    "url": "/curso/6-3?topico=1",
+    "title": "Potenciação"
+  },
+  {
+    "id": "6-3t2",
+    "module": "6-3",
+    "url": "/curso/6-3?topico=2",
+    "title": "Introdução à radiciação"
+  },
+  {
+    "id": "6-3t3",
+    "module": "6-3",
+    "url": "/curso/6-3?topico=3",
+    "title": "Estimativas e arredondamentos"
+  },
+  {
+    "id": "6-4t1",
+    "module": "6-4",
+    "url": "/curso/6-4?topico=1",
+    "title": "Múltiplos e divisores"
+  },
+  {
+    "id": "6-4t2",
+    "module": "6-4",
+    "url": "/curso/6-4?topico=2",
+    "title": "Critérios de divisibilidade"
+  },
+  {
+    "id": "6-4t3",
+    "module": "6-4",
+    "url": "/curso/6-4?topico=3",
+    "title": "Números primos e compostos"
+  },
+  {
+    "id": "6-4t4",
+    "module": "6-4",
+    "url": "/curso/6-4?topico=4",
+    "title": "Decomposição em fatores primos"
+  },
+  {
+    "id": "6-4t5",
+    "module": "6-4",
+    "url": "/curso/6-4?topico=5",
+    "title": "Introdução ao MMC e MDC"
+  },
+  {
+    "id": "6-5t1",
+    "module": "6-5",
+    "url": "/curso/6-5?topico=1",
+    "title": "Conceito de fração"
+  },
+  {
+    "id": "6-5t2",
+    "module": "6-5",
+    "url": "/curso/6-5?topico=2",
+    "title": "Representações gráficas"
+  },
+  {
+    "id": "6-5t3",
+    "module": "6-5",
+    "url": "/curso/6-5?topico=3",
+    "title": "Frações próprias e impróprias"
+  },
+  {
+    "id": "6-5t4",
+    "module": "6-5",
+    "url": "/curso/6-5?topico=4",
+    "title": "Números mistos"
+  },
+  {
+    "id": "6-5t5",
+    "module": "6-5",
+    "url": "/curso/6-5?topico=5",
+    "title": "Frações equivalentes"
+  },
+  {
+    "id": "6-5t6",
+    "module": "6-5",
+    "url": "/curso/6-5?topico=6",
+    "title": "Simplificação"
+  },
+  {
+    "id": "6-5t7",
+    "module": "6-5",
+    "url": "/curso/6-5?topico=7",
+    "title": "Comparação"
+  },
+  {
+    "id": "6-6t1",
+    "module": "6-6",
+    "url": "/curso/6-6?topico=1",
+    "title": "Operações com frações"
+  },
+  {
+    "id": "6-6t2",
+    "module": "6-6",
+    "url": "/curso/6-6?topico=2",
+    "title": "Números decimais"
+  },
+  {
+    "id": "6-6t3",
+    "module": "6-6",
+    "url": "/curso/6-6?topico=3",
+    "title": "Conversão entre frações e decimais"
+  },
+  {
+    "id": "6-6t4",
+    "module": "6-6",
+    "url": "/curso/6-6?topico=4",
+    "title": "Operações com números decimais"
+  },
+  {
+    "id": "6-6t5",
+    "module": "6-6",
+    "url": "/curso/6-6?topico=5",
+    "title": "Porcentagens básicas"
+  },
+  {
+    "id": "6-7t1",
+    "module": "6-7",
+    "url": "/curso/6-7?topico=1",
+    "title": "Regularidades"
+  },
+  {
+    "id": "6-7t2",
+    "module": "6-7",
+    "url": "/curso/6-7?topico=2",
+    "title": "Sequências numéricas"
+  },
+  {
+    "id": "6-7t3",
+    "module": "6-7",
+    "url": "/curso/6-7?topico=3",
+    "title": "Igualdade matemática"
+  },
+  {
+    "id": "6-7t4",
+    "module": "6-7",
+    "url": "/curso/6-7?topico=4",
+    "title": "Propriedades da igualdade"
+  },
+  {
+    "id": "6-7t5",
+    "module": "6-7",
+    "url": "/curso/6-7?topico=5",
+    "title": "Valores desconhecidos"
+  },
+  {
+    "id": "6-7t6",
+    "module": "6-7",
+    "url": "/curso/6-7?topico=6",
+    "title": "Partilha em partes desiguais"
+  },
+  {
+    "id": "6-8t1",
+    "module": "6-8",
+    "url": "/curso/6-8?topico=1",
+    "title": "Ponto, reta e plano"
+  },
+  {
+    "id": "6-8t2",
+    "module": "6-8",
+    "url": "/curso/6-8?topico=2",
+    "title": "Segmentos e semirretas"
+  },
+  {
+    "id": "6-8t3",
+    "module": "6-8",
+    "url": "/curso/6-8?topico=3",
+    "title": "Retas paralelas e perpendiculares"
+  },
+  {
+    "id": "6-8t4",
+    "module": "6-8",
+    "url": "/curso/6-8?topico=4",
+    "title": "Ângulos"
+  },
+  {
+    "id": "6-8t5",
+    "module": "6-8",
+    "url": "/curso/6-8?topico=5",
+    "title": "Polígonos"
+  },
+  {
+    "id": "6-8t6",
+    "module": "6-8",
+    "url": "/curso/6-8?topico=6",
+    "title": "Triângulos"
+  },
+  {
+    "id": "6-8t7",
+    "module": "6-8",
+    "url": "/curso/6-8?topico=7",
+    "title": "Quadriláteros"
+  },
+  {
+    "id": "6-9t1",
+    "module": "6-9",
+    "url": "/curso/6-9?topico=1",
+    "title": "Sólidos geométricos"
+  },
+  {
+    "id": "6-9t2",
+    "module": "6-9",
+    "url": "/curso/6-9?topico=2",
+    "title": "Prismas e pirâmides"
+  },
+  {
+    "id": "6-9t3",
+    "module": "6-9",
+    "url": "/curso/6-9?topico=3",
+    "title": "Planificações"
+  },
+  {
+    "id": "6-9t4",
+    "module": "6-9",
+    "url": "/curso/6-9?topico=4",
+    "title": "Ampliação e redução"
+  },
+  {
+    "id": "6-9t5",
+    "module": "6-9",
+    "url": "/curso/6-9?topico=5",
+    "title": "Plano cartesiano introdutório"
+  },
+  {
+    "id": "6-10t1",
+    "module": "6-10",
+    "url": "/curso/6-10?topico=1",
+    "title": "Comprimento"
+  },
+  {
+    "id": "6-10t2",
+    "module": "6-10",
+    "url": "/curso/6-10?topico=2",
+    "title": "Massa"
+  },
+  {
+    "id": "6-10t3",
+    "module": "6-10",
+    "url": "/curso/6-10?topico=3",
+    "title": "Tempo"
+  },
+  {
+    "id": "6-10t4",
+    "module": "6-10",
+    "url": "/curso/6-10?topico=4",
+    "title": "Temperatura"
+  },
+  {
+    "id": "6-10t5",
+    "module": "6-10",
+    "url": "/curso/6-10?topico=5",
+    "title": "Capacidade"
+  },
+  {
+    "id": "6-10t6",
+    "module": "6-10",
+    "url": "/curso/6-10?topico=6",
+    "title": "Superfície"
+  },
+  {
+    "id": "6-10t7",
+    "module": "6-10",
+    "url": "/curso/6-10?topico=7",
+    "title": "Volume"
+  },
+  {
+    "id": "6-10t8",
+    "module": "6-10",
+    "url": "/curso/6-10?topico=8",
+    "title": "Conversões de unidades"
+  },
+  {
+    "id": "6-11t1",
+    "module": "6-11",
+    "url": "/curso/6-11?topico=1",
+    "title": "Perímetro"
+  },
+  {
+    "id": "6-11t2",
+    "module": "6-11",
+    "url": "/curso/6-11?topico=2",
+    "title": "Área de figuras planas básicas"
+  },
+  {
+    "id": "6-12t1",
+    "module": "6-12",
+    "url": "/curso/6-12?topico=1",
+    "title": "Possibilidades"
+  },
+  {
+    "id": "6-12t2",
+    "module": "6-12",
+    "url": "/curso/6-12?topico=2",
+    "title": "Eventos aleatórios"
+  },
+  {
+    "id": "6-12t3",
+    "module": "6-12",
+    "url": "/curso/6-12?topico=3",
+    "title": "Probabilidade simples"
+  },
+  {
+    "id": "6-13t1",
+    "module": "6-13",
+    "url": "/curso/6-13?topico=1",
+    "title": "Tabelas"
+  },
+  {
+    "id": "6-13t2",
+    "module": "6-13",
+    "url": "/curso/6-13?topico=2",
+    "title": "Gráficos"
+  },
+  {
+    "id": "6-13t3",
+    "module": "6-13",
+    "url": "/curso/6-13?topico=3",
+    "title": "Coleta e organização de dados"
+  },
+  {
+    "id": "6-13t4",
+    "module": "6-13",
+    "url": "/curso/6-13?topico=4",
+    "title": "Pesquisas estatísticas introdutórias"
+  },
+  {
+    "id": "7-1t1",
+    "module": "7-1",
+    "url": "/curso/7-1?topico=1",
+    "title": "Revisão e aprofundamento de MMC e MDC"
+  },
+  {
+    "id": "7-1t2",
+    "module": "7-1",
+    "url": "/curso/7-1?topico=2",
+    "title": "Números inteiros"
+  },
+  {
+    "id": "7-1t3",
+    "module": "7-1",
+    "url": "/curso/7-1?topico=3",
+    "title": "Números negativos"
+  },
+  {
+    "id": "7-1t4",
+    "module": "7-1",
+    "url": "/curso/7-1?topico=4",
+    "title": "Módulo e números opostos"
+  },
+  {
+    "id": "7-1t5",
+    "module": "7-1",
+    "url": "/curso/7-1?topico=5",
+    "title": "Operações com inteiros"
+  },
+  {
+    "id": "7-2t1",
+    "module": "7-2",
+    "url": "/curso/7-2?topico=1",
+    "title": "Números racionais"
+  },
+  {
+    "id": "7-2t2",
+    "module": "7-2",
+    "url": "/curso/7-2?topico=2",
+    "title": "Operações com números racionais"
+  },
+  {
+    "id": "7-2t3",
+    "module": "7-2",
+    "url": "/curso/7-2?topico=3",
+    "title": "Potenciação"
+  },
+  {
+    "id": "7-2t4",
+    "module": "7-2",
+    "url": "/curso/7-2?topico=4",
+    "title": "Radiciação"
+  },
+  {
+    "id": "7-3t1",
+    "module": "7-3",
+    "url": "/curso/7-3?topico=1",
+    "title": "Razões e proporções"
+  },
+  {
+    "id": "7-3t2",
+    "module": "7-3",
+    "url": "/curso/7-3?topico=2",
+    "title": "Grandezas diretamente proporcionais"
+  },
+  {
+    "id": "7-3t3",
+    "module": "7-3",
+    "url": "/curso/7-3?topico=3",
+    "title": "Grandezas inversamente proporcionais"
+  },
+  {
+    "id": "7-3t4",
+    "module": "7-3",
+    "url": "/curso/7-3?topico=4",
+    "title": "Regra de três simples"
+  },
+  {
+    "id": "7-4t1",
+    "module": "7-4",
+    "url": "/curso/7-4?topico=1",
+    "title": "Porcentagens"
+  },
+  {
+    "id": "7-4t2",
+    "module": "7-4",
+    "url": "/curso/7-4?topico=2",
+    "title": "Acréscimos e descontos"
+  },
+  {
+    "id": "7-4t3",
+    "module": "7-4",
+    "url": "/curso/7-4?topico=3",
+    "title": "Educação financeira introdutória"
+  },
+  {
+    "id": "7-5t1",
+    "module": "7-5",
+    "url": "/curso/7-5?topico=1",
+    "title": "Linguagem algébrica"
+  },
+  {
+    "id": "7-5t2",
+    "module": "7-5",
+    "url": "/curso/7-5?topico=2",
+    "title": "Variáveis e incógnitas"
+  },
+  {
+    "id": "7-5t3",
+    "module": "7-5",
+    "url": "/curso/7-5?topico=3",
+    "title": "Expressões algébricas"
+  },
+  {
+    "id": "7-5t4",
+    "module": "7-5",
+    "url": "/curso/7-5?topico=4",
+    "title": "Valor numérico"
+  },
+  {
+    "id": "7-5t5",
+    "module": "7-5",
+    "url": "/curso/7-5?topico=5",
+    "title": "Equações do primeiro grau"
+  },
+  {
+    "id": "7-5t6",
+    "module": "7-5",
+    "url": "/curso/7-5?topico=6",
+    "title": "Problemas envolvendo equações"
+  },
+  {
+    "id": "7-5t7",
+    "module": "7-5",
+    "url": "/curso/7-5?topico=7",
+    "title": "Sequências e regularidades"
+  },
+  {
+    "id": "7-6t1",
+    "module": "7-6",
+    "url": "/curso/7-6?topico=1",
+    "title": "Plano cartesiano"
+  },
+  {
+    "id": "7-6t2",
+    "module": "7-6",
+    "url": "/curso/7-6?topico=2",
+    "title": "Transformações geométricas"
+  },
+  {
+    "id": "7-6t3",
+    "module": "7-6",
+    "url": "/curso/7-6?topico=3",
+    "title": "Simetria"
+  },
+  {
+    "id": "7-6t4",
+    "module": "7-6",
+    "url": "/curso/7-6?topico=4",
+    "title": "Rotação"
+  },
+  {
+    "id": "7-6t5",
+    "module": "7-6",
+    "url": "/curso/7-6?topico=5",
+    "title": "Translação"
+  },
+  {
+    "id": "7-6t6",
+    "module": "7-6",
+    "url": "/curso/7-6?topico=6",
+    "title": "Reflexão"
+  },
+  {
+    "id": "7-7t1",
+    "module": "7-7",
+    "url": "/curso/7-7?topico=1",
+    "title": "Circunferência e círculo"
+  },
+  {
+    "id": "7-7t2",
+    "module": "7-7",
+    "url": "/curso/7-7?topico=2",
+    "title": "Número pi"
+  },
+  {
+    "id": "7-7t3",
+    "module": "7-7",
+    "url": "/curso/7-7?topico=3",
+    "title": "Comprimento da circunferência"
+  },
+  {
+    "id": "7-8t1",
+    "module": "7-8",
+    "url": "/curso/7-8?topico=1",
+    "title": "Ângulos formados por retas paralelas e transversais"
+  },
+  {
+    "id": "7-8t2",
+    "module": "7-8",
+    "url": "/curso/7-8?topico=2",
+    "title": "Construção e classificação de triângulos"
+  },
+  {
+    "id": "7-8t3",
+    "module": "7-8",
+    "url": "/curso/7-8?topico=3",
+    "title": "Condição de existência dos triângulos"
+  },
+  {
+    "id": "7-8t4",
+    "module": "7-8",
+    "url": "/curso/7-8?topico=4",
+    "title": "Soma dos ângulos internos"
+  },
+  {
+    "id": "7-8t5",
+    "module": "7-8",
+    "url": "/curso/7-8?topico=5",
+    "title": "Polígonos regulares"
+  },
+  {
+    "id": "7-9t1",
+    "module": "7-9",
+    "url": "/curso/7-9?topico=1",
+    "title": "Áreas de figuras planas"
+  },
+  {
+    "id": "7-9t2",
+    "module": "7-9",
+    "url": "/curso/7-9?topico=2",
+    "title": "Volume de blocos retangulares"
+  },
+  {
+    "id": "7-10t1",
+    "module": "7-10",
+    "url": "/curso/7-10?topico=1",
+    "title": "Probabilidade experimental"
+  },
+  {
+    "id": "7-10t2",
+    "module": "7-10",
+    "url": "/curso/7-10?topico=2",
+    "title": "Média aritmética"
+  },
+  {
+    "id": "7-10t3",
+    "module": "7-10",
+    "url": "/curso/7-10?topico=3",
+    "title": "Amplitude"
+  },
+  {
+    "id": "7-10t4",
+    "module": "7-10",
+    "url": "/curso/7-10?topico=4",
+    "title": "Gráficos de setores"
+  },
+  {
+    "id": "7-10t5",
+    "module": "7-10",
+    "url": "/curso/7-10?topico=5",
+    "title": "Pesquisas amostrais e censitárias"
+  },
+  {
+    "id": "8-1t1",
+    "module": "8-1",
+    "url": "/curso/8-1?topico=1",
+    "title": "Conjuntos numéricos"
+  },
+  {
+    "id": "8-1t2",
+    "module": "8-1",
+    "url": "/curso/8-1?topico=2",
+    "title": "Dízimas periódicas"
+  },
+  {
+    "id": "8-1t3",
+    "module": "8-1",
+    "url": "/curso/8-1?topico=3",
+    "title": "Fração geratriz"
+  },
+  {
+    "id": "8-2t1",
+    "module": "8-2",
+    "url": "/curso/8-2?topico=1",
+    "title": "Potências com expoentes inteiros"
+  },
+  {
+    "id": "8-2t2",
+    "module": "8-2",
+    "url": "/curso/8-2?topico=2",
+    "title": "Notação científica"
+  },
+  {
+    "id": "8-2t3",
+    "module": "8-2",
+    "url": "/curso/8-2?topico=3",
+    "title": "Propriedades das potências"
+  },
+  {
+    "id": "8-2t4",
+    "module": "8-2",
+    "url": "/curso/8-2?topico=4",
+    "title": "Radiciação"
+  },
+  {
+    "id": "8-2t5",
+    "module": "8-2",
+    "url": "/curso/8-2?topico=5",
+    "title": "Introdução aos números irracionais"
+  },
+  {
+    "id": "8-3t1",
+    "module": "8-3",
+    "url": "/curso/8-3?topico=1",
+    "title": "Porcentagens sucessivas"
+  },
+  {
+    "id": "8-3t2",
+    "module": "8-3",
+    "url": "/curso/8-3?topico=2",
+    "title": "Princípio multiplicativo"
+  },
+  {
+    "id": "8-4t1",
+    "module": "8-4",
+    "url": "/curso/8-4?topico=1",
+    "title": "Expressões algébricas"
+  },
+  {
+    "id": "8-4t2",
+    "module": "8-4",
+    "url": "/curso/8-4?topico=2",
+    "title": "Monômios"
+  },
+  {
+    "id": "8-4t3",
+    "module": "8-4",
+    "url": "/curso/8-4?topico=3",
+    "title": "Polinômios"
+  },
+  {
+    "id": "8-4t4",
+    "module": "8-4",
+    "url": "/curso/8-4?topico=4",
+    "title": "Operações com polinômios"
+  },
+  {
+    "id": "8-4t5",
+    "module": "8-4",
+    "url": "/curso/8-4?topico=5",
+    "title": "Produtos notáveis"
+  },
+  {
+    "id": "8-4t6",
+    "module": "8-4",
+    "url": "/curso/8-4?topico=6",
+    "title": "Fatoração introdutória"
+  },
+  {
+    "id": "8-5t1",
+    "module": "8-5",
+    "url": "/curso/8-5?topico=1",
+    "title": "Equações do primeiro grau"
+  },
+  {
+    "id": "8-5t2",
+    "module": "8-5",
+    "url": "/curso/8-5?topico=2",
+    "title": "Equações lineares com duas incógnitas"
+  },
+  {
+    "id": "8-5t3",
+    "module": "8-5",
+    "url": "/curso/8-5?topico=3",
+    "title": "Sistemas de equações do primeiro grau"
+  },
+  {
+    "id": "8-5t4",
+    "module": "8-5",
+    "url": "/curso/8-5?topico=4",
+    "title": "Métodos de substituição e adição"
+  },
+  {
+    "id": "8-5t5",
+    "module": "8-5",
+    "url": "/curso/8-5?topico=5",
+    "title": "Representação gráfica de sistemas"
+  },
+  {
+    "id": "8-5t6",
+    "module": "8-5",
+    "url": "/curso/8-5?topico=6",
+    "title": "Equações do segundo grau incompletas"
+  },
+  {
+    "id": "8-6t1",
+    "module": "8-6",
+    "url": "/curso/8-6?topico=1",
+    "title": "Sequências recursivas e não recursivas"
+  },
+  {
+    "id": "8-6t2",
+    "module": "8-6",
+    "url": "/curso/8-6?topico=2",
+    "title": "Proporcionalidade"
+  },
+  {
+    "id": "8-6t3",
+    "module": "8-6",
+    "url": "/curso/8-6?topico=3",
+    "title": "Regra de três composta"
+  },
+  {
+    "id": "8-6t4",
+    "module": "8-6",
+    "url": "/curso/8-6?topico=4",
+    "title": "Grandezas não proporcionais"
+  },
+  {
+    "id": "8-7t1",
+    "module": "8-7",
+    "url": "/curso/8-7?topico=1",
+    "title": "Congruência de triângulos"
+  },
+  {
+    "id": "8-7t2",
+    "module": "8-7",
+    "url": "/curso/8-7?topico=2",
+    "title": "Propriedades dos quadriláteros"
+  },
+  {
+    "id": "8-7t3",
+    "module": "8-7",
+    "url": "/curso/8-7?topico=3",
+    "title": "Mediatriz"
+  },
+  {
+    "id": "8-7t4",
+    "module": "8-7",
+    "url": "/curso/8-7?topico=4",
+    "title": "Bissetriz"
+  },
+  {
+    "id": "8-7t5",
+    "module": "8-7",
+    "url": "/curso/8-7?topico=5",
+    "title": "Construções geométricas"
+  },
+  {
+    "id": "8-7t6",
+    "module": "8-7",
+    "url": "/curso/8-7?topico=6",
+    "title": "Transformações geométricas"
+  },
+  {
+    "id": "8-8t1",
+    "module": "8-8",
+    "url": "/curso/8-8?topico=1",
+    "title": "Áreas de figuras planas"
+  },
+  {
+    "id": "8-8t2",
+    "module": "8-8",
+    "url": "/curso/8-8?topico=2",
+    "title": "Área do círculo"
+  },
+  {
+    "id": "8-8t3",
+    "module": "8-8",
+    "url": "/curso/8-8?topico=3",
+    "title": "Volume de prismas retangulares"
+  },
+  {
+    "id": "8-8t4",
+    "module": "8-8",
+    "url": "/curso/8-8?topico=4",
+    "title": "Capacidade e volume"
+  },
+  {
+    "id": "8-9t1",
+    "module": "8-9",
+    "url": "/curso/8-9?topico=1",
+    "title": "Espaço amostral"
+  },
+  {
+    "id": "8-9t2",
+    "module": "8-9",
+    "url": "/curso/8-9?topico=2",
+    "title": "Probabilidade"
+  },
+  {
+    "id": "8-9t3",
+    "module": "8-9",
+    "url": "/curso/8-9?topico=3",
+    "title": "Média, moda e mediana"
+  },
+  {
+    "id": "8-9t4",
+    "module": "8-9",
+    "url": "/curso/8-9?topico=4",
+    "title": "Frequência absoluta e relativa"
+  },
+  {
+    "id": "8-9t5",
+    "module": "8-9",
+    "url": "/curso/8-9?topico=5",
+    "title": "Distribuição de frequências"
+  },
+  {
+    "id": "8-9t6",
+    "module": "8-9",
+    "url": "/curso/8-9?topico=6",
+    "title": "Amostragem"
+  },
+  {
+    "id": "8-9t7",
+    "module": "8-9",
+    "url": "/curso/8-9?topico=7",
+    "title": "Interpretação crítica de gráficos"
+  },
+  {
+    "id": "9-1t1",
+    "module": "9-1",
+    "url": "/curso/9-1?topico=1",
+    "title": "Números reais"
+  },
+  {
+    "id": "9-1t2",
+    "module": "9-1",
+    "url": "/curso/9-1?topico=2",
+    "title": "Números irracionais"
+  },
+  {
+    "id": "9-1t3",
+    "module": "9-1",
+    "url": "/curso/9-1?topico=3",
+    "title": "Intervalos numéricos"
+  },
+  {
+    "id": "9-1t4",
+    "module": "9-1",
+    "url": "/curso/9-1?topico=4",
+    "title": "Potências com expoentes fracionários"
+  },
+  {
+    "id": "9-1t5",
+    "module": "9-1",
+    "url": "/curso/9-1?topico=5",
+    "title": "Radicais"
+  },
+  {
+    "id": "9-1t6",
+    "module": "9-1",
+    "url": "/curso/9-1?topico=6",
+    "title": "Operações com radicais"
+  },
+  {
+    "id": "9-1t7",
+    "module": "9-1",
+    "url": "/curso/9-1?topico=7",
+    "title": "Racionalização"
+  },
+  {
+    "id": "9-1t8",
+    "module": "9-1",
+    "url": "/curso/9-1?topico=8",
+    "title": "Notação científica"
+  },
+  {
+    "id": "9-1t9",
+    "module": "9-1",
+    "url": "/curso/9-1?topico=9",
+    "title": "Ordem de grandeza"
+  },
+  {
+    "id": "9-2t1",
+    "module": "9-2",
+    "url": "/curso/9-2?topico=1",
+    "title": "Porcentagens sucessivas"
+  },
+  {
+    "id": "9-2t2",
+    "module": "9-2",
+    "url": "/curso/9-2?topico=2",
+    "title": "Juros simples"
+  },
+  {
+    "id": "9-2t3",
+    "module": "9-2",
+    "url": "/curso/9-2?topico=3",
+    "title": "Introdução aos juros compostos"
+  },
+  {
+    "id": "9-3t1",
+    "module": "9-3",
+    "url": "/curso/9-3?topico=1",
+    "title": "Produtos notáveis"
+  },
+  {
+    "id": "9-3t2",
+    "module": "9-3",
+    "url": "/curso/9-3?topico=2",
+    "title": "Fatoração algébrica"
+  },
+  {
+    "id": "9-3t3",
+    "module": "9-3",
+    "url": "/curso/9-3?topico=3",
+    "title": "Frações algébricas"
+  },
+  {
+    "id": "9-4t1",
+    "module": "9-4",
+    "url": "/curso/9-4?topico=1",
+    "title": "Equações do segundo grau"
+  },
+  {
+    "id": "9-4t2",
+    "module": "9-4",
+    "url": "/curso/9-4?topico=2",
+    "title": "Fórmula de Bhaskara"
+  },
+  {
+    "id": "9-4t3",
+    "module": "9-4",
+    "url": "/curso/9-4?topico=3",
+    "title": "Discriminante"
+  },
+  {
+    "id": "9-4t4",
+    "module": "9-4",
+    "url": "/curso/9-4?topico=4",
+    "title": "Soma e produto das raízes"
+  },
+  {
+    "id": "9-4t5",
+    "module": "9-4",
+    "url": "/curso/9-4?topico=5",
+    "title": "Equações biquadradas como aprofundamento"
+  },
+  {
+    "id": "9-5t1",
+    "module": "9-5",
+    "url": "/curso/9-5?topico=1",
+    "title": "Introdução às funções"
+  },
+  {
+    "id": "9-5t2",
+    "module": "9-5",
+    "url": "/curso/9-5?topico=2",
+    "title": "Função afim"
+  },
+  {
+    "id": "9-5t3",
+    "module": "9-5",
+    "url": "/curso/9-5?topico=3",
+    "title": "Introdução à função quadrática"
+  },
+  {
+    "id": "9-5t4",
+    "module": "9-5",
+    "url": "/curso/9-5?topico=4",
+    "title": "Interpretação de gráficos"
+  },
+  {
+    "id": "9-6t1",
+    "module": "9-6",
+    "url": "/curso/9-6?topico=1",
+    "title": "Razão entre grandezas diferentes"
+  },
+  {
+    "id": "9-6t2",
+    "module": "9-6",
+    "url": "/curso/9-6?topico=2",
+    "title": "Escalas"
+  },
+  {
+    "id": "9-6t3",
+    "module": "9-6",
+    "url": "/curso/9-6?topico=3",
+    "title": "Velocidade média"
+  },
+  {
+    "id": "9-6t4",
+    "module": "9-6",
+    "url": "/curso/9-6?topico=4",
+    "title": "Densidade"
+  },
+  {
+    "id": "9-7t1",
+    "module": "9-7",
+    "url": "/curso/9-7?topico=1",
+    "title": "Teorema de Tales"
+  },
+  {
+    "id": "9-7t2",
+    "module": "9-7",
+    "url": "/curso/9-7?topico=2",
+    "title": "Semelhança de triângulos"
+  },
+  {
+    "id": "9-7t3",
+    "module": "9-7",
+    "url": "/curso/9-7?topico=3",
+    "title": "Teorema de Pitágoras"
+  },
+  {
+    "id": "9-7t4",
+    "module": "9-7",
+    "url": "/curso/9-7?topico=4",
+    "title": "Relações métricas no triângulo retângulo"
+  },
+  {
+    "id": "9-8t1",
+    "module": "9-8",
+    "url": "/curso/9-8?topico=1",
+    "title": "Introdução à trigonometria"
+  },
+  {
+    "id": "9-8t2",
+    "module": "9-8",
+    "url": "/curso/9-8?topico=2",
+    "title": "Seno, cosseno e tangente"
+  },
+  {
+    "id": "9-8t3",
+    "module": "9-8",
+    "url": "/curso/9-8?topico=3",
+    "title": "Ângulos notáveis"
+  },
+  {
+    "id": "9-8t4",
+    "module": "9-8",
+    "url": "/curso/9-8?topico=4",
+    "title": "Relações na circunferência"
+  },
+  {
+    "id": "9-8t5",
+    "module": "9-8",
+    "url": "/curso/9-8?topico=5",
+    "title": "Polígonos regulares"
+  },
+  {
+    "id": "9-9t1",
+    "module": "9-9",
+    "url": "/curso/9-9?topico=1",
+    "title": "Distância entre pontos"
+  },
+  {
+    "id": "9-9t2",
+    "module": "9-9",
+    "url": "/curso/9-9?topico=2",
+    "title": "Ponto médio"
+  },
+  {
+    "id": "9-9t3",
+    "module": "9-9",
+    "url": "/curso/9-9?topico=3",
+    "title": "Vistas ortogonais"
+  },
+  {
+    "id": "9-9t4",
+    "module": "9-9",
+    "url": "/curso/9-9?topico=4",
+    "title": "Volume de prismas e cilindros"
+  },
+  {
+    "id": "9-10t1",
+    "module": "9-10",
+    "url": "/curso/9-10?topico=1",
+    "title": "Probabilidade de eventos dependentes e independentes"
+  },
+  {
+    "id": "9-10t2",
+    "module": "9-10",
+    "url": "/curso/9-10?topico=2",
+    "title": "Estatística descritiva"
+  },
+  {
+    "id": "9-10t3",
+    "module": "9-10",
+    "url": "/curso/9-10?topico=3",
+    "title": "Medidas de tendência central"
+  },
+  {
+    "id": "9-10t4",
+    "module": "9-10",
+    "url": "/curso/9-10?topico=4",
+    "title": "Medidas de dispersão introdutórias"
+  },
+  {
+    "id": "9-10t5",
+    "module": "9-10",
+    "url": "/curso/9-10?topico=5",
+    "title": "Análise crítica de pesquisas e gráficos"
+  },
+  {
+    "id": "1-1t1",
+    "module": "1-1",
+    "url": "/curso/1-1?topico=1",
+    "title": "Fundamentos de lógica matemática"
+  },
+  {
+    "id": "1-1t2",
+    "module": "1-1",
+    "url": "/curso/1-1?topico=2",
+    "title": "Proposições e conectivos"
+  },
+  {
+    "id": "1-1t3",
+    "module": "1-1",
+    "url": "/curso/1-1?topico=3",
+    "title": "Teoria dos conjuntos"
+  },
+  {
+    "id": "1-1t4",
+    "module": "1-1",
+    "url": "/curso/1-1?topico=4",
+    "title": "Operações entre conjuntos"
+  },
+  {
+    "id": "1-1t5",
+    "module": "1-1",
+    "url": "/curso/1-1?topico=5",
+    "title": "Diagramas de Venn"
+  },
+  {
+    "id": "1-1t6",
+    "module": "1-1",
+    "url": "/curso/1-1?topico=6",
+    "title": "Conjuntos numéricos"
+  },
+  {
+    "id": "1-1t7",
+    "module": "1-1",
+    "url": "/curso/1-1?topico=7",
+    "title": "Intervalos reais"
+  },
+  {
+    "id": "1-2t1",
+    "module": "1-2",
+    "url": "/curso/1-2?topico=1",
+    "title": "Módulo"
+  },
+  {
+    "id": "1-2t2",
+    "module": "1-2",
+    "url": "/curso/1-2?topico=2",
+    "title": "Equações e inequações modulares"
+  },
+  {
+    "id": "1-2t3",
+    "module": "1-2",
+    "url": "/curso/1-2?topico=3",
+    "title": "Revisão de álgebra"
+  },
+  {
+    "id": "1-2t4",
+    "module": "1-2",
+    "url": "/curso/1-2?topico=4",
+    "title": "Equações e inequações do primeiro grau"
+  },
+  {
+    "id": "1-2t5",
+    "module": "1-2",
+    "url": "/curso/1-2?topico=5",
+    "title": "Equações e inequações do segundo grau"
+  },
+  {
+    "id": "1-2t6",
+    "module": "1-2",
+    "url": "/curso/1-2?topico=6",
+    "title": "Sistemas de equações"
+  },
+  {
+    "id": "1-3t1",
+    "module": "1-3",
+    "url": "/curso/1-3?topico=1",
+    "title": "Relações e funções"
+  },
+  {
+    "id": "1-3t2",
+    "module": "1-3",
+    "url": "/curso/1-3?topico=2",
+    "title": "Domínio, contradomínio e imagem"
+  },
+  {
+    "id": "1-3t3",
+    "module": "1-3",
+    "url": "/curso/1-3?topico=3",
+    "title": "Zeros de funções"
+  },
+  {
+    "id": "1-3t4",
+    "module": "1-3",
+    "url": "/curso/1-3?topico=4",
+    "title": "Crescimento e decrescimento"
+  },
+  {
+    "id": "1-3t5",
+    "module": "1-3",
+    "url": "/curso/1-3?topico=5",
+    "title": "Estudo do sinal"
+  },
+  {
+    "id": "1-3t6",
+    "module": "1-3",
+    "url": "/curso/1-3?topico=6",
+    "title": "Funções injetoras, sobrejetoras e bijetoras"
+  },
+  {
+    "id": "1-4t1",
+    "module": "1-4",
+    "url": "/curso/1-4?topico=1",
+    "title": "Função composta"
+  },
+  {
+    "id": "1-4t2",
+    "module": "1-4",
+    "url": "/curso/1-4?topico=2",
+    "title": "Função inversa"
+  },
+  {
+    "id": "1-4t3",
+    "module": "1-4",
+    "url": "/curso/1-4?topico=3",
+    "title": "Função afim"
+  },
+  {
+    "id": "1-4t4",
+    "module": "1-4",
+    "url": "/curso/1-4?topico=4",
+    "title": "Função linear"
+  },
+  {
+    "id": "1-5t1",
+    "module": "1-5",
+    "url": "/curso/1-5?topico=1",
+    "title": "Função quadrática"
+  },
+  {
+    "id": "1-5t2",
+    "module": "1-5",
+    "url": "/curso/1-5?topico=2",
+    "title": "Vértice da parábola"
+  },
+  {
+    "id": "1-5t3",
+    "module": "1-5",
+    "url": "/curso/1-5?topico=3",
+    "title": "Máximos e mínimos"
+  },
+  {
+    "id": "1-5t4",
+    "module": "1-5",
+    "url": "/curso/1-5?topico=4",
+    "title": "Função modular"
+  },
+  {
+    "id": "1-5t5",
+    "module": "1-5",
+    "url": "/curso/1-5?topico=5",
+    "title": "Funções definidas por partes"
+  },
+  {
+    "id": "1-6t1",
+    "module": "1-6",
+    "url": "/curso/1-6?topico=1",
+    "title": "Função exponencial"
+  },
+  {
+    "id": "1-6t2",
+    "module": "1-6",
+    "url": "/curso/1-6?topico=2",
+    "title": "Equações exponenciais"
+  },
+  {
+    "id": "1-6t3",
+    "module": "1-6",
+    "url": "/curso/1-6?topico=3",
+    "title": "Inequações exponenciais"
+  },
+  {
+    "id": "1-7t1",
+    "module": "1-7",
+    "url": "/curso/1-7?topico=1",
+    "title": "Logaritmos"
+  },
+  {
+    "id": "1-7t2",
+    "module": "1-7",
+    "url": "/curso/1-7?topico=2",
+    "title": "Propriedades dos logaritmos"
+  },
+  {
+    "id": "1-7t3",
+    "module": "1-7",
+    "url": "/curso/1-7?topico=3",
+    "title": "Mudança de base"
+  },
+  {
+    "id": "1-7t4",
+    "module": "1-7",
+    "url": "/curso/1-7?topico=4",
+    "title": "Função logarítmica"
+  },
+  {
+    "id": "1-7t5",
+    "module": "1-7",
+    "url": "/curso/1-7?topico=5",
+    "title": "Equações e inequações logarítmicas"
+  },
+  {
+    "id": "1-8t1",
+    "module": "1-8",
+    "url": "/curso/1-8?topico=1",
+    "title": "Sequências"
+  },
+  {
+    "id": "1-8t2",
+    "module": "1-8",
+    "url": "/curso/1-8?topico=2",
+    "title": "Progressão aritmética"
+  },
+  {
+    "id": "1-8t3",
+    "module": "1-8",
+    "url": "/curso/1-8?topico=3",
+    "title": "Progressão geométrica"
+  },
+  {
+    "id": "1-8t4",
+    "module": "1-8",
+    "url": "/curso/1-8?topico=4",
+    "title": "Soma de termos"
+  },
+  {
+    "id": "1-8t5",
+    "module": "1-8",
+    "url": "/curso/1-8?topico=5",
+    "title": "Introdução à matemática financeira"
+  },
+  {
+    "id": "1-9t1",
+    "module": "1-9",
+    "url": "/curso/1-9?topico=1",
+    "title": "Geometria plana"
+  },
+  {
+    "id": "1-9t2",
+    "module": "1-9",
+    "url": "/curso/1-9?topico=2",
+    "title": "Semelhança e congruência"
+  },
+  {
+    "id": "1-9t3",
+    "module": "1-9",
+    "url": "/curso/1-9?topico=3",
+    "title": "Relações métricas"
+  },
+  {
+    "id": "1-9t4",
+    "module": "1-9",
+    "url": "/curso/1-9?topico=4",
+    "title": "Trigonometria no triângulo retângulo"
+  },
+  {
+    "id": "1-9t5",
+    "module": "1-9",
+    "url": "/curso/1-9?topico=5",
+    "title": "Estatística básica"
+  },
+  {
+    "id": "1-9t6",
+    "module": "1-9",
+    "url": "/curso/1-9?topico=6",
+    "title": "Modelagem matemática"
+  },
+  {
+    "id": "2-1t1",
+    "module": "2-1",
+    "url": "/curso/2-1?topico=1",
+    "title": "Trigonometria avançada"
+  },
+  {
+    "id": "2-1t2",
+    "module": "2-1",
+    "url": "/curso/2-1?topico=2",
+    "title": "Arcos e ângulos"
+  },
+  {
+    "id": "2-1t3",
+    "module": "2-1",
+    "url": "/curso/2-1?topico=3",
+    "title": "Graus e radianos"
+  },
+  {
+    "id": "2-1t4",
+    "module": "2-1",
+    "url": "/curso/2-1?topico=4",
+    "title": "Ciclo trigonométrico"
+  },
+  {
+    "id": "2-1t5",
+    "module": "2-1",
+    "url": "/curso/2-1?topico=5",
+    "title": "Seno, cosseno e tangente"
+  },
+  {
+    "id": "2-1t6",
+    "module": "2-1",
+    "url": "/curso/2-1?topico=6",
+    "title": "Secante, cossecante e cotangente"
+  },
+  {
+    "id": "2-1t7",
+    "module": "2-1",
+    "url": "/curso/2-1?topico=7",
+    "title": "Relações trigonométricas fundamentais"
+  },
+  {
+    "id": "2-1t8",
+    "module": "2-1",
+    "url": "/curso/2-1?topico=8",
+    "title": "Redução ao primeiro quadrante"
+  },
+  {
+    "id": "2-2t1",
+    "module": "2-2",
+    "url": "/curso/2-2?topico=1",
+    "title": "Adição e subtração de arcos"
+  },
+  {
+    "id": "2-2t2",
+    "module": "2-2",
+    "url": "/curso/2-2?topico=2",
+    "title": "Arco duplo"
+  },
+  {
+    "id": "2-2t3",
+    "module": "2-2",
+    "url": "/curso/2-2?topico=3",
+    "title": "Equações trigonométricas"
+  },
+  {
+    "id": "2-2t4",
+    "module": "2-2",
+    "url": "/curso/2-2?topico=4",
+    "title": "Inequações trigonométricas"
+  },
+  {
+    "id": "2-2t5",
+    "module": "2-2",
+    "url": "/curso/2-2?topico=5",
+    "title": "Funções trigonométricas"
+  },
+  {
+    "id": "2-2t6",
+    "module": "2-2",
+    "url": "/curso/2-2?topico=6",
+    "title": "Amplitude e período"
+  },
+  {
+    "id": "2-3t1",
+    "module": "2-3",
+    "url": "/curso/2-3?topico=1",
+    "title": "Lei dos senos"
+  },
+  {
+    "id": "2-3t2",
+    "module": "2-3",
+    "url": "/curso/2-3?topico=2",
+    "title": "Lei dos cossenos"
+  },
+  {
+    "id": "2-4t1",
+    "module": "2-4",
+    "url": "/curso/2-4?topico=1",
+    "title": "Matrizes"
+  },
+  {
+    "id": "2-4t2",
+    "module": "2-4",
+    "url": "/curso/2-4?topico=2",
+    "title": "Tipos de matrizes"
+  },
+  {
+    "id": "2-4t3",
+    "module": "2-4",
+    "url": "/curso/2-4?topico=3",
+    "title": "Operações matriciais"
+  },
+  {
+    "id": "2-4t4",
+    "module": "2-4",
+    "url": "/curso/2-4?topico=4",
+    "title": "Matriz inversa"
+  },
+  {
+    "id": "2-4t5",
+    "module": "2-4",
+    "url": "/curso/2-4?topico=5",
+    "title": "Determinantes"
+  },
+  {
+    "id": "2-5t1",
+    "module": "2-5",
+    "url": "/curso/2-5?topico=1",
+    "title": "Sistemas lineares"
+  },
+  {
+    "id": "2-5t2",
+    "module": "2-5",
+    "url": "/curso/2-5?topico=2",
+    "title": "Escalonamento"
+  },
+  {
+    "id": "2-5t3",
+    "module": "2-5",
+    "url": "/curso/2-5?topico=3",
+    "title": "Discussão de sistemas"
+  },
+  {
+    "id": "2-6t1",
+    "module": "2-6",
+    "url": "/curso/2-6?topico=1",
+    "title": "Análise combinatória"
+  },
+  {
+    "id": "2-6t2",
+    "module": "2-6",
+    "url": "/curso/2-6?topico=2",
+    "title": "Princípio fundamental da contagem"
+  },
+  {
+    "id": "2-6t3",
+    "module": "2-6",
+    "url": "/curso/2-6?topico=3",
+    "title": "Fatorial"
+  },
+  {
+    "id": "2-6t4",
+    "module": "2-6",
+    "url": "/curso/2-6?topico=4",
+    "title": "Permutações simples e com repetição"
+  },
+  {
+    "id": "2-6t5",
+    "module": "2-6",
+    "url": "/curso/2-6?topico=5",
+    "title": "Permutações circulares"
+  },
+  {
+    "id": "2-6t6",
+    "module": "2-6",
+    "url": "/curso/2-6?topico=6",
+    "title": "Arranjos"
+  },
+  {
+    "id": "2-6t7",
+    "module": "2-6",
+    "url": "/curso/2-6?topico=7",
+    "title": "Combinações"
+  },
+  {
+    "id": "2-7t1",
+    "module": "2-7",
+    "url": "/curso/2-7?topico=1",
+    "title": "Binômio de Newton"
+  },
+  {
+    "id": "2-7t2",
+    "module": "2-7",
+    "url": "/curso/2-7?topico=2",
+    "title": "Triângulo de Pascal"
+  },
+  {
+    "id": "2-8t1",
+    "module": "2-8",
+    "url": "/curso/2-8?topico=1",
+    "title": "Probabilidade"
+  },
+  {
+    "id": "2-8t2",
+    "module": "2-8",
+    "url": "/curso/2-8?topico=2",
+    "title": "Probabilidade condicional"
+  },
+  {
+    "id": "2-8t3",
+    "module": "2-8",
+    "url": "/curso/2-8?topico=3",
+    "title": "Eventos independentes"
+  },
+  {
+    "id": "2-8t4",
+    "module": "2-8",
+    "url": "/curso/2-8?topico=4",
+    "title": "União e interseção de eventos"
+  },
+  {
+    "id": "2-9t1",
+    "module": "2-9",
+    "url": "/curso/2-9?topico=1",
+    "title": "Geometria espacial"
+  },
+  {
+    "id": "2-9t2",
+    "module": "2-9",
+    "url": "/curso/2-9?topico=2",
+    "title": "Posições relativas"
+  },
+  {
+    "id": "2-9t3",
+    "module": "2-9",
+    "url": "/curso/2-9?topico=3",
+    "title": "Poliedros"
+  },
+  {
+    "id": "2-9t4",
+    "module": "2-9",
+    "url": "/curso/2-9?topico=4",
+    "title": "Relação de Euler"
+  },
+  {
+    "id": "2-9t5",
+    "module": "2-9",
+    "url": "/curso/2-9?topico=5",
+    "title": "Prismas"
+  },
+  {
+    "id": "2-9t6",
+    "module": "2-9",
+    "url": "/curso/2-9?topico=6",
+    "title": "Pirâmides"
+  },
+  {
+    "id": "2-10t1",
+    "module": "2-10",
+    "url": "/curso/2-10?topico=1",
+    "title": "Cilindros"
+  },
+  {
+    "id": "2-10t2",
+    "module": "2-10",
+    "url": "/curso/2-10?topico=2",
+    "title": "Cones"
+  },
+  {
+    "id": "2-10t3",
+    "module": "2-10",
+    "url": "/curso/2-10?topico=3",
+    "title": "Esferas"
+  },
+  {
+    "id": "2-10t4",
+    "module": "2-10",
+    "url": "/curso/2-10?topico=4",
+    "title": "Troncos de sólidos"
+  },
+  {
+    "id": "2-10t5",
+    "module": "2-10",
+    "url": "/curso/2-10?topico=5",
+    "title": "Áreas e volumes"
+  },
+  {
+    "id": "2-10t6",
+    "module": "2-10",
+    "url": "/curso/2-10?topico=6",
+    "title": "Princípio de Cavalieri"
+  },
+  {
+    "id": "2-11t1",
+    "module": "2-11",
+    "url": "/curso/2-11?topico=1",
+    "title": "Matemática financeira"
+  },
+  {
+    "id": "2-11t2",
+    "module": "2-11",
+    "url": "/curso/2-11?topico=2",
+    "title": "Juros simples e compostos"
+  },
+  {
+    "id": "2-11t3",
+    "module": "2-11",
+    "url": "/curso/2-11?topico=3",
+    "title": "Taxas equivalentes"
+  },
+  {
+    "id": "2-11t4",
+    "module": "2-11",
+    "url": "/curso/2-11?topico=4",
+    "title": "Inflação"
+  },
+  {
+    "id": "2-11t5",
+    "module": "2-11",
+    "url": "/curso/2-11?topico=5",
+    "title": "Financiamentos"
+  },
+  {
+    "id": "2-11t6",
+    "module": "2-11",
+    "url": "/curso/2-11?topico=6",
+    "title": "Sistemas de amortização como aprofundamento"
+  },
+  {
+    "id": "3-1t1",
+    "module": "3-1",
+    "url": "/curso/3-1?topico=1",
+    "title": "Geometria analítica"
+  },
+  {
+    "id": "3-1t2",
+    "module": "3-1",
+    "url": "/curso/3-1?topico=2",
+    "title": "Plano cartesiano"
+  },
+  {
+    "id": "3-1t3",
+    "module": "3-1",
+    "url": "/curso/3-1?topico=3",
+    "title": "Distância entre pontos"
+  },
+  {
+    "id": "3-1t4",
+    "module": "3-1",
+    "url": "/curso/3-1?topico=4",
+    "title": "Ponto médio"
+  },
+  {
+    "id": "3-1t5",
+    "module": "3-1",
+    "url": "/curso/3-1?topico=5",
+    "title": "Baricentro"
+  },
+  {
+    "id": "3-1t6",
+    "module": "3-1",
+    "url": "/curso/3-1?topico=6",
+    "title": "Condição de alinhamento"
+  },
+  {
+    "id": "3-1t7",
+    "module": "3-1",
+    "url": "/curso/3-1?topico=7",
+    "title": "Área de triângulos por coordenadas"
+  },
+  {
+    "id": "3-2t1",
+    "module": "3-2",
+    "url": "/curso/3-2?topico=1",
+    "title": "Equações da reta"
+  },
+  {
+    "id": "3-2t2",
+    "module": "3-2",
+    "url": "/curso/3-2?topico=2",
+    "title": "Coeficiente angular"
+  },
+  {
+    "id": "3-2t3",
+    "module": "3-2",
+    "url": "/curso/3-2?topico=3",
+    "title": "Coeficiente linear"
+  },
+  {
+    "id": "3-2t4",
+    "module": "3-2",
+    "url": "/curso/3-2?topico=4",
+    "title": "Paralelismo e perpendicularidade"
+  },
+  {
+    "id": "3-2t5",
+    "module": "3-2",
+    "url": "/curso/3-2?topico=5",
+    "title": "Distância entre ponto e reta"
+  },
+  {
+    "id": "3-2t6",
+    "module": "3-2",
+    "url": "/curso/3-2?topico=6",
+    "title": "Ângulo entre retas"
+  },
+  {
+    "id": "3-3t1",
+    "module": "3-3",
+    "url": "/curso/3-3?topico=1",
+    "title": "Equação da circunferência"
+  },
+  {
+    "id": "3-3t2",
+    "module": "3-3",
+    "url": "/curso/3-3?topico=2",
+    "title": "Posições relativas entre retas e circunferências"
+  },
+  {
+    "id": "3-3t3",
+    "module": "3-3",
+    "url": "/curso/3-3?topico=3",
+    "title": "Cônicas"
+  },
+  {
+    "id": "3-3t4",
+    "module": "3-3",
+    "url": "/curso/3-3?topico=4",
+    "title": "Parábola"
+  },
+  {
+    "id": "3-3t5",
+    "module": "3-3",
+    "url": "/curso/3-3?topico=5",
+    "title": "Elipse"
+  },
+  {
+    "id": "3-3t6",
+    "module": "3-3",
+    "url": "/curso/3-3?topico=6",
+    "title": "Hipérbole"
+  },
+  {
+    "id": "3-4t1",
+    "module": "3-4",
+    "url": "/curso/3-4?topico=1",
+    "title": "Números complexos"
+  },
+  {
+    "id": "3-4t2",
+    "module": "3-4",
+    "url": "/curso/3-4?topico=2",
+    "title": "Unidade imaginária"
+  },
+  {
+    "id": "3-4t3",
+    "module": "3-4",
+    "url": "/curso/3-4?topico=3",
+    "title": "Forma algébrica"
+  },
+  {
+    "id": "3-4t4",
+    "module": "3-4",
+    "url": "/curso/3-4?topico=4",
+    "title": "Plano de Argand-Gauss"
+  },
+  {
+    "id": "3-4t5",
+    "module": "3-4",
+    "url": "/curso/3-4?topico=5",
+    "title": "Módulo e argumento"
+  },
+  {
+    "id": "3-4t6",
+    "module": "3-4",
+    "url": "/curso/3-4?topico=6",
+    "title": "Forma trigonométrica"
+  },
+  {
+    "id": "3-4t7",
+    "module": "3-4",
+    "url": "/curso/3-4?topico=7",
+    "title": "Fórmulas de De Moivre"
+  },
+  {
+    "id": "3-5t1",
+    "module": "3-5",
+    "url": "/curso/3-5?topico=1",
+    "title": "Polinômios"
+  },
+  {
+    "id": "3-5t2",
+    "module": "3-5",
+    "url": "/curso/3-5?topico=2",
+    "title": "Operações com polinômios"
+  },
+  {
+    "id": "3-5t3",
+    "module": "3-5",
+    "url": "/curso/3-5?topico=3",
+    "title": "Divisão polinomial"
+  },
+  {
+    "id": "3-5t4",
+    "module": "3-5",
+    "url": "/curso/3-5?topico=4",
+    "title": "Teorema do resto"
+  },
+  {
+    "id": "3-5t5",
+    "module": "3-5",
+    "url": "/curso/3-5?topico=5",
+    "title": "Dispositivo de Briot-Ruffini"
+  },
+  {
+    "id": "3-6t1",
+    "module": "3-6",
+    "url": "/curso/3-6?topico=1",
+    "title": "Equações polinomiais"
+  },
+  {
+    "id": "3-6t2",
+    "module": "3-6",
+    "url": "/curso/3-6?topico=2",
+    "title": "Teorema fundamental da álgebra"
+  },
+  {
+    "id": "3-6t3",
+    "module": "3-6",
+    "url": "/curso/3-6?topico=3",
+    "title": "Relações de Girard"
+  },
+  {
+    "id": "3-6t4",
+    "module": "3-6",
+    "url": "/curso/3-6?topico=4",
+    "title": "Multiplicidade de raízes"
+  },
+  {
+    "id": "3-7t1",
+    "module": "3-7",
+    "url": "/curso/3-7?topico=1",
+    "title": "Estatística"
+  },
+  {
+    "id": "3-7t2",
+    "module": "3-7",
+    "url": "/curso/3-7?topico=2",
+    "title": "Média simples e ponderada"
+  },
+  {
+    "id": "3-7t3",
+    "module": "3-7",
+    "url": "/curso/3-7?topico=3",
+    "title": "Mediana e moda"
+  },
+  {
+    "id": "3-7t4",
+    "module": "3-7",
+    "url": "/curso/3-7?topico=4",
+    "title": "Variância"
+  },
+  {
+    "id": "3-7t5",
+    "module": "3-7",
+    "url": "/curso/3-7?topico=5",
+    "title": "Desvio padrão"
+  },
+  {
+    "id": "3-7t6",
+    "module": "3-7",
+    "url": "/curso/3-7?topico=6",
+    "title": "Quartis"
+  },
+  {
+    "id": "3-7t7",
+    "module": "3-7",
+    "url": "/curso/3-7?topico=7",
+    "title": "Boxplot"
+  },
+  {
+    "id": "3-7t8",
+    "module": "3-7",
+    "url": "/curso/3-7?topico=8",
+    "title": "Correlação e interpretação de dados"
+  },
+  {
+    "id": "3-8t1",
+    "module": "3-8",
+    "url": "/curso/3-8?topico=1",
+    "title": "Probabilidade avançada"
+  },
+  {
+    "id": "3-8t2",
+    "module": "3-8",
+    "url": "/curso/3-8?topico=2",
+    "title": "Distribuição binomial"
+  },
+  {
+    "id": "3-9t1",
+    "module": "3-9",
+    "url": "/curso/3-9?topico=1",
+    "title": "Modelagem matemática"
+  },
+  {
+    "id": "3-9t2",
+    "module": "3-9",
+    "url": "/curso/3-9?topico=2",
+    "title": "Matemática financeira aplicada"
+  },
+  {
+    "id": "3-9t3",
+    "module": "3-9",
+    "url": "/curso/3-9?topico=3",
+    "title": "Revisão completa para o ENEM"
+  },
+  {
+    "id": "3-9t4",
+    "module": "3-9",
+    "url": "/curso/3-9?topico=4",
+    "title": "Revisão completa para vestibulares"
+  },
+  {
+    "id": "3-9t5",
+    "module": "3-9",
+    "url": "/curso/3-9?topico=5",
+    "title": "Revisão direcionada ao PAS"
+  },
+  {
+    "id": "3-9t6",
+    "module": "3-9",
+    "url": "/curso/3-9?topico=6",
+    "title": "Simulados interdisciplinares"
+  },
+  {
+    "id": "3-10t1",
+    "module": "3-10",
+    "url": "/curso/3-10?topico=1",
+    "title": "Introdução aos limites"
+  },
+  {
+    "id": "3-10t2",
+    "module": "3-10",
+    "url": "/curso/3-10?topico=2",
+    "title": "Introdução às derivadas"
+  },
+  {
+    "id": "3-10t3",
+    "module": "3-10",
+    "url": "/curso/3-10?topico=3",
+    "title": "Taxas de variação"
+  },
+  {
+    "id": "3-10t4",
+    "module": "3-10",
+    "url": "/curso/3-10?topico=4",
+    "title": "Introdução às integrais"
+  },
+  {
+    "id": "3-11t1",
+    "module": "3-11",
+    "url": "/curso/3-11?topico=1",
+    "title": "Vetores"
+  },
+  {
+    "id": "3-11t2",
+    "module": "3-11",
+    "url": "/curso/3-11?topico=2",
+    "title": "Lógica matemática avançada"
+  },
+  {
+    "id": "3-11t3",
+    "module": "3-11",
+    "url": "/curso/3-11?topico=3",
+    "title": "Matemática discreta"
+  },
+  {
+    "id": "3-11t4",
+    "module": "3-11",
+    "url": "/curso/3-11?topico=4",
+    "title": "Introdução à matemática computacional"
+  }
+]

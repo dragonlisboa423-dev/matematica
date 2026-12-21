@@ -1,0 +1,3404 @@
+{
+  "phase": "JAN_2027_LOCAL_NO_GO",
+  "main": "f418b1987cc185eb152fb222fc917dcf607a59a0",
+  "base": "109a501",
+  "code": "f4096f1",
+  "branch": "launch/janeiro-2027",
+  "artifacts": [
+    "docs/EXECUTION_CHECKPOINT.md",
+    "docs/RELEASE_READINESS.md",
+    "database/course/registry.json",
+    ".local/private",
+    ".local/qa/quality.json",
+    ".local/qa/rendered.json",
+    ".local/qa/launch-load.json",
+    ".local/qa/screens",
+    "docs/REVISAO_HOMOLOGACAO.md",
+    "wrangler.homologacao.example.jsonc"
+  ],
+  "metrics": {
+    "baseline": 781,
+    "topics": 362,
+    "originalDrafts": 303,
+    "privateDrafts": 1,
+    "correctedDrafts": 1,
+    "moduleOnly": 0,
+    "interactiveRenderer": 114,
+    "practice": 12242,
+    "assessment": 2431,
+    "examples": 1578,
+    "expanded": 2,
+    "levelTargets": 2,
+    "introductions": 57,
+    "topicSpecificVisualsValidated": 0,
+    "repeatedPrompts": 0,
+    "repeatedAfterMaskingNumbers": 12688,
+    "legacyCandidates": [608, 173, 0]
+  },
+  "target": {
+    "components": 9050,
+    "items": 14480,
+    "resources": 1810
+  },
+  "progress": {
+    "draft": 362,
+    "expandedThirdYear": 2,
+    "introductoryThirdYear": 57,
+    "humanReviewed": 0,
+    "approved": 0,
+    "published": 0
+  },
+  "stages": {
+    "platform": "LOCAL_OK",
+    "payment": "SANDBOX_MOCK_ONLY",
+    "content": "PARTIAL",
+    "release": "NO_GO"
+  },
+  "tests": {
+    "unitAndIntegration": 54,
+    "browser": 15,
+    "renderedTopics": 362,
+    "screenshots": 21,
+    "localLoad": {
+      "environment": "local preview",
+      "total": 200,
+      "parallel": 20,
+      "requests": 600,
+      "elapsedMs": 3260,
+      "p50ms": 100,
+      "p95ms": 194,
+      "p99ms": 304
+    },
+    "localLoadFailures": 0
+  },
+  "failures": [
+    "UNVERIFIED_EXTERNAL_LINKS",
+    "UNVERIFIED_OFFICIAL_CURRICULUM",
+    "HUMAN_REVIEW_REQUIRED",
+    "PUBLIC_LEGACY",
+    "MISSING_STAGING",
+    "LEGAL_REVIEW",
+    "LIVE_FIREBASE_ASAAS_PENDING"
+  ],
+  "resume": "3-1t3",
+  "next": ["3-1t3", "6-1t1", "3-1t4", "3-1t5"],
+  "approvedChecksums": {},
+  "acceptance": {
+    "legal": {
+      "approved": false,
+      "evidence": null
+    },
+    "ownerMFA": {
+      "approved": false,
+      "evidence": null
+    },
+    "privateStorage": {
+      "approved": false,
+      "evidence": null
+    },
+    "asaasSandbox": {
+      "approved": false,
+      "evidence": null
+    },
+    "stagingRestore": {
+      "approved": false,
+      "evidence": null
+    },
+    "load": {
+      "approved": false,
+      "evidence": null
+    },
+    "accessibility": {
+      "approved": false,
+      "evidence": null
+    }
+  },
+  "topics": {
+    "6-1t1": [
+      "PRIVATE_DRAFT",
+      "f05e3a255a68383f00dc4a2caea6d72889a4b5b2225a85d56c829a62b3c4b380",
+      35,
+      5,
+      40,
+      "grouping",
+      false
+    ],
+    "6-1t2": [
+      "LEGACY_DRAFT",
+      "15aec315b47eb78bd58e65137323298dd97aeaf3318c9d411203e8099f0c37fb",
+      40,
+      8,
+      8,
+      "position",
+      false
+    ],
+    "6-1t3": [
+      "CORRECTED_DRAFT",
+      "03f4e80a7b6030f2a92f4573b7b71bd6abda0a18697f4e8996c67ed0030b5777",
+      40,
+      8,
+      17,
+      "position",
+      false
+    ],
+    "6-1t4": [
+      "LEGACY_DRAFT",
+      "8ce564f06271cbe99ca1ff985ddbc62320ed5de89092871083c8ae93a6c577ff",
+      40,
+      8,
+      12,
+      "position",
+      false
+    ],
+    "6-1t5": [
+      "LEGACY_DRAFT",
+      "77c195c0d330954b7e9527ae307fa65f330546038557601edfbf6492ea692447",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-1t6": [
+      "LEGACY_DRAFT",
+      "50c477a8c73242fae2c3e0e22670d28e6634e3bae61d0901da3f29e5598afe90",
+      40,
+      8,
+      7,
+      null,
+      false
+    ],
+    "6-1t7": [
+      "LEGACY_DRAFT",
+      "80cac53a3b2ddb84cd470f5e22b0791f6649d396d8b4feb7a0d07c2c25c22cdd",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-2t1": [
+      "LEGACY_DRAFT",
+      "df1bb8f5b06095a4c72d0da572ac45a4899c2e962fe6bfc04cd3c4846ae3041a",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-2t2": [
+      "LEGACY_DRAFT",
+      "5180dfc2c5779f8c6514197e1db090e50aa5763c7b93cd09b5240885bdd182e4",
+      40,
+      8,
+      7,
+      null,
+      false
+    ],
+    "6-2t3": [
+      "LEGACY_DRAFT",
+      "65adbdb5cda37096fdacdde4a0ab48c187b035f1bee86e152310b93893820dc2",
+      40,
+      8,
+      7,
+      null,
+      false
+    ],
+    "6-2t4": [
+      "LEGACY_DRAFT",
+      "7af486d392101d759e924a5d91a7aa8771aa08b81cc754feeca01d310d94890a",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-2t5": [
+      "LEGACY_DRAFT",
+      "9e990775547f1c6cf18fb40f2c19c0a9531238afe427e1c789998155ac2984e7",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-2t6": [
+      "LEGACY_DRAFT",
+      "26a337f3582afab8c41ac694c1604bc8487dc26b63ebfa5ff6ed4d17c279c1ba",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-3t1": [
+      "LEGACY_DRAFT",
+      "24e2bfbefeaaa8fde43deae1b4e3f9ab7ae0507ddee8adabc26acd5b639115d6",
+      40,
+      8,
+      9,
+      null,
+      false
+    ],
+    "6-3t2": [
+      "LEGACY_DRAFT",
+      "9eceb0b01c8bc48b551cf5664a479521a2b0d38cc85a5b317c6f5c10d6501685",
+      40,
+      8,
+      9,
+      null,
+      false
+    ],
+    "6-3t3": [
+      "LEGACY_DRAFT",
+      "a869b2ece8918a2032a79f60d7d0a650ab08a8ed3143c10c7a66acd26750bcbd",
+      40,
+      8,
+      10,
+      null,
+      false
+    ],
+    "6-4t1": [
+      "LEGACY_DRAFT",
+      "55b9a308421f4ef1a88b3754f192a0dac9f5e58003b805b1d5a9686ebbacf7f6",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-4t2": [
+      "LEGACY_DRAFT",
+      "6ecdb5de75feb81ec2db14561e5a59f3eb2a99ba5104838853b427fc3f0cacf3",
+      40,
+      8,
+      2,
+      null,
+      false
+    ],
+    "6-4t3": [
+      "LEGACY_DRAFT",
+      "d3e2cc1cc84b019bb524d56703349c83981c79407a9cccb6775ca828fd65ef3e",
+      40,
+      8,
+      3,
+      null,
+      false
+    ],
+    "6-4t4": [
+      "LEGACY_DRAFT",
+      "a564a6c0c577e25d1f994f65a79f4c1c1d20d461e4edd710f075bd049839323b",
+      40,
+      8,
+      3,
+      null,
+      false
+    ],
+    "6-4t5": [
+      "LEGACY_DRAFT",
+      "d9fdeba428af5cad1cdb50de5b9bea3afb7c29585fd1bf0fe580149f8774654a",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-5t1": [
+      "LEGACY_DRAFT",
+      "95d3f7b06f133d0f9cacc2ef66c54594287fc2ef79fe2f38714e98f81a23c126",
+      40,
+      8,
+      8,
+      "fraction",
+      false
+    ],
+    "6-5t2": [
+      "LEGACY_DRAFT",
+      "d2790477405eca534dfe8631cd4bdecf75085820678ab2bc4ee9e26e7960dbbc",
+      40,
+      8,
+      18,
+      null,
+      false
+    ],
+    "6-5t3": [
+      "LEGACY_DRAFT",
+      "8944f5dec1f4dcb758d5d9e1bc42fda442c8d498e8e682b82055f8f664c82466",
+      40,
+      8,
+      6,
+      "fraction",
+      false
+    ],
+    "6-5t4": [
+      "LEGACY_DRAFT",
+      "18bdda894de7570d249146665b30dada25a90665be6fc749b0830160136051d1",
+      40,
+      8,
+      7,
+      null,
+      false
+    ],
+    "6-5t5": [
+      "LEGACY_DRAFT",
+      "6910596cc4d33788d4fbf5f684956e9644dad604d17869abf2981e5a309992e6",
+      40,
+      8,
+      7,
+      "fraction",
+      false
+    ],
+    "6-5t6": [
+      "LEGACY_DRAFT",
+      "87bb68c3bf00d2ddba8145df660dc4918e59410440f6ea27ffa521658edf4240",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "6-5t7": [
+      "LEGACY_DRAFT",
+      "9b7c1f77c9a581687e20768ca087a252ca7e83b6c12b5a953494e708dc59ee07",
+      40,
+      8,
+      1,
+      null,
+      false
+    ],
+    "6-6t1": [
+      "LEGACY_DRAFT",
+      "b2362f61e997e13f51236e479a7583ea74acac082fa3380c1f725800a177f7ab",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-6t2": [
+      "LEGACY_DRAFT",
+      "722f5fcfdb84fdc2bbda52c8f230455b7547fd197cf5067aae4bbd42da4054c6",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-6t3": [
+      "LEGACY_DRAFT",
+      "a72e3538f197156573f27e8941210e0e1e5db1b091ee30977f90171cd12c1210",
+      40,
+      8,
+      5,
+      "fraction",
+      false
+    ],
+    "6-6t4": [
+      "LEGACY_DRAFT",
+      "32465e2247a72c4eee8e1f0c02e9da60f486eddbc0fd4dc6af9444c676e72088",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-6t5": [
+      "LEGACY_DRAFT",
+      "145bb361368783e8b5169c47ffe280d985f52d0a65bf60e9a265171016043617",
+      40,
+      8,
+      8,
+      "fraction",
+      false
+    ],
+    "6-7t1": [
+      "LEGACY_DRAFT",
+      "537d58d59bd011b93955f88508faf7c30c26e39c8a74a30a25434d7782b598e6",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-7t2": [
+      "LEGACY_DRAFT",
+      "80dbab0e430fe9055255d2ce9e3cc8524aa56782777749db058f9c8db8f11b03",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-7t3": [
+      "LEGACY_DRAFT",
+      "acbfeb753ea666faca3c0e7025ae6082bd3263789543b3e27862b97e82fb1495",
+      40,
+      8,
+      7,
+      null,
+      false
+    ],
+    "6-7t4": [
+      "LEGACY_DRAFT",
+      "d531cec7698a20cc80bc0e0b912f01292394fede666d1befb5858cbba260e4f4",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-7t5": [
+      "LEGACY_DRAFT",
+      "e945761775f8f0588d7f7439b586f2f14665681203ad1661a68602fbea205f69",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-7t6": [
+      "LEGACY_DRAFT",
+      "9c1beb1a368da622c56e8b91ed1013d48d257d6e60f496a763e7bb7bfea8487e",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-8t1": [
+      "LEGACY_DRAFT",
+      "9a65cd81e4808a668cb27fa02c473e797903af2097bf6d1fde3bebd0338788c1",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-8t2": [
+      "LEGACY_DRAFT",
+      "9d128f5e139cdc3376069e25e0b9f1992b256521a2471d9cc2028f8514a6835e",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-8t3": [
+      "LEGACY_DRAFT",
+      "56c6ecd183a21dddf2c3a747cbb3028004eb6ff51d08e970b322f64d7932b72b",
+      40,
+      8,
+      8,
+      "slopes",
+      false
+    ],
+    "6-8t4": [
+      "LEGACY_DRAFT",
+      "3335ac25233ece969ee00cdc844ab34e999c044b5bbe460e05a8cb6f05a49cc6",
+      40,
+      8,
+      6,
+      null,
+      false
+    ],
+    "6-8t5": [
+      "LEGACY_DRAFT",
+      "4d41c28fca050e9cc99401d5cb2a009e19bfa7ee167ee8852f89a11230207bd9",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-8t6": [
+      "LEGACY_DRAFT",
+      "295ff0aeb2928473ee62f5644e71c37436811d63785218e95dc0e8a8d6e24e20",
+      40,
+      8,
+      7,
+      "triangle",
+      false
+    ],
+    "6-8t7": [
+      "LEGACY_DRAFT",
+      "4aec1be23ce7669409ff36c588d41490e913390ad7b4d8edf744cc64e1e3b483",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-9t1": [
+      "LEGACY_DRAFT",
+      "c0baca4c9ed505f171c85c739f8559c62c503eea3b2b5cc7dbacdc808dd6d9dc",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-9t2": [
+      "LEGACY_DRAFT",
+      "801c49af2eb5ffe01fad9a893b78e2c6c195c2962ce7860cf2384207dd19d99a",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-9t3": [
+      "LEGACY_DRAFT",
+      "87aa1d0cd5906309074a6d768366480d97b0c14a3bddd92677dcbbd7dc1ca194",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-9t4": [
+      "LEGACY_DRAFT",
+      "7a95cd12baa2aa51a5200afc61fcdb930764544a78044103c04c0c2cd7fffc75",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-9t5": [
+      "LEGACY_DRAFT",
+      "80676b62c1d0bf394abd48bec0e740896a05714cc2e9095ce0dd51170548cca5",
+      40,
+      8,
+      8,
+      "point",
+      false
+    ],
+    "6-10t1": [
+      "LEGACY_DRAFT",
+      "251c3aac668d8f7a21e2514defd961a4c10f868ecfb82bc9829398205dc0a69e",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-10t2": [
+      "LEGACY_DRAFT",
+      "04f2d748136cb02139182ca1b80d1a237c7c5a801e1e937902b90c3fe848c921",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-10t3": [
+      "LEGACY_DRAFT",
+      "0ca0d2431fc00595b7ce3045933bd836e90e6f28fdb4c9db99e945ec1f07ee06",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-10t4": [
+      "LEGACY_DRAFT",
+      "412f70cf3d3030661db89214c4664aff9905a818acb92b9da470a62bdd86d800",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-10t5": [
+      "LEGACY_DRAFT",
+      "2c961b83a14244e289fc9c59fa760dc7502587cf45e662d7916b4819b5cdbd5e",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-10t6": [
+      "LEGACY_DRAFT",
+      "732b118be0745923aa1b545f99b42afbb32b514e6bd5a53ef183f0d65698caf2",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-10t7": [
+      "LEGACY_DRAFT",
+      "853d78d2277eaf8917811c5709031f42ae54b540db1367fae0e81bd75c9e5e36",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-10t8": [
+      "LEGACY_DRAFT",
+      "1149066c9d449eed4213a1e8a8fb959a27a0ff96abb8a6ba044b0ff695c63442",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-11t1": [
+      "LEGACY_DRAFT",
+      "7839fb41693f000f71f6ba4f8aa1fbe3de6a220cdc63d842770c1725ffa29c51",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-11t2": [
+      "LEGACY_DRAFT",
+      "0bd6175c28d061d91539e07631adac988b689fdf68de9da52f40d4efe15aacd2",
+      40,
+      8,
+      8,
+      "triangle",
+      false
+    ],
+    "6-12t1": [
+      "LEGACY_DRAFT",
+      "1c9ae698ad1e52c759ab2ef523d712c1cf0cf403bb8cd67c01dfbe40eb61e644",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-12t2": [
+      "LEGACY_DRAFT",
+      "3f5be4a2b2fab398d1f1b541cdda6bd66f405907a0457f115f5e29ab4fe3545d",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-12t3": [
+      "LEGACY_DRAFT",
+      "45cd2609f98455bc1a13bba6e0b0637f363837f118cc5b14110176b9379a1f95",
+      40,
+      8,
+      8,
+      "chance",
+      false
+    ],
+    "6-13t1": [
+      "LEGACY_DRAFT",
+      "69f5b98884c8bef1294eaa39eae9a8871f83917fcf776ab7ed037aee53ad29af",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-13t2": [
+      "LEGACY_DRAFT",
+      "ac6d85f54dc884cd0f5f692c082fb0150649becb3083ee6a78de3745d90ba8a6",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-13t3": [
+      "LEGACY_DRAFT",
+      "d44b236ca87e1389468159fa3b94e3b0b8e1df7273ecb5110332dd0281f7a911",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "6-13t4": [
+      "LEGACY_DRAFT",
+      "97c13653c1ecd9eed475deda17f6cf7675bd1620f458eb0213a01fa82196de4c",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-1t1": [
+      "LEGACY_DRAFT",
+      "78ffcab7f5fd1a3bde9a54d5fc2a11bacfe6115b4f081a6432bdac2bab7ce972",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-1t2": [
+      "LEGACY_DRAFT",
+      "7a41af5d2281ead414386463154c3eece7de1a8a36ceddebb2037dd56c5cffeb",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-1t3": [
+      "LEGACY_DRAFT",
+      "cd25253bc1478e7409885fb19241aca0fb2f9d94e2f625d680374797b5cef62b",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-1t4": [
+      "LEGACY_DRAFT",
+      "4aa98cb7971ba27ccbcfa2d00f2d78c001e6056309d7b10f91ccbca0102198a8",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-1t5": [
+      "LEGACY_DRAFT",
+      "b49d586c74948c163bf9c4b58d645f0721ee35f5fd534c6a438e783123c1539e",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-2t1": [
+      "LEGACY_DRAFT",
+      "1abbd34dff9a3fa004530f8a8bba5038f49749b74221fd5c104b848a3f110cbc",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-2t2": [
+      "LEGACY_DRAFT",
+      "7274947121e00cb5997d7f488428ec2eccf64f3af0f11a82556b3144be6aa191",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-2t3": [
+      "LEGACY_DRAFT",
+      "c0ab89bcaf291e25ba3e832996f97820e2934f065a4c339f6cf8fbab4897a720",
+      40,
+      8,
+      7,
+      null,
+      false
+    ],
+    "7-2t4": [
+      "LEGACY_DRAFT",
+      "f5fe5b4c2fde53b7ce8d471e21a1c781a9707ffcb5dba5a89005673dd18c5b12",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-3t1": [
+      "LEGACY_DRAFT",
+      "c601a7c506767e8690b06830ff036ad8330deaff3352f6248bea85dc2005c458",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-3t2": [
+      "LEGACY_DRAFT",
+      "77e6f00e667bec5627e14da4d8cd6f3e0dbbb2ee0795ac24b4ac9145e5b1f22a",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-3t3": [
+      "LEGACY_DRAFT",
+      "c0cc810a9a4cd24af5b7e42591fd540be25c0d17d59bc3fcdcc3e376921b22f3",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-3t4": [
+      "LEGACY_DRAFT",
+      "9045c605bb006760781bf69a2fa8605e8d20956695415d449461b7e7f5c95c89",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-4t1": [
+      "LEGACY_DRAFT",
+      "859f8b9e99465b0e98deb77199883747ea9fb3d87036819047fa9c5c7b23d43a",
+      40,
+      8,
+      6,
+      null,
+      false
+    ],
+    "7-4t2": [
+      "LEGACY_DRAFT",
+      "1f8270e143f9c00233954a287b209b7f404d73e77d98383f87397ce13d8324d7",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-4t3": [
+      "LEGACY_DRAFT",
+      "87b576d8f028181206d66867bacd9497a9179c57832b3e230b3bd3025085b0fb",
+      40,
+      8,
+      8,
+      "finance",
+      false
+    ],
+    "7-5t1": [
+      "LEGACY_DRAFT",
+      "a8f783b14edde0ac5c580d0af7c1de589a657980597edece44155902e1679d18",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-5t2": [
+      "LEGACY_DRAFT",
+      "4037e084f0c251f1cee434bfbd0d8f10a12e9deb7a4cb937677cdd4e699b11d8",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-5t3": [
+      "LEGACY_DRAFT",
+      "c41a83c53a9f9c4062b4260ef63ac0a47e2283b778b96c6ca8805a2ce04a931e",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-5t4": [
+      "LEGACY_DRAFT",
+      "49dc95f361577a8ffe86dc9161d591e61f4c97c768b49e5ba1fd24ce6d66851c",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-5t5": [
+      "LEGACY_DRAFT",
+      "3a976e9db20f9324f84c03126fef41074b793167d1a45fc17db0442d2168e1b5",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-5t6": [
+      "LEGACY_DRAFT",
+      "908c1d65d2a1f758040b6663373de3d30b3fb0f0651c6d4917e735b9be050e40",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-5t7": [
+      "LEGACY_DRAFT",
+      "4ac3d38f3d4954da3f002534e5b14ceacbdcedab46a43791f90c526d83f174e6",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-6t1": [
+      "LEGACY_DRAFT",
+      "9fed3a0ff6e32de44bfd3f4f5c25e39f5d697863909bc527886ecfaf67af798d",
+      40,
+      8,
+      8,
+      "point",
+      false
+    ],
+    "7-6t2": [
+      "LEGACY_DRAFT",
+      "1bfcbbe72dda068f496c00ae7546853f6559ee1582ca39f7a284d5d2edd5a832",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-6t3": [
+      "LEGACY_DRAFT",
+      "30afd6ada84d775d0c373f585cb18ec443f7d451b356fc84346044eb466fc210",
+      40,
+      8,
+      8,
+      "reflection",
+      false
+    ],
+    "7-6t4": [
+      "LEGACY_DRAFT",
+      "381c4810fd202823d2f0eb696511e478fa55fc16542b659ab4fdbc51c4839267",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-6t5": [
+      "LEGACY_DRAFT",
+      "57720f43020ed993455ca416b9efdde941e3bf6a2ae26998ee82cdafd94b77e1",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-6t6": [
+      "LEGACY_DRAFT",
+      "2574daf48c1219b8f53d0f97141221f463b7ea362c032268e40c9a45998f9e29",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-7t1": [
+      "LEGACY_DRAFT",
+      "ac9a4e9bed3a32667b1be259c7f7241131997419bd47d1eb4102d25292c1e1c7",
+      40,
+      8,
+      8,
+      "circle",
+      false
+    ],
+    "7-7t2": [
+      "LEGACY_DRAFT",
+      "74af88101368abc93f5c0889a2ca2b2a157ef02f0451803a67e2952e462db2b2",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-7t3": [
+      "LEGACY_DRAFT",
+      "62d51bd2677a524da6edbf5dac37a4188d28ff20088d2b13f5d42eac539a5732",
+      40,
+      8,
+      8,
+      "circle",
+      false
+    ],
+    "7-8t1": [
+      "LEGACY_DRAFT",
+      "fe49a3501dd26199d777c0350474c92dbcd11fc1bc52c6f66e0ae9296a5f4a06",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-8t2": [
+      "LEGACY_DRAFT",
+      "6f14fbdb7c3b71cd8db755781c0bc0a5b0d005f224a080c971cfb510d239d2bd",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "7-8t3": [
+      "LEGACY_DRAFT",
+      "ae29444129e0849663a014985d5743026e2dfd4e6a2e784d330e4b1aeb484ed3",
+      40,
+      8,
+      7,
+      null,
+      false
+    ],
+    "7-8t4": [
+      "LEGACY_DRAFT",
+      "f3dc3ae321bd732b963f5ae1f60c09d893ca72831b5f34ac300a7f8c18e596f3",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-8t5": [
+      "LEGACY_DRAFT",
+      "5d47aa4b61e953543ee663e4c15d21e45ec013bc45bc0d07202b12e1c3334d56",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-9t1": [
+      "LEGACY_DRAFT",
+      "3e36f635318e7bc1e5bf232de8626ab5d4fc1609bc398cf42dc67f292984937e",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-9t2": [
+      "LEGACY_DRAFT",
+      "7534eb93689b786f4da02cbd3a1c30f4af06d2172001e4f22709c512287c71e2",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-10t1": [
+      "LEGACY_DRAFT",
+      "552b8c30b8e61467e13e362808f37238b0bba55d4a0e138ca08357580409d0f5",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-10t2": [
+      "LEGACY_DRAFT",
+      "fcf63215944758c176d22e338793a93107063c5c1a24d3a1c4b40431de123505",
+      40,
+      8,
+      8,
+      "stats",
+      false
+    ],
+    "7-10t3": [
+      "LEGACY_DRAFT",
+      "475791c92821fb5bab1863fc3cc2df5cc684b1bbf6255161901b64ef77b373a4",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-10t4": [
+      "LEGACY_DRAFT",
+      "8c3e2cbabc346d6fbf7f308f046afd2d2e43f31a100927a2be03b3f088db900c",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "7-10t5": [
+      "LEGACY_DRAFT",
+      "8e8397bab5614772203aeb200cb8bd356bf42636acb4426f88feff53196816b8",
+      40,
+      8,
+      8,
+      null,
+      false
+    ],
+    "8-1t1": [
+      "LEGACY_DRAFT",
+      "9a492063ec7ad682c9a2859093abba4a66a74295d5ff4916af662151ebccfe84",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-1t2": [
+      "LEGACY_DRAFT",
+      "f63e48c3a1f3003c2f97a572b72a78052cd765435689e57db0b6358318784036",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-1t3": [
+      "LEGACY_DRAFT",
+      "b526ec45e22aab5e88273ca001e9667f9ff3ecbf728e05ea0b57bca6813a9769",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-2t1": [
+      "LEGACY_DRAFT",
+      "d2609b073d81e2c5679fde8c0f7f63d7ee65813a115dc90769ed528b3ee8ffbd",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-2t2": [
+      "LEGACY_DRAFT",
+      "2afeaa92643e3aac7889ef75e61999dcb57e382081afdc73a24fbac0f0393c0c",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-2t3": [
+      "LEGACY_DRAFT",
+      "2ca9a63466f9e714040f7c18ba17982300dc6e3c6ff79ea6b83cc4c20656cfcd",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-2t4": [
+      "LEGACY_DRAFT",
+      "c821134fb9b578ea0a13dc18663c28d25ecd277ab0f3c38949816a476aff8b82",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-2t5": [
+      "LEGACY_DRAFT",
+      "a1b2d4cfc826f31ff9874e5205871eb9370cec1d078ec9782cf672cb8a9a595c",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "8-3t1": [
+      "LEGACY_DRAFT",
+      "4beace6c6dc58d21f2e75ee471330d61443e49ff0d5928181ac50e65cc163390",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-3t2": [
+      "LEGACY_DRAFT",
+      "480d29d173d6fd859a0096d0aee99305d2393e4a6ae2902420e88944ec795bce",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-4t1": [
+      "LEGACY_DRAFT",
+      "9134c6edb52c062919542a0d686bc97a8041341e09b973af3d64947687064910",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-4t2": [
+      "LEGACY_DRAFT",
+      "ed778a009dad6f49ed4e9436bed6b3bed967ccb4fd9a2e18439c6bbe064ad1f6",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-4t3": [
+      "LEGACY_DRAFT",
+      "e0e14197725c83e434a316f5f20eeb15f5c0fe8895f8b34770f6586cfe12a29f",
+      40,
+      8,
+      5,
+      "roots",
+      false
+    ],
+    "8-4t4": [
+      "LEGACY_DRAFT",
+      "434f627a518a19180086acaeb34fcb9da7b3959e3c205bfb4a450e0f721870f3",
+      40,
+      8,
+      5,
+      "roots",
+      false
+    ],
+    "8-4t5": [
+      "LEGACY_DRAFT",
+      "597142c8c865073a1cdf5546dbe416f1334722175f1eea380699b15ca6381d59",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-4t6": [
+      "LEGACY_DRAFT",
+      "87489412aece352a16198d0ea3b8137da2017452af549e12a5db119f2fb52069",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-5t1": [
+      "LEGACY_DRAFT",
+      "a4573d114dbfb85b89c9cce6d8fe7d6beddf2f8b876b8272ebbb799fff68a432",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-5t2": [
+      "LEGACY_DRAFT",
+      "06edd393d5780de19918bdcf3f31842c45aae776c8e6088135afa4143bb834b6",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-5t3": [
+      "LEGACY_DRAFT",
+      "73d251236ae8499149c0f2504fb8c39889ce6e1138f1b447fd971efece40abf2",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-5t4": [
+      "LEGACY_DRAFT",
+      "5cfdbd1841929435d8f22de56014c4af644f6d6bf94ca7b6f9e7fc5a0d2faa0a",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-5t5": [
+      "LEGACY_DRAFT",
+      "442c9146a31b1e35a61122e267c7efbf4f94e03f783701e1b72abe4e8bf23dbf",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-5t6": [
+      "LEGACY_DRAFT",
+      "c3e4645c722d7b278f80167883cece0b6e34a0174f124d44e04228e6d990028b",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-6t1": [
+      "LEGACY_DRAFT",
+      "8ad160bb2f1cc11de7ef90dee957b213d7ac4435a6b06030e9e6386aa987c636",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-6t2": [
+      "LEGACY_DRAFT",
+      "27f7aff80ed14093d3f6c52c1d3bfc6ef66c2a440173b31b89ce152e2b6110bf",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-6t3": [
+      "LEGACY_DRAFT",
+      "a1008a780255f56de4390b04ef6881e17d1077a892fc24b83226103870bba0dc",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-6t4": [
+      "LEGACY_DRAFT",
+      "a1b875310c5dbaed0dabc47b82315aa5abd6ce0f1e1b8badd8aaa74212448a70",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-7t1": [
+      "LEGACY_DRAFT",
+      "03c955958d31a51728e33b2f8ffc0d7b99c50afda88ec6121770b2f83305c1d3",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-7t2": [
+      "LEGACY_DRAFT",
+      "ba0fd65b3b26c14709dca124bc3bede14d091e65548a640d7dee1e65edd59a7c",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-7t3": [
+      "LEGACY_DRAFT",
+      "0d71ea0dadd1bd77373f1d102732496ff746f08858e35b35533c2d4f8de8d0a4",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-7t4": [
+      "LEGACY_DRAFT",
+      "6eda70598b3cc602f5881261e8dde2bbd6fd90f2b665d274c308767ddced2d0d",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-7t5": [
+      "LEGACY_DRAFT",
+      "0f1d5d87caf97d23a89cf605201f6b81f0175627e1559f8bda8aaf7a2845f88d",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-7t6": [
+      "LEGACY_DRAFT",
+      "64d0e690183e10a0767fffac96d9242375c9e0341a885db5cf03e022011cd9e8",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-8t1": [
+      "LEGACY_DRAFT",
+      "588c33916eaf9c00f0883b1b0050223717d2e08576ca8c9ed6467a51afce5465",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-8t2": [
+      "LEGACY_DRAFT",
+      "9e0e05456b249bacd40738303adaacb99d1bf68dfc3d42fe4a5a8202b2645f94",
+      40,
+      8,
+      5,
+      "circle",
+      false
+    ],
+    "8-8t3": [
+      "LEGACY_DRAFT",
+      "fe40f05f428e430691f44152907fbe70944d579c2b00ca77a454d3ff33c1ea83",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-8t4": [
+      "LEGACY_DRAFT",
+      "cc02375713f51492361ef76a4f3b8a2b3daec00e216dff175a8de7f1eba4c83c",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-9t1": [
+      "LEGACY_DRAFT",
+      "d22c5cc64d3afc538d346635f93f247e0b682e1a8698e974bcbb7072b614beaa",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-9t2": [
+      "LEGACY_DRAFT",
+      "f989ebaa69398be67e908cd6035d700bc512dccb17c0f3ef61edef3b12dd419a",
+      40,
+      8,
+      5,
+      "chance",
+      false
+    ],
+    "8-9t3": [
+      "LEGACY_DRAFT",
+      "80baeb1c5bd0fb6f341369fb42e2c4120a8b7653a9a20274b31b2f9cb40aa305",
+      40,
+      8,
+      5,
+      "stats",
+      false
+    ],
+    "8-9t4": [
+      "LEGACY_DRAFT",
+      "5fa2168528bd9cf7556410ddfa96bde69bec7dc207886965591b29113517f219",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-9t5": [
+      "LEGACY_DRAFT",
+      "510fa98a3912450c096cecbb57c4ecf58fc7a7a1625bb1980580ad30fffecc76",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-9t6": [
+      "LEGACY_DRAFT",
+      "2d5908df6aa4333e81c4c95e3fa493df8f5542414cb4b35a00e0d638df31e071",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "8-9t7": [
+      "LEGACY_DRAFT",
+      "e3bf45bdbe9e506be4230f7b9e9c96debe896ac2a76588f2b4071dc5f160fb21",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-1t1": [
+      "LEGACY_DRAFT",
+      "94349d4ee257e118f07623d7f1b51c544b3e59a2a44b66268f13cb7f42852d6f",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-1t2": [
+      "LEGACY_DRAFT",
+      "7a6ff9a1d270107af1805f06ff8b70526449613ec156d3b5dc4243091481fede",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "9-1t3": [
+      "LEGACY_DRAFT",
+      "8230554faf5bda29ce6693efdb726364961653accbeffdc6d396d60617fbf099",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-1t4": [
+      "LEGACY_DRAFT",
+      "9019efb831cd4c8d243fdb36a51b84dd2ad3f71f208b2b84aa43175885e594cb",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "9-1t5": [
+      "LEGACY_DRAFT",
+      "d6c87cbaf3ceec26396de4fad38513429f0cdbfe9f47802441279557d1ea09e1",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-1t6": [
+      "LEGACY_DRAFT",
+      "c4ce2e0a61caeff9da5791af676349832d2a24180265dbafca85fa62f664eb17",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-1t7": [
+      "LEGACY_DRAFT",
+      "f83739962054051aef0b4fa032d4b8cf5d84b4bca485bd364e09618e682efd3b",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "9-1t8": [
+      "LEGACY_DRAFT",
+      "1870666b647aa343d844551e6ee7f3b8d071be031bec219624579dbfe0e1b155",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-1t9": [
+      "LEGACY_DRAFT",
+      "74b67baefeecc58ab9a7d80cd20fbd2d540f651e86614af2b2760975e98d0d29",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "9-2t1": [
+      "LEGACY_DRAFT",
+      "c859948f1ba2577c1e286465dd2e6b63ee8d296b054813a6a314861a78a95e24",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-2t2": [
+      "LEGACY_DRAFT",
+      "2b7a834fa99753975513b4de4b554be5e8fc65033e70cf18ef9b0f7e35e87b0c",
+      40,
+      8,
+      5,
+      "finance",
+      false
+    ],
+    "9-2t3": [
+      "LEGACY_DRAFT",
+      "8cab10d8c6cac16cbb8f9f7ce471422dba701bd46339256cc7db057f8c41a489",
+      40,
+      8,
+      5,
+      "finance",
+      false
+    ],
+    "9-3t1": [
+      "LEGACY_DRAFT",
+      "1d9b2a0edebae3b14c35a613298e0b79078780762f7f477278f71d927ac4a6fe",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-3t2": [
+      "LEGACY_DRAFT",
+      "abbc996a9ee94f7bdfccf64f4fb209880696880bc434781dc1590cd580fa1f32",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-3t3": [
+      "LEGACY_DRAFT",
+      "615f5edc91f282b1776dd3a32fcc97e5c15888a6717855f7effa51f7ab40135f",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-4t1": [
+      "LEGACY_DRAFT",
+      "d8b4e556257410ef48696245e5324e7189b9ebe1c7407a5419e950a4e34b7797",
+      40,
+      8,
+      4,
+      "roots",
+      false
+    ],
+    "9-4t2": [
+      "LEGACY_DRAFT",
+      "a3b25fc0872624cd60f2db579737ae459c12f739362d21863cade1d9729accf4",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-4t3": [
+      "LEGACY_DRAFT",
+      "234c8181e45ad3de86e2fc3021dfadd99fdd442a7e5e57839372958c2f4712d6",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-4t4": [
+      "LEGACY_DRAFT",
+      "b4a3a1adfbfa17b0d079f37bd5fa63445a8f2cbc0ddfb242cdc2503d8906892d",
+      40,
+      8,
+      5,
+      "roots",
+      false
+    ],
+    "9-4t5": [
+      "LEGACY_DRAFT",
+      "b1fb643ca7df77c717da00fa36c1f32224b416fbee2b47f5c5e06cfdbc9e7ff8",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-5t1": [
+      "LEGACY_DRAFT",
+      "c81fc359aaf99c44d5b63782be72a554829bced64f0dd8542600c61696453edb",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-5t2": [
+      "LEGACY_DRAFT",
+      "62e35a13e12419e9cb7c82c1e3f3cd9bf0058602b877e92d6295a01fb5aa0807",
+      40,
+      8,
+      5,
+      "line",
+      false
+    ],
+    "9-5t3": [
+      "LEGACY_DRAFT",
+      "daeb95d32bf3cb6e651c14b890b13e470a1f5c1b6d2716a55644d74272690ee0",
+      40,
+      8,
+      5,
+      "quadratic",
+      false
+    ],
+    "9-5t4": [
+      "LEGACY_DRAFT",
+      "c98d889711e690e451ed9ceaf933e287d929dab1899cca7eb1db115ae28f90b6",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-6t1": [
+      "LEGACY_DRAFT",
+      "939c181d7a909e7c7ce01ce457aad467fb97854acde6d7f676aa7db916c1b3d7",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-6t2": [
+      "LEGACY_DRAFT",
+      "7f024d0957d3467b83fa43afdee14e39c7ad22a69aa894a13fd0eb5bf5b8acfb",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-6t3": [
+      "LEGACY_DRAFT",
+      "e743d14f5af103ebc19dfc2bea1ca817d414eaf66304f8264bb4653c5c28aeb0",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-6t4": [
+      "LEGACY_DRAFT",
+      "f96afcb4e3736af2a12688c92e0a0e98960aac9b0f71394b43e1e7867b2b5ef0",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-7t1": [
+      "LEGACY_DRAFT",
+      "96e0a3f144d92ed1e132f20de8791cb321915eb8af52221fcfebe5d7bcc6a89a",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-7t2": [
+      "LEGACY_DRAFT",
+      "98e01c84d9f30998208e46f7fa1ce250eb2e84aab73fe487ad8239ba034a50df",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-7t3": [
+      "LEGACY_DRAFT",
+      "d20534a67aa249ef13979780aabdfcb99af65fe3f9382c496a737b91eabbe3ce",
+      40,
+      8,
+      5,
+      "triangle",
+      false
+    ],
+    "9-7t4": [
+      "LEGACY_DRAFT",
+      "4e39d61e5bf14541355a77bdb6bada1a727dafaad7db814c39450fad8d2e320e",
+      40,
+      8,
+      5,
+      "triangle",
+      false
+    ],
+    "9-8t1": [
+      "LEGACY_DRAFT",
+      "df51a8f461c036daa1dd0d0fabb772652f90b319671b0785776c0a87787abe6e",
+      40,
+      8,
+      5,
+      "triangle",
+      false
+    ],
+    "9-8t2": [
+      "LEGACY_DRAFT",
+      "acb32ae87f261f47ebc326b5293557de9799edb18ebf7d9b681869c6679eb8e5",
+      40,
+      8,
+      5,
+      "triangle",
+      false
+    ],
+    "9-8t3": [
+      "LEGACY_DRAFT",
+      "c5bded8f9bf6733d49c1cb4ef9e52d7fdb59032523c12db1ed7a606ef0e63d4f",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-8t4": [
+      "LEGACY_DRAFT",
+      "5e0591cb597837c5e2e1a836b27e9bd68af5c37d6e760c75642de8dbb1f0a892",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-8t5": [
+      "LEGACY_DRAFT",
+      "5e04dd42e2e630947226e29548f4a160fdb248ab4e8600b50aade36ec47dfa6e",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-9t1": [
+      "LEGACY_DRAFT",
+      "8cfb26a866a8ca06bcf1c301204235770ace9425b2571e177ceb7580d075cca7",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-9t2": [
+      "LEGACY_DRAFT",
+      "6c4a61b444abf7aa9808eb4d0659ce5e0fa34fc5aea55a6d28c44cf06ba1e224",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-9t3": [
+      "LEGACY_DRAFT",
+      "45ad10f283ef3de2d696d69d9aaea7892394cff4d662fde867fd19df35a48937",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-9t4": [
+      "LEGACY_DRAFT",
+      "d3481b2928f30888692ab76942ce52c57e27feb0672e2b313ab1fc0f756a2b5e",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-10t1": [
+      "LEGACY_DRAFT",
+      "99f40c0521397c3118d13ef9bdd5698d4c15dd514ae0e5b00d21344a5683577a",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "9-10t2": [
+      "LEGACY_DRAFT",
+      "a3b4c4cc842f700b274998217248d444ae0e39f0fc7dd4479e6b9f5247a2b8c2",
+      40,
+      8,
+      5,
+      "stats",
+      false
+    ],
+    "9-10t3": [
+      "LEGACY_DRAFT",
+      "548733257bf32ddd6e3ee8218381cbf44116e13299f5211bee4ce22fc9f59962",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-10t4": [
+      "LEGACY_DRAFT",
+      "9c755c5fe3dea71d39ff834dcdb93cd72dae3562d551ed371cb0c8bf091c6aab",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "9-10t5": [
+      "LEGACY_DRAFT",
+      "10ee9db0b5cce8faf674fe050ce2db6d223db58dd61e598d8e9e0e10741d9041",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-1t1": [
+      "LEGACY_DRAFT",
+      "0a16cbac54cf0e73ad6a6e21ff37ce0a3f9b5d8c9240ebe8031f85f2b71fd6ec",
+      40,
+      8,
+      5,
+      "logic",
+      false
+    ],
+    "1-1t2": [
+      "LEGACY_DRAFT",
+      "ab207a2a10c68dd77dc40bca1d8e87414111cba74282c0084b548ebad351c51f",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-1t3": [
+      "LEGACY_DRAFT",
+      "493a617a21c490da69775efec9cecee1160268752066bd4a2b85dbd503825efb",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-1t4": [
+      "LEGACY_DRAFT",
+      "a2c64c8c6114b07ba07cd27782dae3ad138a74b22ee3b3327b37e7d10b9cf9a6",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-1t5": [
+      "LEGACY_DRAFT",
+      "b586451884b227c3f31fd5511fc5fdb08b79eaf23dab099498ea8f4c5bb527cd",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-1t6": [
+      "LEGACY_DRAFT",
+      "ca896db3d8d1a6a95eb7ac48aff276e23660b24a4aa260f7d76dbe8627ee52ff",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-1t7": [
+      "LEGACY_DRAFT",
+      "8f5398e507f1650f07329fc534f9012fce68bb85ccd9e1a10ec9469df8cee5ef",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-2t1": [
+      "LEGACY_DRAFT",
+      "2a3df328b97147b51246ee525760fc65ba5e294813248cd85387fab725a1e1b2",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-2t2": [
+      "LEGACY_DRAFT",
+      "87dd69885f339f2ee230af517ff1452badedfb02a2fe668a2a5b2b1a6630f763",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-2t3": [
+      "LEGACY_DRAFT",
+      "ed2b76333b6de836960914356188b63de981621a0343b69f904661dd9dc76735",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-2t4": [
+      "LEGACY_DRAFT",
+      "855d0a300bc4a2e62358611cc1d7ecf5e39c161df9e226b12d0833b2522d4c4a",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-2t5": [
+      "LEGACY_DRAFT",
+      "006f82f2ca59e96b2f1a0b321ad0bcf205902d717fab4d3f3537fb3c2e46c9a3",
+      40,
+      8,
+      5,
+      "roots",
+      false
+    ],
+    "1-2t6": [
+      "LEGACY_DRAFT",
+      "2e957f69a061a6c95d31fd0cc89e5af0cac15dfba6bc8a28886e0fea0151a573",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-3t1": [
+      "LEGACY_DRAFT",
+      "32b4bfbcfdfbcc25b5a0ef5018c91cfdbf17d488f99fce72c1c1a83910b60ee1",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-3t2": [
+      "LEGACY_DRAFT",
+      "db004c3dc94f4032c4fb837f025e68542ef71c7f7069995a5f2414cb2b0f7642",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-3t3": [
+      "LEGACY_DRAFT",
+      "d84703afaaeccab8cad0e64588468112d12839fc54cb84bf80fcbe961031e709",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-3t4": [
+      "LEGACY_DRAFT",
+      "42f1875c093fa1a303b74f114103dc871bab1d1b8d6d4aa73736f2ad82aed112",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-3t5": [
+      "LEGACY_DRAFT",
+      "ec58da2e45f512591e8e5cd3bbdb38f4cede547c79b7d699f4205012e22acd41",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-3t6": [
+      "LEGACY_DRAFT",
+      "e59ac55f7a137afd724eb5fa658cc22e21e589938acece6d26976f8f0ff6f500",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-4t1": [
+      "LEGACY_DRAFT",
+      "200651bbfad3f9afc5dbc42896045aed2d6d8acdd83728984947bdb92521f6b4",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-4t2": [
+      "LEGACY_DRAFT",
+      "1e1a134165cf9016ed16770afbd71ab4afc1cc976761db02c01da55597e7c038",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-4t3": [
+      "LEGACY_DRAFT",
+      "ce9efb985298fcf12c097efe3de9f6c032d952da5421cd11cd071fabf0cdce12",
+      40,
+      8,
+      5,
+      "line",
+      false
+    ],
+    "1-4t4": [
+      "LEGACY_DRAFT",
+      "5953179f97faea111e608ec423d697c3a9480c1a2a150e4c7a831849e00ea4da",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-5t1": [
+      "LEGACY_DRAFT",
+      "7ec4a2c3314e24c6550bf659d69af99cd6dac4ee193a7109d84e7a3377983d62",
+      40,
+      8,
+      5,
+      "quadratic",
+      false
+    ],
+    "1-5t2": [
+      "LEGACY_DRAFT",
+      "155627a1e5dea7fbbafb4313921dc7b390269bfcbe7c33b08542577d69abd973",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-5t3": [
+      "LEGACY_DRAFT",
+      "2b79f16be05ba2f812ea67c15e27d6b907697ea9773b8347e7bde7cc9450e2b4",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-5t4": [
+      "LEGACY_DRAFT",
+      "92737de9ea1dd483087dd04820e7c8ef7f3d50a51f02ed01ee693cf5b09c6f57",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-5t5": [
+      "LEGACY_DRAFT",
+      "1f35340a5b3ad7dae74d97379562021982ac145350d18c3dfe666592ba883999",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-6t1": [
+      "LEGACY_DRAFT",
+      "c88e3b21b9cd46c8c62fbd6bfef8d6c67d0126e7631b18a5a82be0c67a24b348",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-6t2": [
+      "LEGACY_DRAFT",
+      "69b2513a866649b2e7dcca6104d7e03bf7a96a806fa9545a43724ccc1c1cb36e",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-6t3": [
+      "LEGACY_DRAFT",
+      "d8033f1e3c511ddf629b7645c193304649184966b5274e88d0e6099eb9f5323a",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-7t1": [
+      "LEGACY_DRAFT",
+      "bd19b9de8be22e6d0d1e75b30c05cb3ce601d22b26a6f5cd0b33bd7ade58c3d9",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-7t2": [
+      "LEGACY_DRAFT",
+      "519971aeb688784e50953e75ecc81184f2d22e5e7831764641b2981f3108e9f2",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-7t3": [
+      "LEGACY_DRAFT",
+      "6b57380d74ed26ebe78a57ec5d2a8c0768812aa984e6bbf28615a8601f9b4d7e",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "1-7t4": [
+      "LEGACY_DRAFT",
+      "192e7851376e36ad3680487694c89c7f56b6f7c08b79499136629643b4cb5a0b",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-7t5": [
+      "LEGACY_DRAFT",
+      "7b8f762ab278086d8b9f20c8f86cf0f079f05fce593e74a1133badc90bd11414",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-8t1": [
+      "LEGACY_DRAFT",
+      "e31a302508067575aa4c1c1e77eb49db14864277c78d89752e129989a9c93578",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-8t2": [
+      "LEGACY_DRAFT",
+      "bce3a43162fa4b0ec9366b9a4828dc054da757a2ec1ef1b1160db643dbcba5ca",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-8t3": [
+      "LEGACY_DRAFT",
+      "c24660829730b466ef62cd0586bed17814fb9d3e15ae3c9c77290da9fef5e251",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "1-8t4": [
+      "LEGACY_DRAFT",
+      "e3366dd99e863e05b7050e381d77660ea1a00a86100986af472eaf441aabb36e",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-8t5": [
+      "LEGACY_DRAFT",
+      "abb945c05fe3dd1f8f544da0443231fab63b73ed080f3388e255b51cf8c9b424",
+      40,
+      8,
+      5,
+      "finance",
+      false
+    ],
+    "1-9t1": [
+      "LEGACY_DRAFT",
+      "8d800dd4b699b086f87c0e24928f4b210062cba00416c2806314388df2fd9ac5",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-9t2": [
+      "LEGACY_DRAFT",
+      "2f922a5a54cac65261b1b563345bed7e631fa365ef727c48d9c6063b85427ecc",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-9t3": [
+      "LEGACY_DRAFT",
+      "252711cb8767205436090e9b013f0d7d3187998c8b4eb798e648a76c1f087745",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "1-9t4": [
+      "LEGACY_DRAFT",
+      "da8da311b6c987d52f7a15bc63cff653bef1ebb421711e1df5e4cc8e53f46f3d",
+      40,
+      8,
+      5,
+      "triangle",
+      false
+    ],
+    "1-9t5": [
+      "LEGACY_DRAFT",
+      "1a7eeb6b1903fc5319cda36c9445aa76639a568f27dea4b6de11c2e9305a3329",
+      40,
+      8,
+      5,
+      "stats",
+      false
+    ],
+    "1-9t6": [
+      "LEGACY_DRAFT",
+      "c9f717b32ea3eb0556c1b991b56ef312f7b57c85530ccb14edb1ae804e9e921c",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-1t1": [
+      "LEGACY_DRAFT",
+      "05feab7efd7b0665a6f54793aff7eb1dbec3d361252b6d5e95d275f7decf1a09",
+      40,
+      8,
+      5,
+      "trig",
+      false
+    ],
+    "2-1t2": [
+      "LEGACY_DRAFT",
+      "b2bf22e770d914c5aeab15aabb4f7568766bcf93b916f0eb3fa0a3fac885483b",
+      40,
+      8,
+      5,
+      "trig",
+      false
+    ],
+    "2-1t3": [
+      "LEGACY_DRAFT",
+      "9987551fcd73f17f84fd36fe7335b34425097dbaaaf39c0dbc2d52cd48eb83ae",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-1t4": [
+      "LEGACY_DRAFT",
+      "0e00687ba06139eaf5f1c79c63ccb7bbe7ca444d55e19bbf5dc5d7f05b5a709a",
+      40,
+      8,
+      5,
+      "trig",
+      false
+    ],
+    "2-1t5": [
+      "LEGACY_DRAFT",
+      "63fcb95cd8eabc4fd6bb4a1f09aad2044a4ad6d356baa0b4198b813d78951b5e",
+      40,
+      8,
+      5,
+      "trig",
+      false
+    ],
+    "2-1t6": [
+      "LEGACY_DRAFT",
+      "e92b16d4d80ee72df9a1a3049b61ab63d86ef2e02718f7bef6738c96a624ba30",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-1t7": [
+      "LEGACY_DRAFT",
+      "156750b429adce112dd47dd38f34ce0f52440d85252c6dbcba35ac77868fcb64",
+      40,
+      8,
+      5,
+      "trig",
+      false
+    ],
+    "2-1t8": [
+      "LEGACY_DRAFT",
+      "4872363ceaafaff835120e939feeca177d4237b8a381f94aa8766b318bf123b3",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-2t1": [
+      "LEGACY_DRAFT",
+      "7d121497fb86dbc130f611c04ca853e1d44f26fd058c14d2c993ba3093411f43",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "2-2t2": [
+      "LEGACY_DRAFT",
+      "70089c2f5c572d938793c667cd1dbbb6bb5a03b1ad7371d400ad03ca6fe522c3",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-2t3": [
+      "LEGACY_DRAFT",
+      "5ad4957b30fed1da308a7f43e220a276ed55b9cbbd500d83c29281153835eb74",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-2t4": [
+      "LEGACY_DRAFT",
+      "79f3f81a5f843769aab6cb199eebd40f6539f6b276b3c64d72922186ae90be95",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-2t5": [
+      "LEGACY_DRAFT",
+      "94c59e1dd9d869e02105824661538a06dd25f9bc35bac4408ec28c68f8434848",
+      40,
+      8,
+      5,
+      "trig",
+      false
+    ],
+    "2-2t6": [
+      "LEGACY_DRAFT",
+      "965afd789c17e1ba75ab2c1283bbaa03b5d271217163a4095a9e6aba82848226",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-3t1": [
+      "LEGACY_DRAFT",
+      "6a9153d75abc85541558c053424593baad6196258d1411f87dd12cbec86903ac",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "2-3t2": [
+      "LEGACY_DRAFT",
+      "972dfe9c8f683bf20a88c4cb04aa59ca2a0b7c13491810fff8a91e54a6c2fc86",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-4t1": [
+      "LEGACY_DRAFT",
+      "d39575915dbc9949214983923546a936bea03e3c7ad9ac2c3f570add3fed529b",
+      40,
+      8,
+      5,
+      "matrix",
+      false
+    ],
+    "2-4t2": [
+      "LEGACY_DRAFT",
+      "03aba6e6373cff4985fb4d320fce77886c30122669670d0d1403ed8c6c05bf8b",
+      40,
+      8,
+      5,
+      "matrix",
+      false
+    ],
+    "2-4t3": [
+      "LEGACY_DRAFT",
+      "ba1746ad3dcb9e1af413221abefccc50aa94c49bff395dcb87d55f5bf9f9722d",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-4t4": [
+      "LEGACY_DRAFT",
+      "a97b5b92de5302966f7d76a7f99e03e6930502ced824125ca1dfcd3937cd196b",
+      40,
+      8,
+      5,
+      "matrix",
+      false
+    ],
+    "2-4t5": [
+      "LEGACY_DRAFT",
+      "9156c77e2e722e01cbc963a96da904d049bb1651069df9f6fb6c39e06ee5597e",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-5t1": [
+      "LEGACY_DRAFT",
+      "ab15d586438974bb326237804f0216f5abec5d7bf9e416aef3ab1a0787b6b894",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-5t2": [
+      "LEGACY_DRAFT",
+      "561a5b1ad14a0d91225d4e309fb9c05dfc5814f43eaa21d7c58f72fe698412ae",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-5t3": [
+      "LEGACY_DRAFT",
+      "2d5f80a98ca55cf7ff04bc6f990e5886091dd75bb0e2aa12db151e4b865534b2",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-6t1": [
+      "LEGACY_DRAFT",
+      "b63b6a0171aab3fbc272e89a5aa001456c7b988ae066584de4e73bb98fb2f6e7",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-6t2": [
+      "LEGACY_DRAFT",
+      "a0a9c3df96e15cadd18d2db9fd9b110de405c9a163f6ed186713bc430f7f8ac9",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-6t3": [
+      "LEGACY_DRAFT",
+      "ab81afe4894910ce44f348295c53c2b183ab40d9b8481c2e0ae07f1e7f807c6c",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "2-6t4": [
+      "LEGACY_DRAFT",
+      "37591f8403e3bab9e8a83e9c195ee966a75c7ba4fcbd6e7e0a9d20c3f3065371",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-6t5": [
+      "LEGACY_DRAFT",
+      "7eb3a60eda78e258a0f69f9c54ae7a64901461ebd6aa6b820b1847636b2261de",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-6t6": [
+      "LEGACY_DRAFT",
+      "b775e8a1d858352e118616a9027d56a9353e7eae776ad9f384ce9759851d388e",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-6t7": [
+      "LEGACY_DRAFT",
+      "8e846dd53499b61b9cefa68a0bd6f86752d03b5a1ca58656b66b696c27a4a9e9",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "2-7t1": [
+      "LEGACY_DRAFT",
+      "1f4abe3dc609f27f1bda1a66fa28b2dbec685cb6782a32d77324059288733586",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-7t2": [
+      "LEGACY_DRAFT",
+      "00cc5ab3df105ea4233d1c740a81c34ff8a0731207c6085c464c524b56efa491",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-8t1": [
+      "LEGACY_DRAFT",
+      "b364ec49cf0cb0f963d2ad88a5e79de8ac0ab7cc2258d207c001de6dd850ac75",
+      40,
+      8,
+      5,
+      "chance",
+      false
+    ],
+    "2-8t2": [
+      "LEGACY_DRAFT",
+      "a70749b0918ecb3a08e8cfafd9a5e4c937649c145383cf6d29794b81427cf4d0",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-8t3": [
+      "LEGACY_DRAFT",
+      "42ddc847f18b8561ca8c2b12711cd7611f3e2f9f92919e2eef973fd14b8e4faf",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-8t4": [
+      "LEGACY_DRAFT",
+      "0d02d77fe026333a1cbbf7f3c2766baa4ead3d789672b76e8a0e41ba4d63b287",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-9t1": [
+      "LEGACY_DRAFT",
+      "4a5262891634b801b692d3595aea8860dfbd94af80f9ebaf50589853fbfa4300",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-9t2": [
+      "LEGACY_DRAFT",
+      "8ed203209281a9d0213b896c5a3cfefc79c1f20530a27ce63af6fad940160e04",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-9t3": [
+      "LEGACY_DRAFT",
+      "4f56c91bd9b01e43ba18c794fd11ff610bb8caf1893d8d40fb6352a4afc3a4c6",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-9t4": [
+      "LEGACY_DRAFT",
+      "3871396902f5a3eb4d13ae98ce246d584ccc0f96a3978bd4a1ce7181c3ce9925",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-9t5": [
+      "LEGACY_DRAFT",
+      "294e37b86a3ce9dcbf53690d9d5af585d953864f50f24ae6a09d84923cc5b85f",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-9t6": [
+      "LEGACY_DRAFT",
+      "62b9beb5c7aaff099b8a6c8a4079180c4ad140ee1bba646485dfb1ad0468cfe6",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-10t1": [
+      "LEGACY_DRAFT",
+      "6318c6e2d567b18e464ffcc9b4ffab6d1527e9cfc4499821bcf60f9020a1bd9a",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-10t2": [
+      "LEGACY_DRAFT",
+      "9fa94617a7bfdae4c08f26080e0a8d6acadf844caf6f0c81baa5973fb56736f3",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-10t3": [
+      "LEGACY_DRAFT",
+      "fa45c41146c08e6e33e6e7cb81908c5115ee418243e87e0d61fe92a08568af21",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-10t4": [
+      "LEGACY_DRAFT",
+      "d748b276cbc47f88acc9a4a4bdecc958ebf039835923bc3951540f8f0d0ccbe1",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-10t5": [
+      "LEGACY_DRAFT",
+      "d25c98b3e3383ff345eae2be4800542fe98686bfadd9bbd8a73aa2f2b6fec781",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-10t6": [
+      "LEGACY_DRAFT",
+      "22e08288e58ec0b8916d7317873cb3fa0ff0cafc6463ccdbb68f145259960e62",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-11t1": [
+      "LEGACY_DRAFT",
+      "9c8df2254d483aeeab1418460ce41e316f6fbd0e8fd90dd91cdfd7cf55969446",
+      40,
+      8,
+      5,
+      "finance",
+      false
+    ],
+    "2-11t2": [
+      "LEGACY_DRAFT",
+      "7d17469f54388f5d55d1c1777e4201b16280e7e17a0923e393d08f34725b235d",
+      40,
+      8,
+      5,
+      "finance",
+      false
+    ],
+    "2-11t3": [
+      "LEGACY_DRAFT",
+      "7de341871b208967bfe8edd7dc95d7ad16b43fbc5b4e120e5ccaaf066dfd5ee2",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-11t4": [
+      "LEGACY_DRAFT",
+      "709a6378e91901b2c77815a43341218538aec935e2a69c46412ac3366a11384b",
+      40,
+      8,
+      4,
+      null,
+      false
+    ],
+    "2-11t5": [
+      "LEGACY_DRAFT",
+      "971c033da4e92f4cba2af67a8be14aa66c87dece1bcc59350c8f613ad276d7bd",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "2-11t6": [
+      "LEGACY_DRAFT",
+      "44e71edefce9af6b7d82a2839da99f9fc8b954e589a2f645d684cde5dffd16d2",
+      40,
+      8,
+      5,
+      null,
+      false
+    ],
+    "3-1t1": [
+      "EXPANDED_DRAFT",
+      "7d90003a9b91ad2bda2ef49c47dc5f5d6aa4a0ac6d76388d3c0c27cb838e55d0",
+      35,
+      5,
+      40,
+      "point",
+      true
+    ],
+    "3-1t2": [
+      "EXPANDED_DRAFT",
+      "6aeeaadcf688621ff8be6e79710679062fea1ed0c3e02c75c7850b08572ad6bf",
+      35,
+      5,
+      40,
+      "point",
+      true
+    ],
+    "3-1t3": [
+      "INTRODUCTION",
+      "f0708c5d363d7075def997def180fb6f139c4e242413565bb6801f045c2cd087",
+      1,
+      0,
+      1,
+      "point",
+      false
+    ],
+    "3-1t4": [
+      "INTRODUCTION",
+      "e13fc65b3fe8009c6feb80b68869f36d3bedf47553e6f610c3e324c5c794c08e",
+      1,
+      0,
+      1,
+      "point",
+      false
+    ],
+    "3-1t5": [
+      "INTRODUCTION",
+      "c9a38d0f9366f689c03af574f61940979c0c3cecc74a723a335ba4daa94a9cf9",
+      1,
+      0,
+      1,
+      "centroid",
+      false
+    ],
+    "3-1t6": [
+      "INTRODUCTION",
+      "8d498e184cfe3cb81acc9193a9b97f057d2d59ed80ca50ca353a836386d81a88",
+      1,
+      0,
+      1,
+      "centroid",
+      false
+    ],
+    "3-1t7": [
+      "INTRODUCTION",
+      "21b795026b92dd5ff3478dfda65cd9ceaf020be2015bbf909d52c1515941f1ac",
+      1,
+      0,
+      1,
+      "centroid",
+      false
+    ],
+    "3-2t1": [
+      "INTRODUCTION",
+      "30c0cb39fa28f161d43aa0113c8f1317330ad13afecd0bfaed224eea56f9f60b",
+      1,
+      0,
+      1,
+      "line",
+      false
+    ],
+    "3-2t2": [
+      "INTRODUCTION",
+      "0712b483ef0d3101a574a8956a8db7ba105e00da480ff5f001767e72ca15b439",
+      1,
+      0,
+      1,
+      "line",
+      false
+    ],
+    "3-2t3": [
+      "INTRODUCTION",
+      "5c65bd7a72d789d6494eda4cab322f96d0dce042f6eebeb8f12abc64032e575a",
+      1,
+      0,
+      1,
+      "line",
+      false
+    ],
+    "3-2t4": [
+      "INTRODUCTION",
+      "5703ff6fa2a0ceee0ca0ea3d107fb01e582c726a3d7baf44e0805719f3618bdb",
+      1,
+      0,
+      1,
+      "slopes",
+      false
+    ],
+    "3-2t5": [
+      "INTRODUCTION",
+      "7c24651b8919e16e5584ff1edb1bf0d0faabf9feeb9a179d26dfc1a65af7b397",
+      1,
+      0,
+      1,
+      "secant",
+      false
+    ],
+    "3-2t6": [
+      "INTRODUCTION",
+      "59a36ccd8db653b279b9a930ac48acaa63d906d02f99b5b90f9fc1a61098fab9",
+      1,
+      0,
+      1,
+      "slopes",
+      false
+    ],
+    "3-3t1": [
+      "INTRODUCTION",
+      "5d4598bbae8c3044762176390f958da066c5304d053e3a69ddcb0026c13d8146",
+      1,
+      0,
+      1,
+      "circle",
+      false
+    ],
+    "3-3t2": [
+      "INTRODUCTION",
+      "b75e771fe57f5f53b9549c3406debc0fd29cb3097a542efff5de7fc4e224bd85",
+      1,
+      0,
+      1,
+      "secant",
+      false
+    ],
+    "3-3t3": [
+      "INTRODUCTION",
+      "f671fedd648cb6ce91d22fa4767976cb2c2a8d914b7ed7ee3bc8a185360db655",
+      1,
+      0,
+      1,
+      "ellipse",
+      false
+    ],
+    "3-3t4": [
+      "INTRODUCTION",
+      "02dc064f568acc383512e764f147fc2ae3f1c16652fa9e03ede6ed1b919af454",
+      1,
+      0,
+      1,
+      "quadratic",
+      false
+    ],
+    "3-3t5": [
+      "INTRODUCTION",
+      "63512378aa75a498d70bdaac43f9c5498af7f46509cf323dc4528436b420fc95",
+      1,
+      0,
+      1,
+      "ellipse",
+      false
+    ],
+    "3-3t6": [
+      "INTRODUCTION",
+      "c3af6155e9b1c69501bb1cf7e7e59328f50ef3093dfbadfe5b793a8e1524678a",
+      1,
+      0,
+      1,
+      "hyperbola",
+      false
+    ],
+    "3-4t1": [
+      "INTRODUCTION",
+      "4518cdc57079a196afa385d3425b13b609343d3e2d6b120e1c609f9caae588cf",
+      1,
+      0,
+      1,
+      "complex",
+      false
+    ],
+    "3-4t2": [
+      "INTRODUCTION",
+      "144dcc0d7a647aa4a2e3f0f78db7750f2b7423009b0ad7ac993525595cba4f8e",
+      1,
+      0,
+      1,
+      "complex",
+      false
+    ],
+    "3-4t3": [
+      "INTRODUCTION",
+      "ca64a3fa8b9e70f7a0544173a85603223cbdb302dc04ccb5ffc14ec70a0f2fec",
+      1,
+      0,
+      1,
+      "complex",
+      false
+    ],
+    "3-4t4": [
+      "INTRODUCTION",
+      "355b6b1469abfed60b9ddf723085130cd60853b4a28a24533b51fcf5f31161dc",
+      1,
+      0,
+      1,
+      "reflection",
+      false
+    ],
+    "3-4t5": [
+      "INTRODUCTION",
+      "273b0d87526072713827e69f6c5ce8a810509f3eb4f05e3e354f0eb2e8a788d1",
+      1,
+      0,
+      1,
+      "trig",
+      false
+    ],
+    "3-4t6": [
+      "INTRODUCTION",
+      "4937ba4cfde19b9160ba5a956f98fabfc4a807071d8c08f90680d2cc052dcf60",
+      1,
+      0,
+      1,
+      "trig",
+      false
+    ],
+    "3-4t7": [
+      "INTRODUCTION",
+      "5d06bf192e5bea82fda50cd677cc1c3520c0d9328c751c957ca07e8db9bf0876",
+      1,
+      0,
+      1,
+      "power",
+      false
+    ],
+    "3-5t1": [
+      "INTRODUCTION",
+      "729c1aef7988d18b3af9a5b28864ce3321ca805925956d5775e6786a961de149",
+      1,
+      0,
+      1,
+      "roots",
+      false
+    ],
+    "3-5t2": [
+      "INTRODUCTION",
+      "19b3d567bf796565406ee3fc5fa8de8e1a2c088c2a6d6928280abd902e19943b",
+      1,
+      0,
+      1,
+      "roots",
+      false
+    ],
+    "3-5t3": [
+      "INTRODUCTION",
+      "4056f299f02c5e8c9a168b9c2d73350480c66d07dbe21f8c1ef5677297290ce3",
+      1,
+      0,
+      1,
+      "remainder",
+      false
+    ],
+    "3-5t4": [
+      "INTRODUCTION",
+      "d04bea7309471ebfe252095268d9d8aea14645077299420350c52571f3ea78c8",
+      1,
+      0,
+      1,
+      "remainder",
+      false
+    ],
+    "3-5t5": [
+      "INTRODUCTION",
+      "3957a634b3da0bc4c9e9321d0f22048a1fd2965a0b44bc2ca4f3db29004ee9b3",
+      1,
+      0,
+      1,
+      "remainder",
+      false
+    ],
+    "3-6t1": [
+      "INTRODUCTION",
+      "41be6aa65be1f13448e415f554e7e5b2e3f05807fadaa509351d8da954bf8667",
+      1,
+      0,
+      1,
+      "roots",
+      false
+    ],
+    "3-6t2": [
+      "INTRODUCTION",
+      "06e5e7156c3def811c8fd3fad57617ba08713832dfb6539781bf0f68e4b655a1",
+      1,
+      0,
+      1,
+      "roots",
+      false
+    ],
+    "3-6t3": [
+      "INTRODUCTION",
+      "839ce3dbeb68a3ff8e6532f009e266eb03bb664200c8ac530844afed2de620e4",
+      1,
+      0,
+      1,
+      "roots",
+      false
+    ],
+    "3-6t4": [
+      "INTRODUCTION",
+      "b20107d731f8f78fb2c25940031a60a539eda1be0c29db700960d57834e24525",
+      1,
+      0,
+      1,
+      "roots",
+      false
+    ],
+    "3-7t1": [
+      "INTRODUCTION",
+      "ce5952f35d24d264d1fcf1256123993fb83ca5ea90df5d26cb689510da6d180a",
+      1,
+      0,
+      1,
+      "stats",
+      false
+    ],
+    "3-7t2": [
+      "INTRODUCTION",
+      "d85b91387c9248339b85ce40cbceb22059fb520b0e17fe6e0a4c1fe14fc214ad",
+      1,
+      0,
+      1,
+      "stats",
+      false
+    ],
+    "3-7t3": [
+      "INTRODUCTION",
+      "1fd03c745da0eb0f827f81156b4a5197c93993ec90ef296d670117ae20ac5c49",
+      1,
+      0,
+      1,
+      "stats",
+      false
+    ],
+    "3-7t4": [
+      "INTRODUCTION",
+      "fa045f440f1a277fed546dcaf23e9307903366b68370f3307416b644f935af32",
+      1,
+      0,
+      1,
+      "stats",
+      false
+    ],
+    "3-7t5": [
+      "INTRODUCTION",
+      "913e602b0a1b002cc6f59d14d7ef8705d14ad04963c9d82bb8169c01e171ae74",
+      1,
+      0,
+      1,
+      "stats",
+      false
+    ],
+    "3-7t6": [
+      "INTRODUCTION",
+      "aeb4b0fefbb49a59e401a3861f3f7fb1987301f203cf01de45137f07c4318df2",
+      1,
+      0,
+      1,
+      "boxplot",
+      false
+    ],
+    "3-7t7": [
+      "INTRODUCTION",
+      "0b226a75e8143224bc8e7da9955c71cedca9fe77ab4bc65fa7e72fdf584bcb40",
+      1,
+      0,
+      1,
+      "boxplot",
+      false
+    ],
+    "3-7t8": [
+      "INTRODUCTION",
+      "5c97dcd0306100c148acd2bb77dd54bf31faea9ec020548654de2b8643ae1983",
+      1,
+      0,
+      1,
+      "correlation",
+      false
+    ],
+    "3-8t1": [
+      "INTRODUCTION",
+      "fdd592f4db8260304118f96adbf69d082d1e22917200d4021879a1348da1c1f4",
+      1,
+      0,
+      1,
+      "chance",
+      false
+    ],
+    "3-8t2": [
+      "INTRODUCTION",
+      "83c89441392a8933b28b3fe9c3c3b1091b2c47a8f53e172736ff4c64faa7e1e7",
+      1,
+      0,
+      1,
+      "binomial",
+      false
+    ],
+    "3-9t1": [
+      "INTRODUCTION",
+      "77c61f3ba68f59ad241881555128856460ae6d333f1f995418f9f898902035f4",
+      1,
+      0,
+      1,
+      "tank",
+      false
+    ],
+    "3-9t2": [
+      "INTRODUCTION",
+      "a4382497d3f9761c8ff109019973715cfd503edcdfab2659c0d5df71a90a800f",
+      1,
+      0,
+      1,
+      "finance",
+      false
+    ],
+    "3-9t3": [
+      "INTRODUCTION",
+      "01114ffd96aaf5aa45a7b71e55e5f841540832191bda78827caae311e304b999",
+      1,
+      0,
+      1,
+      "scale",
+      false
+    ],
+    "3-9t4": [
+      "INTRODUCTION",
+      "a412d631a264840f55afda87c87de56b2de2c115a88c26b8cd3547d6c542d51a",
+      1,
+      0,
+      1,
+      "radical",
+      false
+    ],
+    "3-9t5": [
+      "INTRODUCTION",
+      "ad8962fdd37a3589b832a1a30a51dfde98b4a6c83f5152f908ca13f38ca56b81",
+      1,
+      0,
+      1,
+      "logic",
+      false
+    ],
+    "3-9t6": [
+      "INTRODUCTION",
+      "c8cbfc2adfe0d0da55b0a6ed718088520c6596aea073a90d7cf2acee7e07a9de",
+      1,
+      0,
+      1,
+      "energy",
+      false
+    ],
+    "3-10t1": [
+      "INTRODUCTION",
+      "b8b03cc6077add9f5ed28df9bd96f6bd90848fe05c0972b3c7cbf19feb6a6eda",
+      1,
+      0,
+      1,
+      "rate",
+      false
+    ],
+    "3-10t2": [
+      "INTRODUCTION",
+      "1131ad1b87632b61be9d3e06de5c70666a71be438ad16acd3e7d0e2e1bbd801f",
+      1,
+      0,
+      1,
+      "rate",
+      false
+    ],
+    "3-10t3": [
+      "INTRODUCTION",
+      "de3e5f0ad32892cac902a4ebac24b79f344bd6757bccb9d082ab4ae2342ca037",
+      1,
+      0,
+      1,
+      "rate",
+      false
+    ],
+    "3-10t4": [
+      "INTRODUCTION",
+      "6806263e8fdd21a0b21fcec78dacf65e9e33b89b76904408ce4c151fa1209b35",
+      1,
+      0,
+      1,
+      "integral",
+      false
+    ],
+    "3-11t1": [
+      "INTRODUCTION",
+      "2e6e5cc9b8a8bb3031f9dd6937225cb2d7501a4eb18887382b75a3bb966b9b5a",
+      1,
+      0,
+      1,
+      "point",
+      false
+    ],
+    "3-11t2": [
+      "INTRODUCTION",
+      "43089306e88bf6ccc03b8a69d00fef1e3a49a53df0dcccf9897c5c1e462de043",
+      1,
+      0,
+      1,
+      "logic",
+      false
+    ],
+    "3-11t3": [
+      "INTRODUCTION",
+      "454ec46005879c9b164347548886c415c763978c5c5e7768e1f7c534ae69a1e3",
+      1,
+      0,
+      1,
+      "graph",
+      false
+    ],
+    "3-11t4": [
+      "INTRODUCTION",
+      "52ac4b288d1a21c66d79dc8c8bc92b6ac7351312cab7df71a022578996bc3e81",
+      1,
+      0,
+      1,
+      "binary",
+      false
+    ]
+  },
+  "topicColumns": [
+    "stage",
+    "sha256",
+    "practice",
+    "exam",
+    "normalizedPatterns",
+    "visualization",
+    "requestedLevelDistribution"
+  ],
+  "visualizations": {
+    "models": 34,
+    "groupingWorkshops": 1,
+    "mappedTopics": 114,
+    "interactionE2ePassed": 114,
+    "humanReviewed": 0,
+    "pendingMapping": 248
+  },
+  "commercialConfig": {
+    "monthlyCentavos": 1900,
+    "currency": "BRL",
+    "cycle": "MONTHLY",
+    "trialHours": 168,
+    "institutionCommission": 0,
+    "institutions": false,
+    "enrollmentFeeCentavos": 0,
+    "sandboxIntegration": "MOCK_VALIDATED",
+    "productionBillingEnabled": false
+  }
+}

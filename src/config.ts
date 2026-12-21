@@ -1,14 +1,5 @@
-export const brand = {
-  name: "Trilhume",
-  subject: "Matemática",
-  symbol: "∑",
-  product: "matematica",
-  trialHours: 168,
-  launch: 1990,
-  monthly: 2490,
-  annual: 24900,
-  commission: 0.2,
-};
+import { offer } from "../worker/offer";
+export const brand = { ...offer, symbol: "∑" };
 export const sections = [
   "visao-geral",
   "usuarios",
@@ -21,8 +12,7 @@ export const sections = [
   "flashcards",
   "laboratorios",
   "inteligencia-artificial",
-  "instituicoes",
-  "afiliados",
+  ...(brand.institutions ? ["instituicoes", "afiliados"] : []),
   "relatorios",
   "infraestrutura",
   "seguranca",
@@ -57,4 +47,4 @@ export type Material = {
   access: string;
   position: number;
 };
-export const staticPilot = import.meta.env.MODE === "pages";
+export const staticPilot = import.meta.env?.MODE === "pages";

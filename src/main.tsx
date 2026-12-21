@@ -1,3 +1,14 @@
+import { publicTitles } from "./publicRoutes";
+import { StudyReview } from "./features/Review";
+import {
+  PublicLayout,
+  StudentLayout,
+  AdminLayout,
+  Offer,
+  How,
+  publicPages,
+} from "./features/Layouts";
+
 import { staticPilot } from "./config";
 import {
   lazy,
@@ -8,14 +19,7 @@ import {
   useRef,
 } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  HashRouter,
-  Navigate,
-  BrowserRouter,
-  Link,
-  NavLink,
-  useLocation,
-} from "react-router-dom";
+import { HashRouter, BrowserRouter, Link, useLocation } from "react-router-dom";
 import {
   Sun,
   Moon,
@@ -43,6 +47,9 @@ const Cards = lazy(() =>
   import("./features/Study").then((m) => ({ default: m.Cards })),
 );
 import "./style.css";
+const PublicLesson = lazy(() =>
+  import("./features/Editorial").then((m) => ({ default: m.PublicLesson })),
+);
 const Course = lazy(() => import("./features/Course"));
 const Profile = lazy(() => import("./features/Account")),
   Admin = lazy(() => import("./features/Editor")),
@@ -84,13 +91,13 @@ function FAQ() {
         ],
         [
           "Preciso de uma conta?",
-          "O piloto é gratuito. Como visitante, seu progresso fica neste navegador.",
+          "A demonstração é gratuita. Visitantes salvam o progresso neste navegador. Para acessar o curso, é preciso ter uma conta elegível e acesso vigente.",
         ],
         [
           "Todo o currículo está disponível?",
           staticPilot
-            ? "O piloto inclui uma sequência de aulas de equações. O restante está em revisão."
-            : "Os sete anos já podem ser explorados. Acesse o curso guiado para estudar os módulos em revisão.",
+            ? "Esta versão mostra o catálogo dos sete anos e as demonstrações gratuitas."
+            : "A Biblioteca mostra o planejamento dos sete anos. A liberação das aulas depende da revisão pedagógica.",
         ],
       ].map(([q, a]) => (
         <details key={q}>
@@ -99,6 +106,40 @@ function FAQ() {
         </details>
       ))}
     </>
+  );
+}
+function Contact() {
+  const [email, set] = useState<string | null>(),
+    [failed, fail] = useState(false);
+  useEffect(() => {
+    if (staticPilot) {
+      set(null);
+      return;
+    }
+    api<{ email: string | null }>("contact")
+      .then((r) => set(r.email))
+      .catch(() => fail(true));
+  }, []);
+  return (
+    <article>
+      <h1>Contato</h1>
+      <p>
+        Para relatar um erro, anote o título da aula e o passo em que ocorreu.
+        Omita senhas, documentos e dados pessoais.
+      </p>
+      {failed ? (
+        <p role="alert">Não foi possível consultar o contato.</p>
+      ) : email === undefined ? (
+        <p role="status">Consultando canal de suporte…</p>
+      ) : email ? (
+        <a href={"mailto:" + email}>{email}</a>
+      ) : (
+        <p>O atendimento por e-mail ainda está em preparação.</p>
+      )}
+      <Link className="line" to="/ajuda">
+        Central de ajuda
+      </Link>
+    </article>
   );
 }
 function Home() {
@@ -110,30 +151,31 @@ function Home() {
             <i /> Ensino Fundamental e Médio
           </div>
           <h1>
-            Matemática,
-            <br />
-            <em>passo a passo.</em>
+            Entenda o cálculo. <em>Veja o que muda.</em>
           </h1>
           <p>
-            Do 6º ano ao fim do Ensino Médio, explore conceitos, pratique com
-            exercícios e veja a matemática em movimento.
+            Explore gráficos, resolva problemas e acompanhe o que já aprendeu.
+            Comece com uma aula gratuita de equações do primeiro grau.
           </p>
           <div className="row">
-            <Link className="primary" to={staticPilot ? "/aula/1" : "/curso"}>
-              Começar a estudar <ArrowRight size={18} />
+            <Link className="primary" to="/aula/1">
+              Experimentar uma aula <ArrowRight size={18} />
             </Link>
-            <Link to="/matematica">Ver biblioteca</Link>
+            <Link to="/matematica">Ver conteúdos</Link>
           </div>
         </div>
         <div>
+          <p className="tag">Demonstração interativa</p>
           <Graph curve />
           <div className="caption">
             Mova os controles e descubra como a parábola muda.
           </div>
         </div>
       </section>
+      <How />
+      <Link to="/beneficios">Recursos para o seu estudo →</Link>
       <Years />
-      <Resources />
+      <Offer />
       <FAQ />
     </>
   );
@@ -142,7 +184,7 @@ const pages: Record<string, string> = {
   assistente:
     "O assistente de dúvidas está desativado. Consulte os exemplos resolvidos nas aulas.",
   privacidade:
-    "O modo visitante salva progresso e tema no navegador. Com conta, o Firebase processa credenciais e a plataforma registra perfil e progresso. Não inclua dados sensíveis no perfil. Exclusão em Minha conta. Política preliminar em revisão.",
+    "O modo visitante salva progresso e tema no navegador. Com conta, o Firebase processa credenciais e a plataforma registra perfil e progresso. Não inclua dados sensíveis no perfil. Exclusão em Minha conta. A contratação em ambiente de testes transmite dados do pagador ao Asaas. Para solicitar atendimento, consulte Contato. Política preliminar em revisão.",
   termos:
     "Ambiente piloto de estudo individual, com materiais sujeitos a revisão. Sem cobranças ou vínculo institucional com órgãos oficiais. Termos preliminares.",
   restrito: "Acesso restrito.",
@@ -189,6 +231,7 @@ function App() {
         M("");
       }
     } catch (e) {
+      if (current !== user) return;
       A(null);
       P(guest());
       M((e as Error).message);
@@ -217,6 +260,11 @@ function App() {
     return () => clearTimeout(timer);
   }, [account, refresh]);
   useEffect(() => {
+    const label = publicTitles.get(path.slice(1));
+    document.title = (label ? label + " · " : "") + "Trilhume Matemática";
+    document
+      .querySelector('meta[name="robots"]')
+      ?.setAttribute("content", label ? "index, follow" : "noindex, nofollow");
     window.scrollTo(0, 0);
   }, [path]);
   const save = useCallback(
@@ -248,11 +296,36 @@ function App() {
     switch (page) {
       case "":
         return <Home />;
+      case "como-funciona":
+        return (
+          <>
+            <h1>Estudar no Trilhume</h1>
+            <How />
+            <FAQ />
+          </>
+        );
+      case "escolas":
+        return (
+          <>
+            <h1>Para escolas</h1>
+            <p>
+              Experimente uma atividade com a turma. Peça aos alunos que
+              prevejam onde a parábola corta o eixo vertical. Depois, mude o
+              termo constante e confira a previsão.
+            </p>
+            <Graph curve />
+            <p>
+              O programa institucional está em avaliação. A demonstração é livre
+              e dispensa cadastro da turma.
+            </p>
+            <Link to="/ajuda">Ajuda e orientações</Link>
+          </>
+        );
       case "curso":
-        if (staticPilot) return <Navigate replace to="/aula/1" />;
+        if (staticPilot) return <PublicLesson moduleId={id} />;
         return (
           <Course
-            key={current?.uid + String(!!account)}
+            key={JSON.stringify([current?.uid, account?.state, id])}
             id={id}
             account={!!account}
           />
@@ -283,6 +356,17 @@ function App() {
         return (
           <>
             <h1>Meus estudos</h1>
+            {account && !staticPilot && (
+              <StudyReview key={current?.uid} account={account} />
+            )}
+            {!p.history.length && (
+              <p>Escolha uma aula para começar seu histórico de estudo.</p>
+            )}
+            {staticPilot && (
+              <Link to="/matematica" className="primary">
+                Explorar catálogo →
+              </Link>
+            )}
             {!staticPilot && (
               <Link className="primary" to="/curso">
                 Curso, anotações e diagnóstico →
@@ -361,8 +445,55 @@ function App() {
             )}
           </article>
         );
+      case "contato":
+        return <Contact />;
+      case "beneficios":
+        return (
+          <>
+            <h1>Aprenda com prática e revisão</h1>
+            <p>
+              Use o gráfico para testar hipóteses, compare sua solução com
+              exemplos e guarde aulas nos favoritos.
+            </p>
+            <Resources />
+            <Link to="/demonstracao">Experimentar agora →</Link>
+          </>
+        );
+      case "perguntas":
+        return (
+          <>
+            <h1>Dúvidas sobre o curso</h1>
+            <FAQ />
+          </>
+        );
+      case "demonstracao":
+        return (
+          <>
+            <h1>Como uma parábola se move?</h1>
+            <p>
+              Altere o termo constante e observe o encontro com o eixo vertical.
+              Depois, mude o sinal do coeficiente quadrático.
+            </p>
+            <Graph curve />
+            <Link className="primary" to="/aula/1">
+              Resolver equações
+            </Link>
+          </>
+        );
       case "ajuda":
-        return <FAQ />;
+        return (
+          <>
+            <h1>Central de ajuda</h1>
+            <p>
+              Em Minha conta, confirme seu e-mail, escolha o ano e salve o
+              perfil. Se já tiver uma conta, use Recuperar senha para receber um
+              link.
+            </p>
+            <Link to="/conta">Minha conta</Link> ·{" "}
+            <Link to="/contato">Contato</Link>
+            <FAQ />
+          </>
+        );
       case "configuracoes":
         return (
           <>
@@ -385,21 +516,8 @@ function App() {
         return (
           <>
             <h1>Planos</h1>
-            <p>
-              Piloto gratuito · Teste de {brand.trialHours / 24} dias sem cartão
-              ou renovação automática.
-            </p>
-            {[brand.launch, brand.monthly, brand.annual].map((c, i) => (
-              <p key={c}>
-                {["Lançamento mensal", "Individual mensal", "Anual"][i]} ·{" "}
-                {(c / 100).toLocaleString("pt-BR", {
-                  style: "currency",
-                  currency: "BRL",
-                })}
-              </p>
-            ))}
-            <p>Valores provisórios. Cobranças desativadas.</p>
-            <Link to="/conta">Minha conta</Link>
+            <Offer />
+            <FAQ />
           </>
         );
       default:
@@ -420,18 +538,14 @@ function App() {
             <b>{brand.symbol}</b>
             {brand.name} <span>{brand.subject}</span>
           </Link>
-          <nav>
-            {[
-              ["/", "Início"],
-              ["/matematica", "Biblioteca"],
-              ["/laboratorio", "Laboratório"],
-              ["/estudar", "Meus estudos"],
-            ].map(([s, t]) => (
-              <NavLink key={s} to={s}>
-                {t}
-              </NavLink>
-            ))}
-          </nav>
+          {publicPages.has(page) ? (
+            <PublicLayout />
+          ) : (
+            <nav aria-label="Site">
+              <Link to="/">Início</Link>
+              <Link to="/planos">Planos</Link>
+            </nav>
+          )}
           <div className="actions">
             <button aria-label="Alternar tema" onClick={theme}>
               {dark ? <Sun /> : <Moon />}
@@ -462,19 +576,28 @@ function App() {
         )}
         {account?.state === "EXPIRED" && (
           <p>
-            Seu teste terminou. Seu progresso continua salvo.{" "}
+            Seu período de acesso terminou. Seu progresso continua salvo.{" "}
             <Link to="/planos">Conhecer planos</Link> ·{" "}
             <Link to="/progresso">Meu progresso</Link> ·{" "}
             <Link to="/aula/1">Aulas gratuitas</Link>
           </p>
         )}
         <Suspense fallback="Carregando…">
-          <div key={path}>{screen()}</div>
+          <div key={path}>
+            {publicPages.has(page) ? (
+              screen()
+            ) : page === "administracao" ? (
+              <AdminLayout>{screen()}</AdminLayout>
+            ) : (
+              <StudentLayout>{screen()}</StudentLayout>
+            )}
+          </div>
         </Suspense>
       </main>
       <footer className="wrap row">
         {[
           "ajuda",
+          "contato",
           "planos",
           "privacidade",
           "termos",
@@ -485,6 +608,7 @@ function App() {
             {
               [
                 "Ajuda",
+                "Contato",
                 "Planos",
                 "Privacidade",
                 "Termos",

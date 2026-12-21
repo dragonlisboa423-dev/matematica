@@ -33,6 +33,13 @@ export function Years() {
     </section>
   );
 }
+type Module = {
+  id: string;
+  year: number;
+  unit: string;
+  topics: string[];
+  editorial: boolean;
+};
 export function Library({ path, p }: { path: string; p: Progress }) {
   const n = byId.get(path),
     [q, Q] = useState(""),
@@ -40,8 +47,21 @@ export function Library({ path, p }: { path: string; p: Progress }) {
     [year, Y] = useState(""),
     [level, L] = useState(""),
     [ready, R] = useState(false),
+    [loading, setLoading] = useState(staticPilot),
+    [failed, setFailed] = useState(false),
+    [modules, setModules] = useState<Module[]>([]),
     [list, D] = useState<Material[]>([]);
   useEffect(() => {
+    if (staticPilot)
+      fetch(import.meta.env.BASE_URL + "aulas/index.json")
+        .then((r) => r.json() as Promise<Module[]>)
+        .then(setModules)
+        .catch(() => setFailed(true))
+        .finally(() => setLoading(false));
+    else
+      api<Module[]>("course/index")
+        .then((data) => setModules(data.filter((m) => m.editorial)))
+        .catch(() => setModules([]));
     api<Material[]>("library")
       .then(D)
       .catch(() => {});
@@ -49,6 +69,45 @@ export function Library({ path, p }: { path: string; p: Progress }) {
   if (!n) return <h1>Categoria inexistente</h1>;
   const root = path === "/matematica",
     filter = !!(q || year || stage || level || ready);
+  const scope = year || stage || path;
+  const lessons = modules.flatMap((m) => {
+    const grade = years.find((g) => g.year === m.year);
+    if (
+      !grade ||
+      !(
+        grade.id.startsWith(scope + "/") ||
+        scope === grade.id ||
+        scope.startsWith(grade.id + "/")
+      )
+    )
+      return [];
+    return m.topics.flatMap((title, i) => {
+      if (!fold(title).includes(fold(q))) return [];
+      if (
+        !staticPilot &&
+        scope.startsWith(grade.id + "/") &&
+        fold(n.title) !== fold(m.unit) &&
+        fold(n.title) !== fold(title)
+      )
+        return [];
+      return [
+        { title, year: m.year, url: "/curso/" + m.id + "?topico=" + (i + 1) },
+      ];
+    });
+  });
+  const hasTopic = (id: string) => {
+    const node = byId.get(id);
+    return (
+      node &&
+      modules.some(
+        (m) =>
+          node.year === m.year &&
+          (node.type === "ano" ||
+            fold(node.title) === fold(m.unit) ||
+            m.topics.some((t) => fold(t) === fold(node.title))),
+      )
+    );
+  };
   const published = (id: string) =>
     list.some((m) => m.node === id || m.node.startsWith(id + "/"));
   const matched = list.filter((m) =>
@@ -61,7 +120,7 @@ export function Library({ path, p }: { path: string; p: Progress }) {
   );
   const results = filter
     ? search(year || stage || path, q, level, false).filter(
-        (v) => !ready || available(v.id) || published(v.id),
+        (v) => !ready || available(v.id) || published(v.id) || hasTopic(v.id),
       )
     : nodes.filter((v) => v.parent === path);
   const crumbs = nodes.filter((v) => path.startsWith(v.id + "/"));
@@ -89,14 +148,16 @@ export function Library({ path, p }: { path: string; p: Progress }) {
           Curso guiado e avaliações →
         </Link>
       )}
-      {n.year > 0 && (
+      {!staticPilot && n.year > 0 && (
         <p>
           {n.year}º ano · {n.classification} · {n.difficulty} ·{" "}
           {available(path)
             ? "Piloto disponível"
-            : published(path)
-              ? "Publicado"
-              : "Em preparação"}
+            : hasTopic(path)
+              ? "Aulas disponíveis para revisão"
+              : published(path)
+                ? "Publicado"
+                : "Em preparação"}
         </p>
       )}
       <div className="row">
@@ -141,17 +202,58 @@ export function Library({ path, p }: { path: string; p: Progress }) {
             </select>
           </>
         )}
-        <select aria-label="Dificuldade" onChange={(e) => L(e.target.value)}>
-          <option value="">Todos os níveis</option>
-          {["Básico", "Intermediário", "Avançado"].map((x) => (
-            <option key={x}>{x}</option>
-          ))}
-        </select>
-        <label>
-          <input type="checkbox" onChange={(e) => R(e.target.checked)} />{" "}
-          Disponíveis
-        </label>
+        {!staticPilot && (
+          <>
+            <select
+              aria-label="Dificuldade"
+              onChange={(e) => L(e.target.value)}
+            >
+              <option value="">Todos os níveis</option>
+              {["Básico", "Intermediário", "Avançado"].map((x) => (
+                <option key={x}>{x}</option>
+              ))}
+            </select>
+            <label>
+              <input type="checkbox" onChange={(e) => R(e.target.checked)} />{" "}
+              Disponíveis
+            </label>
+          </>
+        )}
       </div>
+      {staticPilot && <p>Do 6º EF ao 3º EM · Catálogo de assuntos</p>}
+      {staticPilot && loading && <p role="status">Carregando aulas…</p>}
+      {failed && (
+        <p role="alert">Falha ao carregar a Biblioteca. Atualize a página.</p>
+      )}
+      {staticPilot && !loading && !failed && !lessons.length && !root && (
+        <Link to="/matematica">Consultar os outros anos</Link>
+      )}
+      {!level && lessons.length > 0 && (
+        <section>
+          <h2>
+            {staticPilot ? "Tópicos planejados" : "Aulas por assunto"} ·{" "}
+            {lessons.length}
+          </h2>
+          {years.map((grade) => {
+            const group = lessons.filter((t) => t.year === grade.year);
+            return (
+              group.length > 0 && (
+                <details key={grade.id} open={!!q || !!n.year || !!year}>
+                  <summary>
+                    {grade.year}º {grade.year < 4 ? "EM" : "EF"} ·{" "}
+                    {group.length} {staticPilot ? "tópicos" : "aulas"}
+                  </summary>
+                  {group.map((t) => (
+                    <p key={t.url}>
+                      <Link to={t.url}>{t.title}</Link>
+                    </p>
+                  ))}
+                </details>
+              )
+            );
+          })}
+        </section>
+      )}
       {!!n.requires.length && <p>Pré-requisitos · {links(n.requires)}</p>}
       {!!n.related.length && <p>Relacionados · {links(n.related)}</p>}
       {!filter && available(path) && (
@@ -171,24 +273,32 @@ export function Library({ path, p }: { path: string; p: Progress }) {
           {m.title} · {m.access}
         </Link>
       ))}
-      {filter && !results.length && !matched.length && (
-        <p>Nenhum resultado para esses filtros.</p>
+      {staticPilot && root && !loading && !failed && !lessons.length && (
+        <p>Nenhuma aula encontrada. Escolha outro ano ou assunto.</p>
       )}
-      {results.map((v) => (
-        <Link className="line" key={v.id} to={v.id}>
-          <strong>{v.title}</strong>
-          <small>
-            {v.year > 0 ? v.year + "º ano · " : ""}
-            {available(v.id)
-              ? "Piloto"
-              : published(v.id)
-                ? "Publicado"
-                : "Em preparação"}{" "}
-            →
-          </small>
-        </Link>
-      ))}
-      {root && !filter && (
+      {!staticPilot &&
+        filter &&
+        (level || !lessons.length) &&
+        !results.length &&
+        !matched.length && <p>Nenhum resultado para esses filtros.</p>}
+      {!staticPilot &&
+        results.map((v) => (
+          <Link className="line" key={v.id} to={v.id}>
+            <strong>{v.title}</strong>
+            <small>
+              {v.year > 0 ? v.year + "º ano · " : ""}
+              {available(v.id)
+                ? "Piloto"
+                : hasTopic(v.id)
+                  ? "Abrir aulas"
+                  : published(v.id)
+                    ? "Publicado"
+                    : "Em preparação"}{" "}
+              →
+            </small>
+          </Link>
+        ))}
+      {root && !filter && !staticPilot && (
         <>
           <Years />
           <h2>Trilhas especiais</h2>

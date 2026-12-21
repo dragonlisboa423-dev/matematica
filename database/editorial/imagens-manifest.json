@@ -1,0 +1,401 @@
+{
+  "sólidos": {
+    "file": "imagens/sólidos.png",
+    "alt": "Desenhos de um prisma quadrangular e de uma pirâmide quadrangular com vértices e arestas.",
+    "caption": "O prisma possui duas bases congruentes; a pirâmide possui uma base e um ápice.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "planificação": {
+    "file": "imagens/planificação.png",
+    "alt": "Rede de cubo: quatro quadrados em linha e um acima e outro abaixo do segundo quadrado.",
+    "caption": "As seis faces dobram pelas arestas para fechar o cubo.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "escala": {
+    "file": "imagens/escala.png",
+    "alt": "Dois triângulos retângulos semelhantes de catetos 2 e 1 cm e 4 e 2 cm.",
+    "caption": "O fator linear é 2; a área é multiplicada por 4.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "cartesiano": {
+    "file": "imagens/cartesiano.png",
+    "alt": "Eixos x e y com quatro pontos: (3,2), (−3,2), (−2,−3), (3,−2).",
+    "caption": "Leia primeiro x, depois y. Os pontos estão nos quatro quadrantes.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "medidas": {
+    "file": "imagens/medidas.png",
+    "alt": "Tabela de equivalências para metro, quilograma, hora, litro e intervalo em Celsius.",
+    "caption": "Não há um fator único para todas as grandezas.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "perímetro": {
+    "file": "imagens/perímetro.png",
+    "alt": "Retângulo 6 m por 3 m com contorno destacado e perímetro 18 m.",
+    "caption": "Some as medidas dos quatro lados.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "área": {
+    "file": "imagens/área.png",
+    "alt": "Retângulo 6 cm por 4 cm dividido pela diagonal em dois triângulos de 12 cm².",
+    "caption": "A área do retângulo é 24 cm²; cada metade mede 12 cm².",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "volume": {
+    "file": "imagens/volume.png",
+    "alt": "Bloco de cubinhos com três unidades de largura, duas de altura e duas de profundidade.",
+    "caption": "Duas camadas de seis cubos formam 12 unidades cúbicas.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "árvore": {
+    "file": "imagens/árvore.png",
+    "alt": "Árvore com duas primeiras escolhas A e B, cada uma com três resultados numerados.",
+    "caption": "2 escolhas × 3 opções = 6 combinações.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "probabilidade": {
+    "file": "imagens/probabilidade.png",
+    "alt": "Barras de 50% de chance teórica de cara, 70% e 54% em duas experiências fictícias.",
+    "caption": "Exemplo ilustrativo: a frequência experimental varia; não constitui dado observado de verdade.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "dados": {
+    "file": "imagens/dados.png",
+    "alt": "Gráfico de barras de mudas: ipê 8, jatobá 5 e pau-brasil 3.",
+    "caption": "Dados fictícios. Alturas proporcionais à frequência e eixo começando no zero.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "amostra": {
+    "file": "imagens/amostra.png",
+    "alt": "Vinte e quatro pontos, seis destacados como amostra.",
+    "caption": "A amostra observa uma parte da população; escolha e representatividade importam.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "reta": {
+    "file": "imagens/reta.png",
+    "alt": "Reta numérica de −6 a 6, com −4 e 4 a quatro unidades da origem.",
+    "caption": "Números opostos têm o mesmo módulo e posições diferentes.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "divisibilidade": {
+    "file": "imagens/divisibilidade.png",
+    "alt": "Fatorações de 12 e 18, MDC 6 e MMC 36.",
+    "caption": "Use menores expoentes no divisor comum e maiores expoentes no múltiplo comum.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "frações": {
+    "file": "imagens/frações.png",
+    "alt": "Três barras iguais, com uma metade, dois quartos e três sextos coloridos.",
+    "caption": "1/2 = 2/4 = 3/6; o tamanho da parte não muda.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "potência": {
+    "file": "imagens/potência.png",
+    "alt": "Grade quadrada 4 por 4, 16 quadradinhos, e a igualdade √16=4.",
+    "caption": "A raiz quadrada principal desfaz o quadrado de um número não negativo.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "direta": {
+    "file": "imagens/direta.png",
+    "alt": "Reta que passa pela origem, com pontos (0,0), (1,2), (2,4), (3,6), (4,8), (5,10).",
+    "caption": "A razão y/x é 2 para x positivo.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "inversa": {
+    "file": "imagens/inversa.png",
+    "alt": "Curva decrescente y=12/x, passando por (1,12), (2,6), (3,4), (4,3), (6,2) e (12,1).",
+    "caption": "O produto xy permanece constante e igual a 12.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "proporção": {
+    "file": "imagens/proporção.png",
+    "alt": "Três linhas de grupos: 2 e 3 bolinhas, 4 e 6, e 6 e 9.",
+    "caption": "A proporção entre as duas quantidades mantém-se em 2:3.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "porcentagem": {
+    "file": "imagens/porcentagem.png",
+    "alt": "Grade 10 por 10 com 25 quadrados destacados.",
+    "caption": "25 de 100 unidades correspondem a 25%.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "orçamento": {
+    "file": "imagens/orçamento.png",
+    "alt": "Barras com receita R$ 100, despesas R$ 70 e saldo R$ 30.",
+    "caption": "Saldo = receita − despesas, em um exemplo fictício.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "álgebra": {
+    "file": "imagens/álgebra.png",
+    "alt": "Três caixas com x e duas unidades avulsas.",
+    "caption": "A expressão 3x+2 depende do valor de x.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "balança": {
+    "file": "imagens/balança.png",
+    "alt": "Balança nivelada com duas caixas x e três pesos 2; equação 2x=6.",
+    "caption": "Dividir ambos os membros por 2 preserva a igualdade.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "sequências": {
+    "file": "imagens/sequências.png",
+    "alt": "Cinco termos 2,5,8,11,14 em suas respectivas posições.",
+    "caption": "Cada termo aumenta três unidades.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "transformação": {
+    "file": "imagens/transformação.png",
+    "alt": "Triângulo original e imagem deslocada três unidades à direita e uma para cima.",
+    "caption": "Todos os vértices recebem o mesmo vetor.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "simetria": {
+    "file": "imagens/simetria.png",
+    "alt": "Triângulos espelhados nos dois lados do eixo y, conectados por segmentos horizontais.",
+    "caption": "A distância perpendicular ao eixo é igual nos pontos correspondentes.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "rotação": {
+    "file": "imagens/rotação.png",
+    "alt": "Um triângulo no primeiro quadrante gira 90 graus anti-horários para o segundo quadrante.",
+    "caption": "Em torno da origem, (x,y) transforma-se em (−y,x).",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "círculo": {
+    "file": "imagens/círculo.png",
+    "alt": "Disco com borda destacada, centro, raio vertical e diâmetro horizontal.",
+    "caption": "O círculo inclui a região interna; a circunferência é sua borda.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "ângulos": {
+    "file": "imagens/ângulos.png",
+    "alt": "Duas retas horizontais paralelas atravessadas por reta inclinada, com correspondentes agudos α.",
+    "caption": "Os ângulos na mesma posição relativa são iguais.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "triângulo": {
+    "file": "imagens/triângulo.png",
+    "alt": "Triângulo com base horizontal, altura perpendicular tracejada e três ângulos internos.",
+    "caption": "A soma angular vale 180° e a área é base vezes altura dividida por dois.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "polígono": {
+    "file": "imagens/polígono.png",
+    "alt": "Hexágono regular com três diagonais partindo do mesmo vértice e quatro triângulos.",
+    "caption": "Um hexágono tem soma angular interna de (6−2)×180°.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "média": {
+    "file": "imagens/média.png",
+    "alt": "Cinco valores 2, 4, 5, 7 e 12, com média 6 e amplitude 10 indicadas.",
+    "caption": "A média usa todos os dados; a amplitude usa apenas os extremos.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "setores": {
+    "file": "imagens/setores.png",
+    "alt": "Círculo dividido em três setores de 50%, 30% e 20%.",
+    "caption": "Os setores têm ângulos de 180°, 108° e 72°, totalizando 360°.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "posição": {
+    "file": "imagens/posição.png",
+    "alt": "Tabela de unidades, dezenas, centenas e milhares para 3472.",
+    "caption": "O valor depende da posição do algarismo.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "operações": {
+    "file": "imagens/operações.png",
+    "alt": "Quinze pontos arranjados em três linhas com cinco pontos cada.",
+    "caption": "A multiplicação pode contar grupos iguais.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "polígonos": {
+    "file": "imagens/polígonos.png",
+    "alt": "Triângulo, quadrilátero e pentágono com vértices marcados.",
+    "caption": "Classifique polígonos de acordo com o número de lados.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Após a explicação do conceito; exibir legenda e alt; nunca usar como única fonte de informação."
+  },
+  "retaafim": {
+    "file": "imagens/retaafim.png",
+    "alt": "Reta de inclinação 2 e intercepto (0,1), cruzando x em −0,5.",
+    "caption": "A cada unidade em x, y cresce duas unidades.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "parábola": {
+    "file": "imagens/parábola.png",
+    "alt": "Parábola para cima com vértice (2,−1) e zeros 1 e 3.",
+    "caption": "O vértice é mínimo e os zeros são interseções com o eixo x.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "modular": {
+    "file": "imagens/modular.png",
+    "alt": "Gráfico em V com vértice (1,2).",
+    "caption": "Os ramos lineares se encontram no vértice.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "exponencial": {
+    "file": "imagens/exponencial.png",
+    "alt": "Curva crescente y=2^x, passando por (0,1), (1,2), (2,4).",
+    "caption": "A função duplica a cada aumento unitário de x e nunca atinge zero.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "logaritmo": {
+    "file": "imagens/logaritmo.png",
+    "alt": "Curva logarítmica definida somente para x positivo, com pontos (1,0), (2,1), (4,2).",
+    "caption": "O logaritmo recupera o expoente; x=0 é assíntota.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "funcoes": {
+    "file": "imagens/funcoes.png",
+    "alt": "Retas de uma função afim e sua inversa espelhadas em y=x.",
+    "caption": "A composição da função bijetiva e sua inversa retorna a entrada.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "ciclo": {
+    "file": "imagens/ciclo.png",
+    "alt": "Círculo unitário e ponto a 60 graus com coordenadas (1/2, √3/2).",
+    "caption": "Cosseno é abscissa; seno é ordenada; o raio unitário tem comprimento 1.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "trigonda": {
+    "file": "imagens/trigonda.png",
+    "alt": "Curvas seno e cosseno entre 0 e 360 graus, amplitude 1.",
+    "caption": "Ambas possuem período 360°, com fases diferentes.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "trigtri": {
+    "file": "imagens/trigtri.png",
+    "alt": "Triângulo retângulo 3-4-5 com ângulo agudo θ junto ao cateto de comprimento 4.",
+    "caption": "sen θ=3/5, cos θ=4/5 e tg θ=3/4.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "pitagoras": {
+    "file": "imagens/pitagoras.png",
+    "alt": "Triângulo retângulo de catetos 3 e 4 e hipotenusa 5.",
+    "caption": "O quadrado da hipotenusa é a soma dos quadrados dos catetos.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "tales": {
+    "file": "imagens/tales.png",
+    "alt": "Duas transversais partem da mesma origem e cruzam três retas verticais paralelas, com bases 2, 4 e 6.",
+    "caption": "Segmentos correspondentes estão na mesma proporção.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "venn": {
+    "file": "imagens/venn.png",
+    "alt": "Dois círculos sobrepostos representando A e B dentro do universo U, com interseção marcada.",
+    "caption": "A união inclui as três regiões internas; a interseção inclui apenas a sobreposição.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "logica": {
+    "file": "imagens/logica.png",
+    "alt": "Tabela-verdade de conjunção, disjunção inclusiva e implicação em quatro casos.",
+    "caption": "A implicação só é falsa no caso V→F.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "matriz": {
+    "file": "imagens/matriz.png",
+    "alt": "Duas matrizes 2 por 2, com a primeira linha de A e primeira coluna de B destacadas.",
+    "caption": "A entrada (1,1) do produto é o produto escalar da linha com a coluna.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "combinatoria": {
+    "file": "imagens/combinatoria.png",
+    "alt": "Três cartões A, B e C; exemplo de AB e BA como arranjos distintos.",
+    "caption": "Se a ordem não importa, AB e BA contam uma única escolha.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "pascal": {
+    "file": "imagens/pascal.png",
+    "alt": "Linhas 0 a 5 do triângulo de Pascal, de 1 até 1,5,10,10,5,1.",
+    "caption": "Cada entrada interna é a soma das duas vizinhas na linha anterior.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "vistas": {
+    "file": "imagens/vistas.png",
+    "alt": "Três vistas retangulares de um bloco de largura 3, profundidade 1 e altura 2.",
+    "caption": "Cada projeção usa duas dimensões perpendiculares.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "cilindro": {
+    "file": "imagens/cilindro.png",
+    "alt": "Cilindro de raio r e altura perpendicular h.",
+    "caption": "V=πr²h; área lateral=2πrh.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "cone": {
+    "file": "imagens/cone.png",
+    "alt": "Cone com raio r, altura h e geratriz g.",
+    "caption": "V=πr²h/3 e g²=r²+h².",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "esfera": {
+    "file": "imagens/esfera.png",
+    "alt": "Esfera com raio r e secção central equatorial.",
+    "caption": "A superfície tem área 4πr² e o volume é 4πr³/3.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  },
+  "tronco": {
+    "file": "imagens/tronco.png",
+    "alt": "Tronco de cone com raios R e r, separados pela altura h.",
+    "caption": "V=πh(R²+Rr+r²)/3.",
+    "origem": "Diagrama original criado para Trilhume; sem imagem de terceiros",
+    "placement": "Depois da teoria; manter alt e legenda; não mostrar solução avaliativa antecipadamente."
+  }
+}

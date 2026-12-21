@@ -161,7 +161,12 @@ export default function Admin({ page }: { page: string }) {
   return (
     <>
       <h1>Administração Geral</h1>
-      {page === "curriculo" && <Revision />}
+      {page === "curriculo" && (
+        <>
+          <Revision />
+          <TopicReview />
+        </>
+      )}
       {page === "curriculo" && (
         <details>
           <summary>Questões, relatos e lacunas por unidade</summary>
@@ -415,5 +420,126 @@ export default function Admin({ page }: { page: string }) {
         </form>
       )}
     </>
+  );
+}
+
+function TopicReview() {
+  type Draft = {
+    topic: string;
+    revision: number;
+    stage: "DRAFT" | "IN_REVIEW" | "APPROVED" | "PUBLISHED" | "ARCHIVED";
+    body: unknown;
+  };
+  const [draft, set] = useState<Draft>(),
+    [status, show] = useState<unknown>(),
+    [note, tell] = useState("");
+  const run = async (path: string, data?: unknown) => {
+    try {
+      const response = await api("operations/" + path, data);
+      if (data) {
+        set(undefined);
+        show(undefined);
+        tell("Operação registrada. Consulte o estado atualizado.");
+      } else {
+        tell("");
+        if (path === "status") show(response);
+        else set(response as Draft);
+      }
+    } catch {
+      tell(
+        "Operação indisponível. Confira a sessão recente, a versão e a validação editorial.",
+      );
+    }
+  };
+  const actions = {
+    DRAFT: ["IN_REVIEW"],
+    IN_REVIEW: ["DRAFT", "APPROVED"],
+    APPROVED: ["PUBLISHED"],
+    PUBLISHED: ["ARCHIVED"],
+    ARCHIVED: [],
+  };
+  const labels: Record<string, string> = {
+    DRAFT: "Devolver",
+    IN_REVIEW: "Iniciar revisão",
+    APPROVED: "Aprovar",
+    PUBLISHED: "Publicar",
+    ARCHIVED: "Arquivar",
+  };
+  return (
+    <details className="box">
+      <summary>Revisões por tópico e operação</summary>
+      <button onClick={() => run("status")}>
+        Indicadores, relatos e cobranças
+      </button>
+      <button
+        onClick={() => {
+          if (confirm("Reconciliar eventos pendentes no sandbox?"))
+            void run("reconcile", {});
+        }}
+      >
+        Reconciliar sandbox
+      </button>
+      {status !== undefined && <RecordView value={status} />}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          set(undefined);
+          void run(
+            "topic?id=" +
+              encodeURIComponent(
+                String(new FormData(e.currentTarget).get("topic")),
+              ),
+          );
+        }}
+      >
+        <label>
+          ID do tópico
+          <input required name="topic" placeholder="6-1t1" />
+        </label>
+        <button>Consultar versão</button>
+      </form>
+      <p role="status">{note}</p>
+      {draft && (
+        <>
+          <h3>
+            {draft.topic} · v{draft.revision} · {draft.stage}
+          </h3>
+          <details>
+            <summary>Ver conteúdo e critérios de correção</summary>
+            <RecordView value={draft.body} />
+          </details>
+          {actions[draft.stage].map((decision) => (
+            <button
+              key={decision}
+              onClick={() => {
+                const reason = prompt(
+                  "Parecer da revisão humana (mínimo de oito caracteres)",
+                );
+                if (
+                  reason &&
+                  reason.trim().length >= 8 &&
+                  confirm(
+                    labels[decision] +
+                      " " +
+                      draft.topic +
+                      " versão " +
+                      draft.revision +
+                      "?",
+                  )
+                )
+                  void run("topic?id=" + draft.topic, {
+                    decision,
+                    human: true,
+                    reason,
+                    revision: draft.revision,
+                  });
+              }}
+            >
+              {labels[decision]}
+            </button>
+          ))}
+        </>
+      )}
+    </details>
   );
 }

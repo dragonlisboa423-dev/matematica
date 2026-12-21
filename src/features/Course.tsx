@@ -1,3 +1,4 @@
+import Editorial from "./Editorial";
 import { useState, useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import katex from "katex";
@@ -14,6 +15,7 @@ type Lesson = {
   year: number;
   unit: string;
   topics: string[];
+  editorial?: boolean;
   formula: string;
   theory: string;
   example: string;
@@ -326,6 +328,7 @@ export default function Course({
     [level, L] = useState(""),
     [unit, U] = useState(""),
     [all, A] = useState<Lesson[]>([]),
+    [reload, retry] = useState(0),
     [r, S] = useState<Records>({ notes: {}, attempts: [] }),
     [err, E] = useState(""),
     [tasks, T] = useState<Task[]>([]),
@@ -337,28 +340,42 @@ export default function Course({
   const lesson = id ? byId(id) : undefined;
   useEffect(() => {
     let live = true;
+    E("");
     Promise.all([
       api<Lesson[]>("course/index"),
+      id
+        ? api<Lesson>("course/lesson?id=" + encodeURIComponent(id))
+        : Promise.resolve(null),
       remote
         ? api<Records>("course/records")
-        : Promise.resolve().then(
-            () =>
-              JSON.parse(localStorage.getItem(key) || "null") as Records | null,
-          ),
+        : Promise.resolve().then(() => {
+            try {
+              const data = JSON.parse(
+                localStorage.getItem(key) || "null",
+              ) as Records | null;
+              if (data && (!data.notes || !Array.isArray(data.attempts)))
+                throw Error();
+              return data;
+            } catch {
+              throw Error(
+                "Não foi possível ler o progresso local. Confira o armazenamento do navegador nas configurações.",
+              );
+            }
+          }),
     ])
-      .then(([a, s]) => {
+      .then(([a, detail, s]) => {
         if (!live) return;
         if (s) S(s);
-        A(a);
+        A(a.map((m) => (m.id === detail?.id ? { ...m, ...detail } : m)));
         if (!a.length) E("Nenhuma aula liberada neste ambiente.");
       })
-      .catch(() =>
-        E("Falha na conexão com o curso. Recarregue para tentar novamente."),
-      );
+      .catch((error) => {
+        if (live) E(error.message);
+      });
     return () => {
       live = false;
     };
-  }, [remote]);
+  }, [remote, id, reload]);
   function update(next: Records) {
     S(next);
     if (!remote)
@@ -412,7 +429,24 @@ export default function Course({
       </small>
     </Link>
   );
-  if (!all.length) return <p role="status">{err || "Abrindo o curso…"}</p>;
+  if (!all.length)
+    return err ? (
+      <section>
+        <h1>Curso de Matemática</h1>
+        <p role="status">{err}</p>
+        <button onClick={() => retry((n) => n + 1)}>
+          Tentar carregar novamente
+        </button>
+        <p>O curso completo requer uma conta elegível e acesso vigente.</p>
+        <div className="row">
+          <Link to="/conta">Entrar</Link>
+          <Link to="/planos">Consultar plano</Link>
+          <Link to="/aula/1">Ver demonstração</Link>
+        </div>
+      </section>
+    ) : (
+      <p role="status">Abrindo o curso…</p>
+    );
   if (tasks.length)
     return (
       <article>
@@ -428,7 +462,9 @@ export default function Course({
       n = r.notes[l.id] || blank,
       i = group.indexOf(l),
       pre = byId(l.prerequisite),
-      topic = l.topics[Number(params.get("topico")) - 1];
+      position = Number(params.get("topico")),
+      topic = l.topics[position - 1],
+      editorialId = l.id + "t" + position;
     return (
       <article>
         <Link to={"/curso?ano=" + l.year}>
@@ -446,18 +482,39 @@ export default function Course({
           {state(l)} · {percent(history(l))}
         </p>
         {topic && <h2>{topic}</h2>}
-        <details>
+        <details open={l.editorial || undefined}>
           <summary>Assuntos deste módulo</summary>
           {l.topics.map((t, j) => (
             <Link
               className="line"
               key={t}
+              aria-current={j + 1 === position ? "page" : undefined}
               to={"/curso/" + id + "?topico=" + (j + 1)}
             >
               {t}
             </Link>
           ))}
         </details>
+        {topic && l.editorial && (
+          <>
+            <Editorial
+              key={editorialId + (current?.uid ?? "")}
+              id={editorialId}
+            />
+            <nav className="row" aria-label="Navegação entre tópicos">
+              {position > 1 && (
+                <Link to={"/curso/" + id + "?topico=" + (position - 1)}>
+                  Tópico anterior
+                </Link>
+              )}
+              {position < l.topics.length && (
+                <Link to={"/curso/" + id + "?topico=" + (position + 1)}>
+                  Próximo tópico
+                </Link>
+              )}
+            </nav>
+          </>
+        )}
         {pre && (
           <p>
             Antes de começar · <Link to={"/curso/" + pre.id}>{pre.title}</Link>
@@ -473,6 +530,7 @@ export default function Course({
         ))}
         <div
           className="box overflow-x-auto"
+          aria-label="Fórmula do módulo"
           dangerouslySetInnerHTML={{
             __html: katex.renderToString(l.formula, {
               trust: false,
