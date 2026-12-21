@@ -20,11 +20,7 @@
     "moduleOnly": 59,
     "repeatedPrompts": 1,
     "repeatedAfterMaskingNumbers": 12689,
-    "legacyCandidates": [
-      608,
-      173,
-      0
-    ]
+    "legacyCandidates": [608, 173, 0]
   },
   "target": {
     "components": 9050,
@@ -69,12 +65,7 @@
     "6-1t3_DUPLICATE"
   ],
   "resume": "6-1t1",
-  "next": [
-    "6-1t2",
-    "6-1t3",
-    "6-1t4",
-    "6-1t5"
-  ],
+  "next": ["6-1t2", "6-1t3", "6-1t4", "6-1t5"],
   "approvedChecksums": {},
   "acceptance": {
     "legal": {
@@ -2228,425 +2219,77 @@
       8,
       5
     ],
-    "3-1t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-1t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-1t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-1t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-1t5": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-1t6": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-1t7": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-2t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-2t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-2t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-2t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-2t5": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-2t6": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-3t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-3t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-3t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-3t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-3t5": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-3t6": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-4t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-4t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-4t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-4t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-4t5": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-4t6": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-4t7": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-5t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-5t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-5t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-5t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-5t5": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-6t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-6t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-6t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-6t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-7t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-7t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-7t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-7t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-7t5": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-7t6": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-7t7": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-7t8": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-8t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-8t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-9t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-9t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-9t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-9t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-9t5": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-9t6": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-10t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-10t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-10t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-10t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-11t1": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-11t2": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-11t3": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ],
-    "3-11t4": [
-      "MODULE_ONLY",
-      null,
-      0,
-      0,
-      0
-    ]
+    "3-1t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-1t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-1t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-1t4": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-1t5": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-1t6": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-1t7": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-2t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-2t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-2t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-2t4": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-2t5": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-2t6": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-3t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-3t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-3t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-3t4": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-3t5": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-3t6": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-4t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-4t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-4t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-4t4": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-4t5": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-4t6": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-4t7": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-5t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-5t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-5t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-5t4": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-5t5": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-6t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-6t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-6t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-6t4": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-7t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-7t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-7t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-7t4": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-7t5": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-7t6": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-7t7": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-7t8": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-8t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-8t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-9t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-9t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-9t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-9t4": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-9t5": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-9t6": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-10t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-10t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-10t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-10t4": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-11t1": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-11t2": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-11t3": ["MODULE_ONLY", null, 0, 0, 0],
+    "3-11t4": ["MODULE_ONLY", null, 0, 0, 0]
   },
-  "topicColumns": [
-    "stage",
-    "sha256",
-    "practice",
-    "exam",
-    "normalizedPatterns"
-  ]
+  "topicColumns": ["stage", "sha256", "practice", "exam", "normalizedPatterns"],
+  "visualizations": {
+    "rendererTopics": 362,
+    "topicSpecificReviewed": 0,
+    "interactionE2ePassed": 1,
+    "status": "renderizador SVG adaptativo ligado à página; relevância matemática por tópico aguarda revisão"
+  },
+  "commercialConfig": {
+    "monthlyBRL": 19,
+    "institutionCommission": 0.3,
+    "trialHours": 168,
+    "realBillingImplemented": false
+  }
 }

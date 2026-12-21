@@ -31,46 +31,50 @@ Abra http://127.0.0.1:8787/ e depois http://127.0.0.1:8787/curso/6-1?topico=1. A
 
 ## Matriz de aceitação
 
-| ID | Situação | Evidência e trabalho restante |
-|---|---|---|
-| A01 | Parcial P0 | Autorização no Worker para corpo, tarefa, correção e mídia. Catálogo sem corpo. Testar em homologação sem prévia. |
-| A02 | Bloqueado P0 | Adaptador Asaas e conciliação passaram com mocks. Falta confirmar contrato, ambiente e cliente real de sandbox. |
+| ID  | Situação     | Evidência e trabalho restante                                                                                                                                                                                                    |
+| --- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A01 | Parcial P0   | Autorização no Worker para corpo, tarefa, correção e mídia. Catálogo sem corpo. Testar em homologação sem prévia.                                                                                                                |
+| A02 | Bloqueado P0 | Adaptador Asaas e conciliação passaram com mocks. Falta confirmar contrato, ambiente e cliente real de sandbox.                                                                                                                  |
 | A03 | Bloqueado P0 | Novo build sem exportação das aulas. O repositório e a versão estática anteriores expuseram material. Considerar esse histórico público. Separar acervo futuro em origem privada e decidir o tratamento do legado com a titular. |
-| A04 | Bloqueado P0 | D1 configurado com identificador fictício. Nenhum ambiente remoto preparado. |
-| A05 | Local | Página inicial com demonstração, navegação por área, mensalidade proposta de R$ 24,90 e aviso de indisponibilidade. |
-| A06 | Parcial | Testes com identidade e rede simuladas cobrem e-mail, conta desativada, UID divergente e revogação. Validar login, MFA, renovação e recuperação reais. |
-| A07 | Local | Consentimento, produto, prazo UTC de 168 h, concorrência e limite exato testados. Abuso com várias contas requer acompanhamento. |
-| A08 | Parcial | UID configurado, MFA, sessão recente para gestão de revisões, auditoria e rejeição de promoção sem evidência. Falta ensaio com duas contas reais. |
-| A09 | Parcial | Limites de 120 requisições públicas por minuto por endereço e 60 em rotas privadas limitadas por UID. Prévia local tem cota maior. Falta calibrar borda e tráfego escolar compartilhado. |
-| A10 | Local | Catálogo em páginas de 20 módulos, índice antigo com metadados, corpo sob demanda e respostas privadas sem cache. |
-| A11 | Parcial | 303 corpos independentes em rascunho. Faltam 59 do 3º EM e revisão dos anteriores. |
-| A12 | Parcial | Imagem protegida, recursos carregados ao abrir, vídeo com transcrição, sumário e oficina no exemplar. Sem curadoria externa validada. |
-| A13 | Bloqueado | A quantidade de itens importados não prova diversidade. Ver auditoria de conteúdo e fila. |
-| A14 | Local | Registro explícito, aliases, comparação com inventário e importação repetida. Validar associações semânticas antes de mesclar históricos. |
-| A15 | Parcial | Tentativas imutáveis por revisão, último resultado, revisão em 1 ou 7 dias e histórico por UID paginado. Histórico modular anterior permanece separado. Limite anterior de 500 no resumo modular permanece. |
-| A16 | Parcial | Correção racional e simbólica restrita, dicas e entrega integral por tópico. 33 referências objetivas conferidas, 7 discursivas com checagem estrutural. Faltam revisão independente e simulados completos de todas as etapas. |
-| A17 | Parcial | Inbox persistente, lease, retentativas, consulta canônica e estorno testados com mocks. Configurar agendamento e alarmes e verificar eventos reais em sandbox. |
-| A18 | Bloqueado | Termos preliminares e fluxo de responsável por menores exigem revisão jurídica e adequação à LGPD. |
-| A19 | Bloqueado | Conferir BNCC EF/EM, ENEM, PAS por edição e currículo DF em fonte oficial acessível. |
-| A20 | Parcial | Capturas em seis larguras sem transbordamento horizontal nos estados testados. Testar com leitor de tela, Android físico e zoom nativo. |
-| A21 | Parcial | Testes locais e restauração SQLite passaram. Sem carga, backup ou monitoramento remotos. |
-| A22 | Parcial | Atribuição única antes de assinar, vínculo de gestor, valores agregados, comissão provisória de 20% e reversão simulados. Sem transferência ou divisão automática. Validar contrato e limites de privacidade de grupos pequenos. |
+| A04 | Bloqueado P0 | D1 configurado com identificador fictício. Nenhum ambiente remoto preparado.                                                                                                                                                     |
+| A05 | Local        | Página inicial com demonstração, navegação por área, mensalidade provisória de R$ 19,00 e aviso de indisponibilidade.                                                                                                            |
+| A06 | Parcial      | Testes com identidade e rede simuladas cobrem e-mail, conta desativada, UID divergente e revogação. Validar login, MFA, renovação e recuperação reais.                                                                           |
+| A07 | Local        | Consentimento, produto, prazo UTC de 168 h, concorrência e limite exato testados. Abuso com várias contas requer acompanhamento.                                                                                                 |
+| A08 | Parcial      | UID configurado, MFA, sessão recente para gestão de revisões, auditoria e rejeição de promoção sem evidência. Falta ensaio com duas contas reais.                                                                                |
+| A09 | Parcial      | Limites de 120 requisições públicas por minuto por endereço e 60 em rotas privadas limitadas por UID. Prévia local tem cota maior. Falta calibrar borda e tráfego escolar compartilhado.                                         |
+| A10 | Local        | Catálogo em páginas de 20 módulos, índice antigo com metadados, corpo sob demanda e respostas privadas sem cache.                                                                                                                |
+| A11 | Parcial      | 303 corpos independentes em rascunho. Faltam 59 do 3º EM e revisão dos anteriores.                                                                                                                                               |
+| A12 | Parcial      | Imagem protegida, recursos carregados ao abrir, vídeo com transcrição, sumário e oficina no exemplar. Sem curadoria externa validada.                                                                                            |
+| A13 | Bloqueado    | A quantidade de itens importados não prova diversidade. Ver auditoria de conteúdo e fila.                                                                                                                                        |
+| A14 | Local        | Registro explícito, aliases, comparação com inventário e importação repetida. Validar associações semânticas antes de mesclar históricos.                                                                                        |
+| A15 | Parcial      | Tentativas imutáveis por revisão, último resultado, revisão em 1 ou 7 dias e histórico por UID paginado. Histórico modular anterior permanece separado. Limite anterior de 500 no resumo modular permanece.                      |
+| A16 | Parcial      | Correção racional e simbólica restrita, dicas e entrega integral por tópico. 33 referências objetivas conferidas, 7 discursivas com checagem estrutural. Faltam revisão independente e simulados completos de todas as etapas.   |
+| A17 | Parcial      | Inbox persistente, lease, retentativas, consulta canônica e estorno testados com mocks. Configurar agendamento e alarmes e verificar eventos reais em sandbox.                                                                   |
+| A18 | Bloqueado    | Termos preliminares e fluxo de responsável por menores exigem revisão jurídica e adequação à LGPD.                                                                                                                               |
+| A19 | Bloqueado    | Conferir BNCC EF/EM, ENEM, PAS por edição e currículo DF em fonte oficial acessível.                                                                                                                                             |
+| A20 | Parcial      | Capturas em seis larguras sem transbordamento horizontal nos estados testados. Testar com leitor de tela, Android físico e zoom nativo.                                                                                          |
+| A21 | Parcial      | Testes locais e restauração SQLite passaram. Sem carga, backup ou monitoramento remotos.                                                                                                                                         |
+| A22 | Parcial      | Atribuição única antes de assinar, vínculo de gestor, valores agregados, comissão provisória de 30% e reversão simulados. Sem transferência ou divisão automática. Validar contrato e limites de privacidade de grupos pequenos. |
+
+## Visualizações por tópico
+
+O motor de tópico sempre monta uma visualização SVG acessível com dois controles, leitura numérica em tempo real e reinício. Seleciona formas de representação por palavras do título, com fallback de grupos. Ela é uma base exploratória e pode usar relações que não correspondem à matemática do tópico específico. A implementação está tecnicamente coberta em 362/362 rotas do manifesto, mas 0/362 esquemas foram revisados e aprovados como específicos. Só o controle e reinício passaram no navegador. Não alegar gráficos de função, construções geométricas ou simulações estatísticas específicas até adaptar e testar cada domínio.
 
 ## Testes e reprodução
 
 Linux, Node 24.22.3, npm 11.19.1, Chromium 156, Wrangler local e SQLite. Instalação limpa em diretório isolado com 547 pacotes em 11 s. npm sinalizou dependências obsoletas e scripts de instalação a revisar. Os testes usaram as dependências do ambiente de trabalho. ESLint e TypeScript passaram. Builds Worker e Pages concluídos em 4,53 s e 4,47 s na última rodada do Vite. O bundle inicial supera o aviso de 500 kB. Avaliar divisão de código.
 
-| Comando | Resultado observado |
-|---|---|
-| npm test | 47 testes em 5 arquivos, 1,02 s. Firebase e Asaas simulados. |
-| npm run e2e | 9 testes em cerca de 90 s. Abrange URLs, 73 módulos, figuras, navegação, teclado, avaliação, imagem, vídeo e leitura. |
-| npm run validate:curriculum -- /caminho/do/pacote | Inventário e fila originais conferidos. Sem argumento, compara os arquivos do projeto. |
-| npm run validate:content | Validação Zod, arquivos e importação dupla em memória. |
-| npm run validate:math | Conferência independente de referências do exemplar. Não certifica os 303 originais. Execute apenas scripts privados de procedência revisada. |
-| npm run validate:migration | Importação dupla, integridade, chaves e restauração em cópia descartável comparada linha por linha. Requer npm run db antes. |
-| npm run validate:security | Inspeção de 1 arquivo público, 68 de dist e 71 da edição estática. Busca por caminhos, marcadores de conteúdo e segredos de servidor. Não é prova de ausência de todo vazamento. |
-| npm run validate:links | Falha esperada de curadoria externa. FFmpeg e FFprobe conferiram os arquivos locais. A validação documental não substitui abrir e revisar cada fonte. |
-| npm run release:check | Bloqueio esperado até haver evidências e aprovações vinculadas a checksums. Não publica. |
+| Comando                                           | Resultado observado                                                                                                                                                              |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| npm test                                          | 47 testes em 5 arquivos, 1,02 s. Firebase e Asaas simulados.                                                                                                                     |
+| npm run e2e                                       | 9 testes em cerca de 90 s. Abrange URLs, 73 módulos, figuras, navegação, teclado, avaliação, imagem, vídeo e leitura.                                                            |
+| npm run validate:curriculum -- /caminho/do/pacote | Inventário e fila originais conferidos. Sem argumento, compara os arquivos do projeto.                                                                                           |
+| npm run validate:content                          | Validação Zod, arquivos e importação dupla em memória.                                                                                                                           |
+| npm run validate:math                             | Conferência independente de referências do exemplar. Não certifica os 303 originais. Execute apenas scripts privados de procedência revisada.                                    |
+| npm run validate:migration                        | Importação dupla, integridade, chaves e restauração em cópia descartável comparada linha por linha. Requer npm run db antes.                                                     |
+| npm run validate:security                         | Inspeção de 1 arquivo público, 68 de dist e 71 da edição estática. Busca por caminhos, marcadores de conteúdo e segredos de servidor. Não é prova de ausência de todo vazamento. |
+| npm run validate:links                            | Falha esperada de curadoria externa. FFmpeg e FFprobe conferiram os arquivos locais. A validação documental não substitui abrir e revisar cada fonte.                            |
+| npm run release:check                             | Bloqueio esperado até haver evidências e aprovações vinculadas a checksums. Não publica.                                                                                         |
 
 Com servidor local ativo, executar `node scripts/smoke.mjs` e `node scripts/snapshots.mjs`. O smoke fez 270 requisições locais, paralelismo 8, zero falhas, p50 43 ms, p95 65 ms e p99 70 ms. O perfil mistura leitura do índice e tarefas em prévia. Sem autenticação externa, a medida não permite estimar capacidade para 5.000 assinantes. Em staging autorizado medir 25, 100, 250 e 500 concorrentes com rampas, limites de erro, leituras D1, latência de identidade, alarmes e teto de orçamento previamente definidos.
 

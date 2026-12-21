@@ -46,6 +46,7 @@ const rows = registry.map((r) => {
     exam: body?.assessment.length || 0,
     distinct: new Set(keys).size,
     normalized: signatures.size,
+    visualization: "adaptive-svg-pending-per-topic-review",
     checksum: body ? hash(JSON.stringify(body)) : null,
     official: proof.official ? "DOCUMENTED" : "UNVERIFIED",
     externalResources: proof.links ? "DOCUMENTED" : "UNVERIFIED",
@@ -71,6 +72,8 @@ const report = {
   originalDrafts: drafts.size,
   privateDrafts: privateFiles.length,
   moduleOnly: rows.filter((r) => !r.checksum).length,
+  interactiveRenderer: rows.length,
+  topicSpecificVisualsValidated: 0,
   repeatedPrompts: rows.reduce(
     (n, r) => n + r.practice + r.exam - r.distinct,
     0,

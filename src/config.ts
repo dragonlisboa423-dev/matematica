@@ -4,10 +4,8 @@ export const brand = {
   symbol: "∑",
   product: "matematica",
   trialHours: 168,
-  launch: 1990,
-  monthly: 2490,
-  annual: 24900,
-  commission: 0.2,
+  monthly: 1900,
+  commission: 0.3,
 };
 export const sections = [
   "visao-geral",

@@ -304,3 +304,19 @@ test("oficina por teclado, imagem protegida e leitura de mídia local", async ({
     ).toBeVisible();
   }
 });
+
+test("visualização interativa responde a controle e reinicia", async ({
+  page,
+}) => {
+  await page.goto("/curso/6-1?topico=1");
+  const panel = page.getByRole("region", { name: /Exploração interativa de/ });
+  await panel.scrollIntoViewIfNeeded();
+  const before = await panel.locator("svg").getAttribute("aria-label");
+  const slider = panel.getByLabel("Parâmetro A");
+  await slider.press("ArrowRight");
+  await expect
+    .poll(() => panel.locator("svg").getAttribute("aria-label"))
+    .not.toBe(before);
+  await panel.getByRole("button", { name: "Reiniciar visualização" }).click();
+  await expect(slider).toHaveValue("4");
+});

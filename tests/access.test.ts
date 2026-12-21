@@ -469,7 +469,7 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
   const mock = vi.fn(async (url: string, init: RequestInit) => {
     if (url.endsWith("/subscriptions")) {
       const data = JSON.parse(String(init.body));
-      expect(data.value).toBe(24.9);
+      expect(data.value).toBe(19.0);
       return Response.json({ id: "sub_fixture" });
     }
     if (init.method === "DELETE") return Response.json({ deleted: true });
@@ -489,7 +489,7 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
       subscription: "sub_fixture",
       status,
       dueDate: new Date(start * 1000).toISOString().slice(0, 10),
-      value: 24.9,
+      value: 19.0,
     });
   });
   vi.stubGlobal("fetch", mock);
@@ -517,7 +517,7 @@ test("sandbox exige token próprio e confere a cobrança canônica, estorno e at
     1,
   );
   expect(db.prepare("SELECT * FROM commissions").get()).toMatchObject({
-    amount: 498,
+    amount: 570,
     status: "PROVISIONAL",
   });
   expect((await call("billing/cancel", {})).status).toBe(200);

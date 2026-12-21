@@ -316,7 +316,11 @@ export default function Editorial({ id }: { id: string }) {
           <TopicFigure key={g.src} id={id} graphic={g} />
         ),
       )}
-      {id === "6-1t1" && <Grouping />}
+      <TopicVisualization
+        id={id}
+        title={topic.title}
+        formulas={topic.formulas}
+      />
       {sections.map(
         ([title, field]) =>
           topic[field].length > 0 && (
@@ -636,55 +640,121 @@ function ResourceView({ id, resource: r }: { id: string; resource: Resource }) {
     </details>
   );
 }
-function Grouping() {
-  const [n, set] = useState(17);
+export function TopicVisualization({
+  id,
+  title,
+  formulas = [],
+}: {
+  id: string;
+  title: string;
+  formulas?: string[];
+}) {
+  const name = title.toLocaleLowerCase("pt-BR");
+  const kind =
+    name.includes("fraç") || name.includes("porcent")
+      ? "fração"
+      : name.includes("funç") || name.includes("gráfic")
+        ? "função"
+        : name.includes("probab") || name.includes("estatíst")
+          ? "dados"
+          : name.includes("triâng") ||
+              name.includes("geometr") ||
+              name.includes("ângul")
+            ? "geometria"
+            : name.includes("numera") ||
+                name.includes("algar") ||
+                name.includes("ordem") ||
+                name.includes("posição")
+              ? "numeração"
+              : name.includes("equa") || name.includes("álgebr")
+                ? "equação"
+                : "reta";
+  const [a, setA] = useState(4),
+    [b, setB] = useState(3);
+  const reset = () => {
+    setA(4);
+    setB(3);
+  };
+  const readout =
+    kind === "fração"
+      ? `${a}/${Math.max(1, b)} = ${(a / Math.max(1, b)).toFixed(2)}`
+      : kind === "função"
+        ? `f(x) = ${a}x + ${b}; f(2) = ${2 * a + b}`
+        : kind === "dados"
+          ? `Dados ${a}, ${b}, ${a + b} · média ${((a + b + a + b) / 4).toFixed(1)}`
+          : kind === "geometria"
+            ? `Base ${a}, altura ${b} · área ${(a * b) / 2}`
+            : kind === "equação"
+              ? `${a}x + ${b} = ${a * 2 + b} · solução x = 2`
+              : `${a} grupos de ${b} · total ${a * b}`;
   return (
-    <section className="box">
-      <h3>Oficina de agrupamentos</h3>
+    <section
+      id={`visual-${id}`}
+      className="box"
+      aria-label={`Exploração interativa de ${title}`}
+    >
+      <h3>Explore · {title}</h3>
       <p>
-        Mova o controle. Observe o que acontece com as sobras ao passar de 19
-        para 20.
+        Altere os controles e observe como o resultado acompanha a
+        representação.
       </p>
       <label>
-        Quantidade de fichas{" "}
+        Parâmetro A{" "}
         <input
+          aria-label="Parâmetro A"
           type="range"
           min="1"
-          max="39"
-          value={n}
-          onChange={(e) => set(+e.target.value)}
+          max="12"
+          value={a}
+          onChange={(e) => setA(+e.target.value)}
         />
       </label>
+      <label>
+        Parâmetro B{" "}
+        <input
+          aria-label="Parâmetro B"
+          type="range"
+          min="1"
+          max="12"
+          value={b}
+          onChange={(e) => setB(+e.target.value)}
+        />
+      </label>
+      <svg
+        role="img"
+        aria-label={`${title}: ${readout}`}
+        viewBox="0 0 320 120"
+        style={{ width: "100%", maxHeight: 180 }}
+      >
+        <path d="M20 100H300M35 110V12" stroke="currentColor" fill="none" />
+        <rect x="65" y={100 - a * 6} width="38" height={a * 6} fill="#3157c8" />
+        <rect
+          x="135"
+          y={100 - b * 6}
+          width="38"
+          height={b * 6}
+          fill="#0f8b84"
+        />
+        <circle
+          cx="235"
+          cy={Math.max(18, 100 - (a * b) / 2)}
+          r="8"
+          fill="#d76b31"
+        />
+      </svg>
       <p aria-live="polite">
-        {n} fichas · {Math.floor(n / 10)}{" "}
-        {Math.floor(n / 10) === 1 ? "dezena" : "dezenas"} e {n % 10} unidades
-        soltas
+        <strong>{readout}</strong>
       </p>
-      <table>
-        <caption>Uma marca por ficha, com grupos entre colchetes</caption>
-        <thead>
-          <tr>
-            <th>Grupo</th>
-            <th>Registro</th>
-            <th>Sobra</th>
-          </tr>
-        </thead>
-        <tbody>
-          {[5, 10].map((k) => (
-            <tr key={k}>
-              <th scope="row">{k} fichas</th>
-              <td
-                style={{ overflowWrap: "anywhere" }}
-                aria-label={Math.floor(n / k) + " grupos"}
-              >
-                {("[" + "•".repeat(k) + "] ").repeat(Math.floor(n / k)) || "—"}
-              </td>
-              <td>{n % k}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <small>Fonte · contagem calculada a partir do controle.</small>
+      {formulas.slice(0, 1).map((f) => (
+        <p key={f}>{f}</p>
+      ))}
+      <button type="button" onClick={reset}>
+        Reiniciar visualização
+      </button>
+      <small>
+        Esquema exploratório adaptado ao tópico. Conferir a correspondência
+        conceitual na revisão pedagógica.
+      </small>
     </section>
   );
 }
