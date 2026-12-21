@@ -2,7 +2,7 @@
   "phase": "JAN_2027_LOCAL_NO_GO",
   "main": "f418b1987cc185eb152fb222fc917dcf607a59a0",
   "base": "109a501",
-  "code": "f4aa37c",
+  "code": "f4096f1",
   "branch": "launch/janeiro-2027",
   "artifacts": [
     "docs/EXECUTION_CHECKPOINT.md",
@@ -12,7 +12,9 @@
     ".local/qa/quality.json",
     ".local/qa/rendered.json",
     ".local/qa/launch-load.json",
-    ".local/qa/screens"
+    ".local/qa/screens",
+    "docs/REVISAO_HOMOLOGACAO.md",
+    "wrangler.homologacao.example.jsonc"
   ],
   "metrics": {
     "baseline": 781,
@@ -22,12 +24,12 @@
     "correctedDrafts": 1,
     "moduleOnly": 0,
     "interactiveRenderer": 114,
-    "practice": 12208,
-    "assessment": 2426,
-    "examples": 1576,
-    "expanded": 1,
-    "levelTargets": 1,
-    "introductions": 58,
+    "practice": 12242,
+    "assessment": 2431,
+    "examples": 1578,
+    "expanded": 2,
+    "levelTargets": 2,
+    "introductions": 57,
     "topicSpecificVisualsValidated": 0,
     "repeatedPrompts": 0,
     "repeatedAfterMaskingNumbers": 12688,
@@ -40,8 +42,8 @@
   },
   "progress": {
     "draft": 362,
-    "expandedThirdYear": 1,
-    "introductoryThirdYear": 58,
+    "expandedThirdYear": 2,
+    "introductoryThirdYear": 57,
     "humanReviewed": 0,
     "approved": 0,
     "published": 0
@@ -53,10 +55,10 @@
     "release": "NO_GO"
   },
   "tests": {
-    "unitAndIntegration": 52,
-    "browser": 14,
+    "unitAndIntegration": 54,
+    "browser": 15,
     "renderedTopics": 362,
-    "screenshots": 19,
+    "screenshots": 21,
     "localLoad": {
       "environment": "local preview",
       "total": 200,
@@ -78,8 +80,8 @@
     "LEGAL_REVIEW",
     "LIVE_FIREBASE_ASAAS_PENDING"
   ],
-  "resume": "3-1t2",
-  "next": ["3-1t2", "6-1t1", "3-1t3", "3-1t4"],
+  "resume": "3-1t3",
+  "next": ["3-1t3", "6-1t1", "3-1t4", "3-1t5"],
   "approvedChecksums": {},
   "acceptance": {
     "legal": {
@@ -2849,13 +2851,13 @@
       true
     ],
     "3-1t2": [
-      "INTRODUCTION",
-      "14de47e76f491fda00f6504e20b0a4e8c312293b91f236b7248d58a427ab2a1d",
-      1,
-      0,
-      1,
+      "EXPANDED_DRAFT",
+      "6aeeaadcf688621ff8be6e79710679062fea1ed0c3e02c75c7850b08572ad6bf",
+      35,
+      5,
+      40,
       "point",
-      false
+      true
     ],
     "3-1t3": [
       "INTRODUCTION",

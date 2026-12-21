@@ -20,7 +20,7 @@ Abra http://127.0.0.1:8787/ e depois http://127.0.0.1:8787/curso/6-1?topico=1. A
 
 ## Auditoria de conteúdo
 
-Foram preservados 781 nós do catálogo, 362 identificadores temáticos e 73 módulos. A comparação por título e ano indicou 173 coincidências únicas e 608 nós sem correspondência literal. Esses resultados são candidatos para reconciliação editorial. Com o acervo reservado, todos os tópicos têm conteúdo renderizado localmente. A versão atual tem 12.208 questões de prática, 2.426 de avaliação e 1.576 exemplos. Há 58 introduções do 3º EM e um capítulo ampliado de geometria analítica com 40 itens. O exemplar de numeração do 6º ano tem revisão reservada e cinco materiais. Há 12.688 ocorrências legadas que repetem um padrão ao ocultar números. A verificação oficial de referências e a aprovação humana continuam pendentes para todos os 362 tópicos.
+Foram preservados 781 nós do catálogo, 362 identificadores temáticos e 73 módulos. A comparação por título e ano indicou 173 coincidências únicas e 608 nós sem correspondência literal. Esses resultados são candidatos para reconciliação editorial. Com o acervo reservado, todos os tópicos têm conteúdo renderizado localmente. A versão atual tem 12.242 questões de prática, 2.431 de avaliação e 1.578 exemplos. Há 57 introduções do 3º EM e dois capítulos ampliados de geometria analítica com 40 itens cada. O exemplar de numeração do 6º ano tem revisão reservada e cinco materiais. Há 12.688 ocorrências legadas que repetem um padrão ao ocultar números. A verificação oficial de referências e a aprovação humana continuam pendentes para todos os 362 tópicos.
 
 ## Matriz de aceitação
 
