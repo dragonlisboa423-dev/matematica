@@ -451,6 +451,7 @@ test("limite público por janela e proteção de cache", async () => {
 function sandbox() {
   Object.assign(env, {
     ENVIRONMENT: "sandbox",
+    APP_BASE_URL: "http://localhost",
     ASAAS_ENV: "sandbox",
     BILLING_ENABLED: "sandbox",
     ASAAS_API_KEY: "fixture-key",
@@ -756,4 +757,66 @@ test("configuração misturada não habilita o gateway nem a prévia", async () 
   expect((await notify("blocked")).status).toBe(404);
   expect((await call("course/lesson?id=6-1")).status).toBe(401);
   expect((await call("billing/checkout", { accept: true })).status).toBe(404);
+});
+test("sitemap só anuncia páginas públicas no domínio configurado", async () => {
+  env.APP_BASE_URL = "https://site.example";
+  expect(
+    (await worker.fetch(new Request("https://outro.example/sitemap.xml"), env))
+      .status,
+  ).toBe(404);
+  const res = await worker.fetch(
+    new Request("https://site.example/sitemap.xml"),
+    env,
+  );
+  expect(res.headers.get("content-type")).toContain("application/xml");
+  const xml = await res.text();
+  expect(xml).toContain("https://site.example/planos");
+  expect(xml).not.toMatch(/administracao|conta\b|curso|api\//);
+});
+test("reativação preserva contrato anterior e isola estorno tardio", async () => {
+  sandbox();
+  db.exec(
+    "INSERT INTO billing_subscriptions(uid,product,reference,provider,status,amount) VALUES('a','matematica','old','sub_old','CANCELED',1900); INSERT INTO contract_history VALUES('old','matematica',unixepoch());",
+  );
+  const mock = vi.fn(async (url: string, init: RequestInit) => {
+    if (url.endsWith("/subscriptions"))
+      return Response.json({ ...JSON.parse(String(init.body)), id: "sub_new" });
+    if (url.endsWith("/payments")) return Response.json({ data: [] });
+    return Response.json({
+      id: "pay_fixture",
+      customer: "cus_fixture",
+      subscription: "sub_old",
+      status: "REFUNDED",
+      value: 19,
+      refunds: null,
+      dueDate: "2026-01-31",
+    });
+  });
+  vi.stubGlobal("fetch", mock);
+  expect(
+    await (await call("billing/checkout", { accept: true })).json(),
+  ).toMatchObject({ status: "PENDING" });
+  expect((await call("delete", {})).status).toBe(409);
+  await notify("old_refund");
+  await reconcile(env);
+  expect(await (await call("billing/status")).json()).toMatchObject({
+    status: "PENDING",
+    history: [{ status: "REFUNDED" }],
+  });
+  expect(
+    db.prepare("SELECT provider FROM contracts WHERE status='PENDING'").get(),
+  ).toMatchObject({ provider: "sub_new" });
+  expect((await call(paid)).status).toBe(403);
+});
+test("configuração incompleta, chave de produção e token compartilhado fecham o Sandbox", async () => {
+  sandbox();
+  const key = env.ASAAS_API_KEY;
+  env.ASAAS_API_KEY = "$aact_prod_fixture";
+  expect((await notify("e1")).status).toBe(404);
+  env.ASAAS_API_KEY = key;
+  env.ASAAS_WEBHOOK_TOKEN = key;
+  expect((await notify("e2")).status).toBe(404);
+  env.ASAAS_WEBHOOK_TOKEN = "fixture-hook";
+  delete env.APP_BASE_URL;
+  expect((await notify("e3")).status).toBe(404);
 });

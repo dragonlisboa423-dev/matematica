@@ -19,7 +19,7 @@ const paymentSchema = z.object({
   invoiceUrl: z.string().nullish(),
   netValue: z.number().nonnegative().nullish(),
   billingType: identifier.nullish(),
-  refunds: z.array(z.unknown()).optional(),
+  refunds: z.array(z.unknown()).nullish(),
 });
 const response = (body: unknown, status = 200) =>
   Response.json(body, {
@@ -32,7 +32,9 @@ export function enabled(env: Env) {
     env.BILLING_ENABLED === "sandbox" &&
     env.ENVIRONMENT === "sandbox" &&
     env.ASAAS_ENV === "sandbox" &&
+    !!env.APP_BASE_URL &&
     !!env.ASAAS_API_KEY &&
+    !env.ASAAS_API_KEY.startsWith("$aact_prod_") &&
     !!env.ASAAS_WEBHOOK_TOKEN &&
     env.ASAAS_WEBHOOK_TOKEN !== env.ASAAS_API_KEY
   );

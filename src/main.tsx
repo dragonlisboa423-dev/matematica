@@ -1,3 +1,4 @@
+import { publicTitles } from "./publicRoutes";
 import { StudyReview } from "./features/Review";
 import {
   PublicLayout,
@@ -7,7 +8,7 @@ import {
   How,
   publicPages,
 } from "./features/Layouts";
-import { PublicLesson } from "./features/Editorial";
+
 import { staticPilot } from "./config";
 import {
   lazy,
@@ -46,6 +47,9 @@ const Cards = lazy(() =>
   import("./features/Study").then((m) => ({ default: m.Cards })),
 );
 import "./style.css";
+const PublicLesson = lazy(() =>
+  import("./features/Editorial").then((m) => ({ default: m.PublicLesson })),
+);
 const Course = lazy(() => import("./features/Course"));
 const Profile = lazy(() => import("./features/Account")),
   Admin = lazy(() => import("./features/Editor")),
@@ -227,6 +231,7 @@ function App() {
         M("");
       }
     } catch (e) {
+      if (current !== user) return;
       A(null);
       P(guest());
       M((e as Error).message);
@@ -255,6 +260,11 @@ function App() {
     return () => clearTimeout(timer);
   }, [account, refresh]);
   useEffect(() => {
+    const label = publicTitles.get(path.slice(1));
+    document.title = (label ? label + " · " : "") + "Trilhume Matemática";
+    document
+      .querySelector('meta[name="robots"]')
+      ?.setAttribute("content", label ? "index, follow" : "noindex, nofollow");
     window.scrollTo(0, 0);
   }, [path]);
   const save = useCallback(
@@ -315,7 +325,7 @@ function App() {
         if (staticPilot) return <PublicLesson moduleId={id} />;
         return (
           <Course
-            key={current?.uid + String(account?.state)}
+            key={JSON.stringify([current?.uid, account?.state, id])}
             id={id}
             account={!!account}
           />

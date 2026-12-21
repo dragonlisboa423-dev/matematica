@@ -1,3 +1,4 @@
+import { publicTitles } from "../publicRoutes";
 import { Link, NavLink } from "react-router-dom";
 import type { ReactNode } from "react";
 import { brand } from "../config";
@@ -20,19 +21,9 @@ const studentMenu = [
   ["/progresso", "Progresso"],
   ["/conta", "Conta"],
 ];
-export const publicPages = new Set([
-  "",
-  "como-funciona",
-  "escolas",
-  "contato",
-  "beneficios",
-  "perguntas",
-  "demonstracao",
-  "planos",
-  "ajuda",
-  "privacidade",
-  "termos",
-]);
+export const publicPages = new Set(
+  Array.from(publicTitles.keys()).filter((key) => key !== "matematica"),
+);
 function menu(entries: string[][]) {
   return entries.map(([path, label]) => (
     <NavLink end={path === "/"} key={path} to={path}>

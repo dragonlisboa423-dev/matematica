@@ -1,3 +1,4 @@
+import { publicTitles } from "../src/publicRoutes";
 import { overview } from "./metrics";
 import { management } from "./management";
 import { acceptWebhook, billing, enabled, reconcile, sweep } from "./payments";
@@ -64,6 +65,27 @@ const product = brand.product;
 async function serve(req: Request, env: Env) {
   const ownerUid = env.OWNER_UID || env.TRILHUME_OWNER_UID;
   const { pathname: path, searchParams: params, origin } = new URL(req.url);
+  if (path === "/sitemap.xml") {
+    if (req.method !== "GET") return invalid(405);
+    const site = new URL(env.APP_BASE_URL || origin);
+    if (site.origin !== origin || !["https:", "http:"].includes(site.protocol))
+      return invalid(404);
+    const root = site.origin.replaceAll("&", "&amp;");
+    return new Response(
+      '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+        Array.from(
+          publicTitles.keys(),
+          (route) => "<url><loc>" + root + "/" + route + "</loc></url>",
+        ).join("") +
+        "</urlset>",
+      {
+        headers: {
+          "Content-Type": "application/xml; charset=utf-8",
+          "Cache-Control": "public, max-age=900",
+        },
+      },
+    );
+  }
   if (path === "/administracao" || path.startsWith("/administracao/")) {
     // Direct navigation never returns the panel or administrative data.
     if (!req.headers.has("Authorization")) {
