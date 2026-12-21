@@ -453,3 +453,42 @@ test("recuperação de falha temporária e persistente de leitura", async ({
   await expect(page.getByLabel("Quantidade de fichas")).toBeVisible();
   expect(hits).toBe(3);
 });
+
+test("plano cartesiano renderiza a revisão e corrige a avaliação", async ({
+  page,
+  request,
+}) => {
+  const file = ".local/private/3-1t2/pratica.txt";
+  test.skip(!existsSync(file), "Banco reservado do plano cartesiano");
+  const topic = await (await request.get("/api/topics/3-1t2")).json();
+  expect(topic.revision).toBe(2);
+  expect(topic.exercises).toHaveLength(35);
+  expect(topic.assessment).toHaveLength(5);
+  for (const item of [...topic.exercises, ...topic.assessment]) {
+    expect(item).not.toHaveProperty("answer");
+    expect(item).not.toHaveProperty("solution");
+  }
+  await page.setViewportSize({ width: 320, height: 760 });
+  await page.goto("/curso/3-1?topico=2");
+  await expect(page.locator("#teoria + p")).toContainText(
+    "eixos perpendiculares",
+  );
+  const model = page.getByRole("region", { name: "Modelo matemático" });
+  const slider = model.getByRole("slider").first();
+  const initial = await slider.inputValue();
+  await slider.press("ArrowLeft");
+  await expect(slider).not.toHaveValue(initial);
+  await model.getByRole("button").click();
+  await expect(slider).toHaveValue(initial);
+  await page.getByText("Avaliação do tópico · 5 questões").click();
+  const exam = page
+    .locator("details")
+    .filter({ hasText: "Entregar avaliação" })
+    .last();
+  const answers = readFileSync(file, "utf8").trim().split(/\r?\n/).slice(-5);
+  for (const [i, line] of answers.entries()) {
+    await exam.locator("textarea").nth(i).fill(line.split("|")[2]);
+  }
+  await exam.getByRole("button", { name: "Entregar avaliação" }).click();
+  await expect(page.getByText(/Entrega concluída · 5 acertos/)).toBeVisible();
+});

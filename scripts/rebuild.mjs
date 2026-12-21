@@ -195,12 +195,27 @@ if (mode === "math" || mode === "links") {
         console.log(t.id, r.name, "local OK");
       }
   }
-  if (
-    mode === "links" &&
-    privateFiles.some((t) => !evidence(t).links || !evidence(t).official)
-  ) {
-    console.error("UNVERIFIED · curadoria e fontes oficiais ainda pendentes");
-    process.exitCode = 1;
+  if (mode === "links") {
+    const sourcesMissing = rows.filter((row) => row.official === "UNVERIFIED");
+    const resourcesMissing = rows.filter(
+      (row) => row.externalResources === "UNVERIFIED",
+    );
+    console.log(
+      "Fontes oficiais pendentes:",
+      sourcesMissing.length,
+      "/",
+      rows.length,
+    );
+    console.log(
+      "Curadoria de recursos pendente:",
+      resourcesMissing.length,
+      "/",
+      rows.length,
+    );
+    if (sourcesMissing.length || resourcesMissing.length) {
+      console.error("UNVERIFIED · curadoria e fontes oficiais ainda pendentes");
+      process.exitCode = 1;
+    }
   }
 }
 if (mode === "security") {

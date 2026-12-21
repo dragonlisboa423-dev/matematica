@@ -820,3 +820,44 @@ test("configuração incompleta, chave de produção e token compartilhado fecha
   delete env.APP_BASE_URL;
   expect((await notify("e3")).status).toBe(404);
 });
+
+test("a declaração posterior de maioridade não libera o teste de uma conta sem autorização", async () => {
+  db.exec("UPDATE users SET consent=0 WHERE uid='a'");
+  const response = await call(
+    "profile",
+    {
+      name: "Pessoa de teste",
+      year: "6",
+      adult: true,
+      goal: "",
+      preferences: "",
+    },
+    true,
+  );
+  expect(response.status).toBe(200);
+  expect(
+    db.prepare("SELECT consent FROM users WHERE uid='a'").get(),
+  ).toMatchObject({ consent: 0 });
+  expect((await call("trial", {}, true)).status).toBe(403);
+  expect(
+    db.prepare("SELECT count(*) as count FROM trials").get(),
+  ).toMatchObject({ count: 0 });
+});
+
+test("exclusão em falha do Firebase mantém o bloqueio durante a retentativa", async () => {
+  env.FIREBASE_API_KEY = "fixture-key";
+  const remove = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json({}, { status: 503 }))
+    .mockResolvedValueOnce(Response.json({}));
+  vi.stubGlobal("fetch", remove);
+  expect((await call("delete", {}, true)).status).toBe(503);
+  expect((await call("me", undefined, true)).status).toBe(403);
+  expect(db.prepare("SELECT uid FROM pending_deletions").all()).toEqual([
+    { uid: "a" },
+  ]);
+  expect((await call("delete", {}, true)).status).toBe(200);
+  expect(db.prepare("SELECT uid FROM pending_deletions").all()).toEqual([]);
+  expect(db.prepare("SELECT uid FROM users").all()).toEqual([{ uid: "b" }]);
+  expect(remove).toHaveBeenCalledTimes(2);
+});
